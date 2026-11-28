@@ -10,12 +10,12 @@
 - [Learning Curve](#learning-curve)
 - [Vanishing Gradient \& Exploding Gradient](#vanishing-gradient--exploding-gradient)
 - [Evaluate Regression (đánh giá mô hình hồi quy)](#evaluate-regression-đánh-giá-mô-hình-hồi-quy)
-  - [Mean Absolute Error (MAE) (sai số tuyệt đối trung bình)](#mean-absolute-error-mae-sai-số-tuyệt-đối-trung-bình)
+  - [Mean Absolute Error (MAE sai số tuyệt đối trung bình)](#mean-absolute-error-mae-sai-số-tuyệt-đối-trung-bình)
   - [Relative MAE (Sai số tuyệt đối trung bình tương đối)](#relative-mae-sai-số-tuyệt-đối-trung-bình-tương-đối)
-  - [Mean Absolute Percentage Error (MAPE) (Trung bình sai số phần trăm tuyệt đối)](#mean-absolute-percentage-error-mape-trung-bình-sai-số-phần-trăm-tuyệt-đối)
+  - [Mean Absolute Percentage Error (MAPE Trung bình sai số phần trăm tuyệt đối)](#mean-absolute-percentage-error-mape-trung-bình-sai-số-phần-trăm-tuyệt-đối)
   - [Mean Squared Error (MSE) (Bình phương sai số trung bình)](#mean-squared-error-mse-bình-phương-sai-số-trung-bình)
   - [Root Mean Squared Error (RMSE)](#root-mean-squared-error-rmse)
-  - [R2 Score (r2)](#r2-score-r2)
+  - [R2 Score (r2 Model giải thích được bao nhiêu % biến thiên của dữ liệu)](#r2-score-r2-model-giải-thích-được-bao-nhiêu--biến-thiên-của-dữ-liệu)
 - [Evaluate Classification (đánh giá mô hình phân loại)](#evaluate-classification-đánh-giá-mô-hình-phân-loại)
   - [Accuracy (Độ chính xác tổng thể)](#accuracy-độ-chính-xác-tổng-thể)
   - [Precision (Độ chính xác của dự đoán dương tính)](#precision-độ-chính-xác-của-dự-đoán-dương-tính)
@@ -184,12 +184,12 @@ Train rất cao nhưng test thấp. 👉 Variance cao.
 - exploding   : Gradient bùng nổ
 ```
 # Evaluate Regression (đánh giá mô hình hồi quy)
-## Mean Absolute Error (MAE) (sai số tuyệt đối trung bình)
+## Mean Absolute Error (MAE sai số tuyệt đối trung bình)
 ```bash
-- MAE là một metric dùng để đánh giá mô hình hồi quy (regression).
-- MAE (Mean Absolute Error) = Sai số tuyệt đối trung bình
-- Nó đo xem dự đoán của mô hình lệch trung bình bao nhiêu so với giá trị thật.
-- MAE trả lời câu hỏi: “Trung bình mỗi dự đoán của mô hình sai khoảng bao nhiêu đơn vị?”
+MAE là Sai số tuyệt đối trung bình dùng để đánh giá mô hình hồi quy (regression).
+    Nó đo xem dự đoán của mô hình lệch trung bình bao nhiêu so với giá trị thật.
+
+MAE trả lời câu hỏi: “Trung bình mỗi dự đoán của mô hình sai khoảng bao nhiêu đơn vị?”
     + Ví dụ: MAE = 5 → trung bình dự đoán lệch 5 đơn vị so với thực tế
 ```
 **Formula**
@@ -209,17 +209,19 @@ Sai số từng điểm: e = y_true - y_pred = [10, -20, 20]
 ```
 ## Relative MAE (Sai số tuyệt đối trung bình tương đối) 
 ```bash
-- Được sinh ra để giải quyết một điểm yếu chí mạng của MAE truyền thống: Tính phụ thuộc vào quy mô (Scale-dependent).
-- Nói một cách dễ hiểu, RMAE dùng để "bình đẳng hóa" sai số, giúp bạn đánh giá được mô hình đang dự báo tốt hay tệ trên toàn bộ 370 khách hàng có quy mô tiêu thụ điện hoàn toàn lệch nhau.
-- Tại sao có MAE rồi lại cần thêm Relative MAE?
-    + Hãy tưởng tượng bạn đang dự báo cho 2 đối tượng khách hàng trong tập dữ liệu UCI của bạn:
-        - Khách hàng A (Hộ gia đình nhỏ): Tiêu thụ trung bình ≈10 kW. Mô hình dự báo sai lệch so với thực tế là MAE = 14 kW.
-        - Khách hàng B (Nhà máy công nghiệp): Tiêu thụ trung bình ≈2000 kW. Mô hình dự báo sai lệch là MAE = 14 kW.
-    + Nếu chỉ nhìn vào con số MAE tổng thể là 14.0814 mà mô hình in ra, bạn sẽ thấy sai số của hai ông này bằng nhau. Nhưng thực tế:
+Được sinh ra để giải quyết một điểm yếu chí mạng của MAE truyền thống: Tính phụ thuộc vào quy mô (Scale-dependent).
+```
+**Tại sao có MAE rồi lại cần thêm Relative MAE?**
+```bash
+Hãy tưởng tượng bạn đang dự báo cho 2 đối tượng khách hàng trong tập dữ liệu UCI của bạn:
+    - Khách hàng A (Hộ gia đình nhỏ): Tiêu thụ trung bình ≈10 kW. Mô hình dự báo sai lệch so với thực tế là MAE = 14 kW.
+    - Khách hàng B (Nhà máy công nghiệp): Tiêu thụ trung bình ≈2000 kW. Mô hình dự báo sai lệch là MAE = 14 kW.
+    
+    Nếu chỉ nhìn vào con số MAE tổng thể là 14.0814 mà mô hình in ra, bạn sẽ thấy sai số của hai ông này bằng nhau. Nhưng thực tế:
         - Với hộ gia đình A: Sai số 14 kW trên mức nền 10 kW là quá tệ (dự báo sai gấp đôi thực tế).
         - Với nhà máy B: Sai số 14 kW trên mức nền 2000 kW là quá xuất sắc (sai số chưa tới 1%).
-    + Bằng cách lấy MAE chia cho giá trị trung bình thực tế (np.mean(y_true)), công thức Relative MAE đã triệt tiêu đơn vị gốc (kW) để biến sai số thành tỷ lệ phần trăm (%).
-    + Kết quả Relative MAE = 7.54% của bạn có nghĩa là: "Tính trung bình trên toàn bộ hệ thống, dù khách hàng dùng điện nhiều hay ít, mô hình LightGBM chỉ sai lệch khoảng 7.54% so với mức tiêu thụ thực tế của họ."
+-> Bằng cách lấy MAE chia cho giá trị trung bình thực tế (np.mean(y_true)), công thức Relative MAE đã triệt tiêu đơn vị gốc (kW) để biến sai số thành tỷ lệ phần trăm (%).
+-> Kết quả Relative MAE = 7.54% của bạn có nghĩa là: "Tính trung bình trên toàn bộ hệ thống, dù khách hàng dùng điện nhiều hay ít, mô hình LightGBM chỉ sai lệch khoảng 7.54% so với mức tiêu thụ thực tế của họ."
 ```
 **Sự khác biệt giữa Relative MAE và MAPE là gì?**
 ```bash
@@ -229,9 +231,9 @@ MAPE: Tính tỷ lệ phần trăm sai số cho từng dòng dữ liệu trướ
 Relative MAE: Tính tổng sai số MAE của toàn bộ tập dữ liệu trước, rồi mới chia cho mức trung bình tổng.	
     Khắc phục hoàn toàn lỗi chia cho số 0 hoặc số quá nhỏ. Nó cho một cái nhìn toàn cục và công bằng hơn khi tập dữ liệu dính nhiều dải số 0 hoặc dải tiêu thụ thấp.
 ```
-## Mean Absolute Percentage Error (MAPE) (Trung bình sai số phần trăm tuyệt đối)
+## Mean Absolute Percentage Error (MAPE Trung bình sai số phần trăm tuyệt đối)
 ```bash
-- Nó là một metric dùng để đánh giá độ chính xác của mô hình dự đoán, đặc biệt trong bài toán regression / forecasting (ví dụ dự đoán điện năng mà bạn đang làm với LightGBM).
+Nó là một metric dùng để đánh giá độ chính xác của mô hình dự đoán, đặc biệt trong bài toán regression / forecasting (ví dụ dự đoán điện năng mà bạn đang làm với LightGBM).
 - Nó trả lời câu hỏi: Trung bình mô hình dự đoán lệch bao nhiêu % so với giá trị thật?
 - Càng nhỏ càng tốt.
     + < 10% → rất tốt
@@ -334,30 +336,32 @@ y_true	y_pred	error
 ```bash
 RMSE = sqrt((1/n).((y1-y_pred1)**2 + ... + (yn-y_predn)))
 ```
-## R2 Score (r2)
+## R2 Score (r2 Model giải thích được bao nhiêu % biến thiên của dữ liệu)
+**Ví dụ**
 ```bash
-- Là hệ số xác định dùng cho regression. 
-- Model giải thích được bao nhiêu % biến thiên của dữ liệu 
-    + Ví dụ:
-        | Nhà | Giá thật |
-        | --- | -------- |
-        | A   | 1 tỷ     |
-        | B   | 2 tỷ     |
-        | C   | 3 tỷ     |
-    => Dữ liệu thật dao động mạnh (1 → 3 tỷ) → đó là “biến thiên
-- Có 2 cách đoán
+| Nhà | Giá thật |
+| --- | -------- |
+| A   | 1 tỷ     |
+| B   | 2 tỷ     |
+| C   | 3 tỷ     |
+=> Dữ liệu thật dao động mạnh (1 → 3 tỷ) → đó là “biến thiên
+
+Có 2 cách đoán
     Cách 1: mô hình tốt. Dự đoán:
         1.1
         1.9
         3.1
     → nó “bắt được xu hướng tăng giảm”
+    
     Cách 2: mô hình tệ. Dự đoán:
         2
         2
         2
     → chỉ đoán trung bình, không quan tâm gì cả
-- R² đang đo cái gì?
-    + Nó hỏi: “Model của bạn giải thích được bao nhiêu phần sự lên xuống (dao động) của giá thật?”
+```
+**R² đang đo cái gì?**
+```bash
+Nó hỏi: “Model của bạn giải thích được bao nhiêu phần sự lên xuống (dao động) của giá thật?”
 - Trực giác dễ hiểu nhất
     + Nếu R² = 0 → model không hiểu gì cả
         → chỉ đoán trung bình

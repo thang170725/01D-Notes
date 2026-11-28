@@ -34,6 +34,13 @@
   - [Phân loại giấy tờ](#phân-loại-giấy-tờ)
   - [Ask](#ask-1)
     - [Claim trong lĩnh vực bảo hiểm là gì?](#claim-trong-lĩnh-vực-bảo-hiểm-là-gì)
+- [SSH](#ssh)
+- [Cập nhật hệ thống](#cập-nhật-hệ-thống)
+- [Cài Python](#cài-python)
+- [Chạy dự án](#chạy-dự-án)
+- [Cập nhật hệ thống](#cập-nhật-hệ-thống-1)
+- [Cài Python](#cài-python-1)
+- [Chạy dự án](#chạy-dự-án-1)
 ---
 # Specialized Terminology Introduction (Thuật ngữ chuyên ngành và nghiệp vụ)
 # Domain
@@ -1160,3 +1167,309 @@ Một điểm dễ nhầm là Claim không nhất thiết chỉ là "bồi thư�
 Nếu bạn đang làm hệ thống/phần mềm bảo hiểm, mình có thể giải thích tiếp cho bạn Claim → Claim Form → Claim Assessment → Claim Decision → Payment và 
 database của từng phần thường thiết kế như thế nào.
 ```
+# SSH 
+SSH (Secure Shell) là một giao thức mạng cho phép bạn kết nối và điều khiển một máy tính khác từ xa thông qua mạng Internet hoặc mạng nội bộ một cách an toàn.
+
+Nói đơn giản: Bạn đang ngồi ở máy tính cá nhân nhưng muốn điều khiển một máy chủ (Server) ở nơi khác. SSH giúp bạn làm việc đó thông qua Terminal/Command Line.
+1. SSH dùng để làm gì?
+Có 4 mục đích phổ biến:
+
+1. Điều khiển Server từ xa
+
+Ví dụ:
+- Bạn có một VPS Ubuntu chạy trên Cloud.
+- Bạn đang ngồi ở máy tính Windows.
+- Bạn muốn truy cập VPS để chạy lệnh, cài đặt Python, Docker, PostgreSQL...
+SSH giúp bạn thực hiện tất cả những việc đó mà không cần đến trực tiếp máy chủ.
+
+
+
+
+
+
+
+
+hostinger.in
+
+
+2. Quản lý và triển khai dự án
+
+Ví dụ bạn có dự án Python và muốn đưa lên Ubuntu Server.
+
+Bạn có thể SSH vào Server rồi chạy:
+# Cập nhật hệ thống
+sudo apt update
+
+# Cài Python
+sudo apt install python3
+
+# Chạy dự án
+python3 main.py
+
+
+3. Truyền file giữa hai máy tính
+
+SSH hỗ trợ các công cụ như SCP và SFTP để truyền file an toàn.
+
+Ví dụ:
+scp app.py user@192.168.1.100:/home/user/
+
+
+Lệnh này có nghĩa là:
+- app.py: File trên máy tính hiện tại.
+- user: Tài khoản trên máy chủ.
+- 192.168.1.100: Địa chỉ IP máy chủ.
+- /home/user/: Thư mục đích trên máy chủ.
+4. Kết nối GitHub để làm việc với Git
+
+SSH cũng được sử dụng để xác thực khi làm việc với GitHub.
+
+Ví dụ:
+git clone git@github.com:username/project.git
+
+
+Thay vì nhập username/password mỗi lần, bạn có thể cấu hình SSH Key để xác thực.
+
+2. SSH hoạt động như thế nào?
+Mô hình đơn giản:
+
+
+
+
+
+
+
+
+d-libro.com
+
+
+Có hai thành phần chính:
+Thành phần	Ý nghĩa
+SSH Client	Máy tính của bạn, dùng để kết nối
+SSH Server	Máy tính từ xa, chấp nhận kết nối SSH
+
+Quá trình hoạt động:
+1. Máy tính của bạn gửi yêu cầu kết nối đến Server.
+2. Server xác thực bạn có quyền truy cập hay không.
+3. Nếu xác thực thành công, kết nối được thiết lập.
+4. Bạn có thể thực thi lệnh trên Server từ máy tính của mình.
+SSH mã hóa dữ liệu truyền đi, giúp hạn chế việc người khác đọc trộm thông tin trên đường truyền.
+3. Cách sử dụng SSH thực tế
+Giả sử bạn có một Ubuntu Server với:
+- IP: 192.168.1.100
+- Username: ubuntu
+- Password: 123456 (ví dụ minh họa)
+Từ Terminal trên máy tính cá nhân, chạy:
+ssh ubuntu@192.168.1.100
+
+
+Ý nghĩa:
+ssh <username>@<server_ip>
+
+
+Sau khi nhập mật khẩu chính xác, bạn sẽ truy cập được Terminal của Server.
+
+Ví dụ:
+ubuntu@server:~$ ls
+app  database  logs
+
+ubuntu@server:~$ cd app
+
+ubuntu@server:~/app$ python3 main.py
+
+
+Lưu ý: 192.168.1.100 chỉ là IP minh họa, máy thật phải có địa chỉ và dịch vụ SSH phù hợp.
+4. SSH Key là gì?
+Ngoài xác thực bằng mật khẩu, SSH còn hỗ trợ xác thực bằng cặp khóa:
+
+
+
+
+
+
+
+
+tengspectrum.com
+
+
+- Private Key (khóa riêng): Giữ bí mật trên máy tính của bạn.
+- Public Key (khóa công khai): Đưa lên Server.
+Tạo SSH Key bằng lệnh:
+ssh-keygen -t ed25519
+
+
+Sau đó có thể đưa Public Key lên Server:
+ssh-copy-id ubuntu@192.168.1.100
+
+
+Từ đó, bạn có thể SSH mà không cần nhập mật khẩu tài khoản Server mỗi lần (nếu cấu hình phù hợp).
+
+5. Phân biệt SSH, Git và GitHub
+Đây là 3 khái niệm dễ nhầm lẫn:
+Công nghệ	Chức năng
+SSH	Giao thức kết nối và xác thực an toàn từ xa
+Git	Công cụ quản lý phiên bản source code
+GitHub	Nền tảng lưu trữ và cộng tác trên Git
+
+Ví dụ khi chạy:
+git clone git@github.com:user/project.git
+
+
+- Git thực hiện thao tác clone.
+- GitHub cung cấp repository.
+- SSH đảm nhiệm kết nối và xác thực.
+Tóm lại: SSH không phải là Git, cũng không phải là một ứng dụng điều khiển máy tính. Nó là giao thức cho phép các máy tính giao tiếp và thực hiện thao tác từ xa một cách an toàn.
+
+Nếu bạn đang học Backend, Docker, Linux hoặc triển khai AI Agent lên VPS thì SSH là kiến thức rất quan trọng. Bước tiếp theo nên học là SSH Key, cách kết nối Windows với Ubuntu Server và cách triển khai một dự án Python qua SSH.SSH (Secure Shell) là một giao thức mạng cho phép bạn kết nối và điều khiển một máy tính khác từ xa thông qua mạng Internet hoặc mạng nội bộ một cách an toàn.
+
+Nói đơn giản: Bạn đang ngồi ở máy tính cá nhân nhưng muốn điều khiển một máy chủ (Server) ở nơi khác. SSH giúp bạn làm việc đó thông qua Terminal/Command Line.
+1. SSH dùng để làm gì?
+Có 4 mục đích phổ biến:
+
+1. Điều khiển Server từ xa
+
+Ví dụ:
+- Bạn có một VPS Ubuntu chạy trên Cloud.
+- Bạn đang ngồi ở máy tính Windows.
+- Bạn muốn truy cập VPS để chạy lệnh, cài đặt Python, Docker, PostgreSQL...
+SSH giúp bạn thực hiện tất cả những việc đó mà không cần đến trực tiếp máy chủ.
+
+
+
+
+
+
+
+
+hostinger.in
+
+
+2. Quản lý và triển khai dự án
+
+Ví dụ bạn có dự án Python và muốn đưa lên Ubuntu Server.
+
+Bạn có thể SSH vào Server rồi chạy:
+# Cập nhật hệ thống
+sudo apt update
+
+# Cài Python
+sudo apt install python3
+
+# Chạy dự án
+python3 main.py
+
+
+3. Truyền file giữa hai máy tính
+
+SSH hỗ trợ các công cụ như SCP và SFTP để truyền file an toàn.
+
+Ví dụ:
+scp app.py user@192.168.1.100:/home/user/
+
+
+Lệnh này có nghĩa là:
+- app.py: File trên máy tính hiện tại.
+- user: Tài khoản trên máy chủ.
+- 192.168.1.100: Địa chỉ IP máy chủ.
+- /home/user/: Thư mục đích trên máy chủ.
+4. Kết nối GitHub để làm việc với Git
+
+SSH cũng được sử dụng để xác thực khi làm việc với GitHub.
+
+Ví dụ:
+git clone git@github.com:username/project.git
+
+
+Thay vì nhập username/password mỗi lần, bạn có thể cấu hình SSH Key để xác thực.
+
+2. SSH hoạt động như thế nào?
+Mô hình đơn giản:
+
+
+
+
+
+
+
+
+d-libro.com
+
+
+Có hai thành phần chính:
+Thành phần	Ý nghĩa
+SSH Client	Máy tính của bạn, dùng để kết nối
+SSH Server	Máy tính từ xa, chấp nhận kết nối SSH
+
+Quá trình hoạt động:
+1. Máy tính của bạn gửi yêu cầu kết nối đến Server.
+2. Server xác thực bạn có quyền truy cập hay không.
+3. Nếu xác thực thành công, kết nối được thiết lập.
+4. Bạn có thể thực thi lệnh trên Server từ máy tính của mình.
+SSH mã hóa dữ liệu truyền đi, giúp hạn chế việc người khác đọc trộm thông tin trên đường truyền.
+3. Cách sử dụng SSH thực tế
+Giả sử bạn có một Ubuntu Server với:
+- IP: 192.168.1.100
+- Username: ubuntu
+- Password: 123456 (ví dụ minh họa)
+Từ Terminal trên máy tính cá nhân, chạy:
+ssh ubuntu@192.168.1.100
+
+
+Ý nghĩa:
+ssh <username>@<server_ip>
+
+
+Sau khi nhập mật khẩu chính xác, bạn sẽ truy cập được Terminal của Server.
+
+Ví dụ:
+ubuntu@server:~$ ls
+app  database  logs
+
+ubuntu@server:~$ cd app
+
+ubuntu@server:~/app$ python3 main.py
+
+
+Lưu ý: 192.168.1.100 chỉ là IP minh họa, máy thật phải có địa chỉ và dịch vụ SSH phù hợp.
+4. SSH Key là gì?
+Ngoài xác thực bằng mật khẩu, SSH còn hỗ trợ xác thực bằng cặp khóa:
+
+
+
+
+
+
+
+
+tengspectrum.com
+
+
+- Private Key (khóa riêng): Giữ bí mật trên máy tính của bạn.
+- Public Key (khóa công khai): Đưa lên Server.
+Tạo SSH Key bằng lệnh:
+ssh-keygen -t ed25519
+
+
+Sau đó có thể đưa Public Key lên Server:
+ssh-copy-id ubuntu@192.168.1.100
+
+
+Từ đó, bạn có thể SSH mà không cần nhập mật khẩu tài khoản Server mỗi lần (nếu cấu hình phù hợp).
+
+5. Phân biệt SSH, Git và GitHub
+Đây là 3 khái niệm dễ nhầm lẫn:
+Công nghệ	Chức năng
+SSH	Giao thức kết nối và xác thực an toàn từ xa
+Git	Công cụ quản lý phiên bản source code
+GitHub	Nền tảng lưu trữ và cộng tác trên Git
+
+Ví dụ khi chạy:
+git clone git@github.com:user/project.git
+
+
+- Git thực hiện thao tác clone.
+- GitHub cung cấp repository.
+- SSH đảm nhiệm kết nối và xác thực.
+Tóm lại: SSH không phải là Git, cũng không phải là một ứng dụng điều khiển máy tính. Nó là giao thức cho phép các máy tính giao tiếp và thực hiện thao tác từ xa một cách an toàn.
+
+Nếu bạn đang học Backend, Docker, Linux hoặc triển khai AI Agent lên VPS thì SSH là kiến thức rất quan trọng. Bước tiếp theo nên học là SSH Key, cách kết nối Windows với Ubuntu Server và cách triển khai một dự án Python qua SSH.

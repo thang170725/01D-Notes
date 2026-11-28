@@ -27,7 +27,7 @@
 - [squash (gộp commit vào commit trước)](#squash-gộp-commit-vào-commit-trước)
 - [fixup (gộp commit, bỏ message của nó)](#fixup-gộp-commit-bỏ-message-của-nó)
 - [drop (xóa commit)](#drop-xóa-commit)
-- [git merge (gộp lịch sử commit, tức áp dụng các thay đổi (changes/diffs), không phải cộng file kiểu union)](#git-merge-gộp-lịch-sử-commit-tức-áp-dụng-các-thay-đổi-changesdiffs-không-phải-cộng-file-kiểu-union)
+- [merge (gộp lịch sử commit, tức áp dụng các thay đổi changes/diffs không phải cộng file kiểu union)](#merge-gộp-lịch-sử-commit-tức-áp-dụng-các-thay-đổi-changesdiffs-không-phải-cộng-file-kiểu-union)
 - [`cherry-pick`, `interactive rebase`  dùng như thế nào](#cherry-pick-interactive-rebase--dùng-như-thế-nào)
 ---
 # git checkout (Tạo nhánh và chuyển sang nhánh đó (đây là cách cũ))
@@ -296,7 +296,7 @@ Kết quả: A---B---C'
 # squash (gộp commit vào commit trước)
 # fixup (gộp commit, bỏ message của nó)
 # drop (xóa commit)
-# git merge (gộp lịch sử commit, tức áp dụng các thay đổi (changes/diffs), không phải cộng file kiểu union)
+# merge (gộp lịch sử commit, tức áp dụng các thay đổi changes/diffs không phải cộng file kiểu union)
 ```bash
 "Fast-forward" nghĩa là gì?
   Lịch sử kiểu này:
