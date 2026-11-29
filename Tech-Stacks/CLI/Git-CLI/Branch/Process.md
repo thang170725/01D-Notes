@@ -16,6 +16,7 @@
   - [-c (tạo nhánh mới đồng thời chuyển qua nhánh mới)](#-c-tạo-nhánh-mới-đồng-thời-chuyển-qua-nhánh-mới)
 - [git fetch (Lấy các thông tin về commit mới từ central, kiểm tra sự thay đổi)](#git-fetch-lấy-các-thông-tin-về-commit-mới-từ-central-kiểm-tra-sự-thay-đổi)
   - [--prune](#--prune)
+  - [--track](#--track)
 - [git rebase (Tái cơ sở cho một nhánh)](#git-rebase-tái-cơ-sở-cho-một-nhánh)
   - [--abort](#--abort)
   - [-i](#-i)
@@ -132,6 +133,7 @@ git fetch origin # lấy thông tin / commit mới từ remote (origin) về, nh
 ```bash
 git fetch --prune # --prune dọn các remote-tracking branch đã bị xóa
 ```
+## --track
 # git rebase (Tái cơ sở cho một nhánh)
 **Ex**
 ```bash
@@ -253,7 +255,7 @@ Bạn mở app.py:
 print("Hello from main")
 =======
 print("Hello from feature")
->>>>>>> abc123
+>>>>>>> 
 -> Bạn tự quyết định code đúng là gì.
 
 Sau đó: git add app.py

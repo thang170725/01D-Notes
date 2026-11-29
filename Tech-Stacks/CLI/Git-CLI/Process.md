@@ -1,17 +1,21 @@
 - [git –-version (Hiển thị thông tin phiên bản của git)](#git--version-hiển-thị-thông-tin-phiên-bản-của-git)
 - [Git –-help (hiển thị ra các câu lệnh hướng dẫn)](#git--help-hiển-thị-ra-các-câu-lệnh-hướng-dẫn)
-- [git config](#git-config)
-- [git clone](#git-clone)
-- [git pull (Lấy dữ liệu \& hợp nhất)](#git-pull-lấy-dữ-liệu--hợp-nhất)
-  - [--no-rebase (Bắt Git dùng merge, không dùng rebase (nghĩa là fetch + merge))](#--no-rebase-bắt-git-dùng-merge-không-dùng-rebase-nghĩa-là-fetch--merge)
-  - [--rebase](#--rebase)
-  - [git config pull (đây là các cách pull cũ)](#git-config-pull-đây-là-các-cách-pull-cũ)
-- [Run (Nhóm thực thi)](#run-nhóm-thực-thi)
-  - [git push](#git-push)
-    - [-u | --set-upstream (push lên github đồng thời git nhớ url để lần sau pull push)](#-u----set-upstream-push-lên-github-đồng-thời-git-nhớ-url-để-lần-sau-pull-push)
-    - [-f | --force](#-f----force)
-  - [--delete (xóa nhánh trên github)](#--delete-xóa-nhánh-trên-github)
 - [git init (Tạo ra một kho lưu trữ repo)](#git-init-tạo-ra-một-kho-lưu-trữ-repo)
+- [git config (đê định danh người dùng)](#git-config-đê-định-danh-người-dùng)
+  - [–l | --list (Xem toàn bộ thông tin cấu hình hiện tại)](#l----list-xem-toàn-bộ-thông-tin-cấu-hình-hiện-tại)
+  - [--global usser.name (Cấu hình tên của người dùng)](#--global-ussername-cấu-hình-tên-của-người-dùng)
+  - [--global user.email (Cấu hình email của người dùng)](#--global-useremail-cấu-hình-email-của-người-dùng)
+  - [--local user.name (Cấu hình tên của người dùng)](#--local-username-cấu-hình-tên-của-người-dùng)
+  - [--local user.email (Cấu hình email của người dùng)](#--local-useremail-cấu-hình-email-của-người-dùng)
+- [git clone (sao chép một repo về máy)](#git-clone-sao-chép-một-repo-về-máy)
+- [git pull (Lấy dữ liệu \& hợp nhất)](#git-pull-lấy-dữ-liệu--hợp-nhất)
+  - [--no-rebase (Bắt Git dùng fetch rồi merge)](#--no-rebase-bắt-git-dùng-fetch-rồi-merge)
+  - [--rebase](#--rebase)
+- [git config pull (đây là cách pull cũ)](#git-config-pull-đây-là-cách-pull-cũ)
+- [git push](#git-push)
+  - [-u | --set-upstream (push lên github đồng thời git nhớ url để lần sau pull push)](#-u----set-upstream-push-lên-github-đồng-thời-git-nhớ-url-để-lần-sau-pull-push)
+  - [-f | --force](#-f----force)
+  - [--delete (xóa nhánh trên github)](#--delete-xóa-nhánh-trên-github)
 - [git reset](#git-reset)
 - [git remote (Dùng để kết nối môt repository git cục bộ (trên máy tính của bạn) với một repository từ xa (trên gitHub))](#git-remote-dùng-để-kết-nối-môt-repository-git-cục-bộ-trên-máy-tính-của-bạn-với-một-repository-từ-xa-trên-github)
   - [-v (Xem remote hiện tại là gì)](#-v-xem-remote-hiện-tại-là-gì)
@@ -37,31 +41,150 @@
     - [git rm --cached (không cho git theo dõi một file)](#git-rm---cached-không-cho-git-theo-dõi-một-file)
 ---
 # git –-version (Hiển thị thông tin phiên bản của git)
+**Ex**
+```bash
+thang@PhatToNhuLai:~/workspace/lightgbm$ git --version
+# git version 2.43.0
+```
 # Git –-help (hiển thị ra các câu lệnh hướng dẫn)
-# git config
-**Syn**
+**Ex**
 ```bash
-1. –l (Xem toàn bộ thông tin cấu hình hiện tại)
-2. git config –-global user.name “Le Duc Thang“ (Cấu hình tên của người dùng là Le Duc Thang)
-3. git config –-global user.email “Le Duc Thang“ (Cấu hình email của người dùng là Le Duc Thang)
-4. git config –-local user.name “Le Duc Thang“ (Cấu hình tên của người dùng là Le Duc Thang)
-5. git config –-local user.email “Le Duc Thang“ (Cấu hình email của người dùng là Le Duc Thang)
-6. Xem thông tin cấu hình 
-    - git config –l -–global (Xem thông tin cấu hình của global)
-    - git config –l –-local (Xem thông tin cấu hình của local)
-    - git config --list                              
+(.venv) thang@PhatToNhuLai:~/workspace/lightgbm$ git --help
+# usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]
+#            [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]
+#            [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]
+#            [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]
+#            [--config-env=<name>=<envvar>] <command> [<args>]
+
+# These are common Git commands used in various situations:
+
+# start a working area (see also: git help tutorial)
+#    clone     Clone a repository into a new directory
+#    init      Create an empty Git repository or reinitialize an existing one
+
+# work on the current change (see also: git help everyday)
+#    add       Add file contents to the index
+#    mv        Move or rename a file, a directory, or a symlink
+#    restore   Restore working tree files
+#    rm        Remove files from the working tree and from the index
+
+# examine the history and state (see also: git help revisions)
+#    bisect    Use binary search to find the commit that introduced a bug
+#    diff      Show changes between commits, commit and working tree, etc
+#    grep      Print lines matching a pattern
+#    log       Show commit logs
+#    show      Show various types of objects
+#    status    Show the working tree status
+
+# grow, mark and tweak your common history
+#    branch    List, create, or delete branches
+#    commit    Record changes to the repository
+#    merge     Join two or more development histories together
+#    rebase    Reapply commits on top of another base tip
+#    reset     Reset current HEAD to the specified state
+#    switch    Switch branches
+#    tag       Create, list, delete or verify a tag object signed with GPG
+
+# collaborate (see also: git help workflows)
+#    fetch     Download objects and refs from another repository
+#    pull      Fetch from and integrate with another repository or a local branch
+#    push      Update remote refs along with associated objects
+
+# 'git help -a' and 'git help -g' list available subcommands and some
+# concept guides. See 'git help <command>' or 'git help <concept>'
+# to read about a specific subcommand or concept.
+# See 'git help git' for an overview of the system.
 ```
-# git clone 
+# git init (Tạo ra một kho lưu trữ repo)
 ```bash
-Lệnh này giúp bạn sao chép toàn bộ mã nguồn, lịch sử thay đổi, nhánh, commit, và tất cả các file trong dự án về máy tính để làm việc trực tiếp.
+- Dùng để:
+    1. Tạo ra thư mục ẩn “.git” chứa tất cả các thông tin cần thiết để git theo dõi các thay đổi của dự án.
+    2. Hiểu đơn giản là bất đầu nói với git theo dõi sự thay đổi của dự án.
 ```
-**Syn**
+**Ex1**
 ```bash
-1. Sao chép ma nguồn từ gitHub vào thư mục dev1
-    git clone https://github.com/thang1707/lesson1.git dev1
-2. git clone https://github.com/thang1707/lesson1.git .
-2. clone nhánh cụ thể về máy tính
-    git clone --branch khue --single-branch https://github.com/thang170725/elgamal.git
+git init EX1 # Git sẽ tạo ra một thư mục EX1 mới và nó sẽ trở thành kho lưu trữ repo (là nơi để quản lý file)
+```
+**Ex2**
+```bash
+1. cd vào thư mục a
+2. git init # Thư mục a sẽ trở thành kho lưu trữ repo
+```
+# git config (đê định danh người dùng)
+```bash
+Khi làm việc, git không biết bạn là ai -> bạn phải nói cho nó cho nó biết bạn là ai
+```
+## –l | --list (Xem toàn bộ thông tin cấu hình hiện tại)
+**Ex: ví dụ về lệnh git config -l**
+```bash
+thang@PhatToNhuLai:~/workspace/lightgbm$ git config -l
+# user.name=le duc thang
+# user.email=leducthang@gmail.com
+# credential.helper=store
+# core.repositoryformatversion=0
+# core.filemode=true
+# core.bare=false
+# core.logallrefupdates=true
+# remote.origin.url=https://github.com/thang170725/lightgbm.git
+# remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+# branch.main.remote=origin
+# branch.main.merge=refs/heads/main
+# branch.main.vscode-merge-base=origin/main
+# branch.thang.vscode-merge-base=origin/main
+```
+**Ex2: Xem thông tin cấu hình của global**
+```bash
+git config –l --global
+```
+**Ex3**
+```bash
+git config –l --local (Xem thông tin cấu hình của local)
+```
+**Ex3: Sử dụng --list**
+```bash
+git config --list                              
+```
+## --global usser.name (Cấu hình tên của người dùng)
+**Ex**
+```bash
+git config –-global user.name “Le Duc Thang“
+```
+## --global user.email (Cấu hình email của người dùng)
+**Ex**
+```bash
+git config –-global user.email “Le Duc Thang“
+```
+## --local user.name (Cấu hình tên của người dùng)
+**Ex**
+```bash
+git config --local user.name “Le Duc Thang“
+```
+## --local user.email (Cấu hình email của người dùng)
+**Ex**
+```bash
+git config --local user.email “Le Duc Thang“
+```
+# git clone (sao chép một repo về máy)
+**Sao chép những cái gì?**
+```bash
+Lệnh này giúp bạn sao chép:
+  - toàn bộ mã nguồn
+  - lịch sử thay đổi
+  - nhánh
+  - commit
+  - tất cả các file trong dự án về máy tính để làm việc trực tiếp.
+```
+**Ex1: Sao chép mã nguồn từ gitHub vào thư mục dev1**
+```bash
+git clone https://github.com/thang1707/lesson1.git dev1
+```
+**Ex2: Sao chép mã nguồn từ gitHub về thư mục hiện tại**
+```bash
+git clone https://github.com/thang1707/lesson1.git .
+```
+**Ex3: clone nhánh cụ thể về máy tính**
+```bash
+git clone --branch khue --single-branch https://github.com/thang170725/elgamal.git
 ```
 # git pull (Lấy dữ liệu & hợp nhất)
 ```bash
@@ -73,22 +196,21 @@ Lệnh này là sự kết hợp của 2 lệnh:
 ```bash
 git pull origin main
 ```
-## --no-rebase (Bắt Git dùng merge, không dùng rebase (nghĩa là fetch + merge))
+## --no-rebase (Bắt Git dùng fetch rồi merge)
 **Ex**
 ```bash
 git pull --no-rebase origin feature/profile 
 ```
 ## --rebase
-## git config pull (đây là các cách pull cũ)
+# git config pull (đây là cách pull cũ)
 **Syn**
 ```bash
 git config pull.rebase false # tương đương với git pull --no-rebase
 git config pull.rebase true # git pull --rebase
 git config pull.ff only # git pull --ff-only
 ```
-# Run (Nhóm thực thi)
-## git push
-### -u | --set-upstream (push lên github đồng thời git nhớ url để lần sau pull push)
+# git push
+## -u | --set-upstream (push lên github đồng thời git nhớ url để lần sau pull push)
 **Ex**
 ```bash
 git push -u origin feature/login
@@ -125,7 +247,7 @@ git push -u origin feature/login # rõ ràng nhất.
 # Tư duy Lần đầu: git push -u origin feature/login = "Đẩy branch này lên GitHub và nhớ đây là branch remote của tôi."
 # Sau đó: git pushgit pull là đủ.
 ```
-### -f | --force
+## -f | --force
 **Ex**
 ```bash
 git push -f origin main # force push đè GitHub
@@ -133,21 +255,6 @@ git push -f origin main # force push đè GitHub
 ## --delete (xóa nhánh trên github)
 ```bash
 git push origin --delete feature/login # xóa branch trên gitHub
-```
-# git init (Tạo ra một kho lưu trữ repo)
-```bash
-- Dùng để:
-    1. Tạo ra thư mục ẩn “.git” chứa tất cả các thông tin cần thiết để git theo dõi các thay đổi của dự án.
-    2. Hiểu đơn giản là bất đầu nói với git theo dõi sự thay đổi của dự án.
-```
-**Ex1**
-```bash
-git init EX1 # Git sẽ tạo ra một thư mục EX1 mới và nó sẽ trở thành kho lưu trữ repo (là nơi để quản lý file)
-```
-**Ex2**
-```bash
-1. cd vào thư mục a
-2. git init # Thư mục a sẽ trở thành kho lưu trữ repo
 ```
 
 # git reset 

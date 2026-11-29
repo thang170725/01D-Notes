@@ -1,36 +1,36 @@
-- [Directory Structure](#directory-structure)
-- [Git introduction](#git-introduction)
-  - [Repository (nơi Git lưu trữ toàn bộ lịch sử và trạng thái của một project)](#repository-nơi-git-lưu-trữ-toàn-bộ-lịch-sử-và-trạng-thái-của-một-project)
+- [Directory Structure (cấu trúc cây thư mục)](#directory-structure-cấu-trúc-cây-thư-mục)
+- [Git introduction (một công cụ quản lý phiên bản Version Control System – VCS giúp bạn theo dõi, lưu trữ và quản lý những thay đổi trong mã nguồn khi phát triển phần mềm)](#git-introduction-một-công-cụ-quản-lý-phiên-bản-version-control-system--vcs-giúp-bạn-theo-dõi-lưu-trữ-và-quản-lý-những-thay-đổi-trong-mã-nguồn-khi-phát-triển-phần-mềm)
+  - [Các thuật ngữ được nhắc đến nhiều trong git](#các-thuật-ngữ-được-nhắc-đến-nhiều-trong-git)
+    - [Repository (nơi git lưu trữ toàn bộ lịch sử và trạng thái của một project)](#repository-nơi-git-lưu-trữ-toàn-bộ-lịch-sử-và-trạng-thái-của-một-project)
 - [Installation](#installation)
 ---
-# Directory Structure
-```bash
-GitHub/                # mình dùng thư mục này để xem kiến thức cơ bản của JS
-├── IO_Config.md       # mình dùng file này để cấu hình, khởi tạo, đẩy lên và lấy về từ gitHub
-├── Base.md            # mình dùng file này để xem kiến thức cơ bản và các tiện ích của JS
-├── Process.md         # mình dùng file này để làm tất cả thao tác khác
-├── File_Directory.md  # mình dùng file này để thao tác với file, thư mục
-├── Branch/            # mình dùng file này để thao tác với nhánh
-└── Practices.md       # mình dùng file này xem bài tập, các lệnh mẫu
-```
-# Git introduction 
-## Repository (nơi Git lưu trữ toàn bộ lịch sử và trạng thái của một project)
-**Ex**
-```bash
-Ví dụ bạn có project:
-    json_service/
-    ├── app/
-    ├── tests/
-    ├── requirements.txt
-    └── README.md
+# Directory Structure (cấu trúc cây thư mục)
+Git-CLI/                                ```mình dùng thư mục này để xem kiến thức cơ bản về git```  
+├── [Process](Process.md)               ```mình dùng file này để học tất cả các lệnh cơ bản trong git```  
+├── [File Directory](File_Directory.md) ```mình dùng file này để thao tác với file, thư mục```
+├── [Branch](Branch/Process.md)         ```mình dùng file này để thao tác với nhánh```  
+└── [Practices](Practices.md)           ```mình dùng file này xem bài tập, các trường hợp dùng git trong thực tế```  
 
-Nếu chạy: git init -> Git sẽ tạo thêm:
-    json_service/
-    ├── app/
-    ├── tests/
-    ├── requirements.txt
-    ├── README.md
-    └── .git/ # Thư mục .git/ chính là Git repository ở local.
+# Git introduction (một công cụ quản lý phiên bản Version Control System – VCS giúp bạn theo dõi, lưu trữ và quản lý những thay đổi trong mã nguồn khi phát triển phần mềm)
+## Các thuật ngữ được nhắc đến nhiều trong git
+### Repository (nơi git lưu trữ toàn bộ lịch sử và trạng thái của một project)
+**Ex: ví dụ về 1 repo**
+*Ví dụ bạn có project*
+```bash
+json_service/
+├── app/
+├── tests/
+├── requirements.txt
+└── README.md
+```
+*Nếu chạy: git init -> Git sẽ tạo thêm*
+```bash
+json_service/
+├── app/
+├── tests/
+├── requirements.txt
+├── README.md
+└── .git/ # Thư mục .git/ chính là Git repository ở local.
 ```
 **Repository chứa những gì?**
 ```bash
