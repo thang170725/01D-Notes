@@ -95,7 +95,13 @@ Các ứng dụng phổ biến của OCR:
 │      └─ (ví dụ: "Cộng hòa xã hội chủ nghĩa Việt Nam" — độ tự tin 0.98).                                                   │
 │                                                                                                                           │
 └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-Bước 5: Hậu xử lý & Đóng gói kết quả (Post-processing & Output Assembly)Lúc này, trong bộ nhớ của bạn đang có hai thứ rời rạc: 25 chuỗi văn bản (từ Bước 4) và 25 bộ tọa độ gốc trên ảnh (từ Bước 2). Bước cuối cùng này không dùng AI nặng nữa, mà dùng thuật toán và logic lập trình để "dọn dẹp" lỗi chính tả và ráp lại thành dữ liệu dùng được.Quá trình diễn ra qua 3 thao tác:Lọc rác theo điểm tự tin (Confidence Filtering):Mỗi chuỗi chữ đọc ra đều đi kèm một điểm tự tin từ 0.0 đến 1.0.Những mảnh có điểm quá thấp (ví dụ < 0.5 — thường là do model nhận nhầm vết bẩn hoặc hoa văn thành ký tự vô nghĩa kiểu "~@#"), hệ thống sẽ tự động vứt bỏ.Sửa lỗi đặc thù & Chuẩn hóa định dạng (Rule-based Correction):Ép kiểu dữ liệu: Nếu biết chắc vùng đó là ngày tháng hoặc số tiền, code dùng biểu thức chính quy (Regex) để tự sửa các lỗi kinh điển của OCR (ví dụ: đổi chữ O thành số 0, chữ l thành số 1 trong chuỗi "2O/1l/2O26" $\rightarrow$ "20/11/2026").Sửa chính tả theo từ điển: So khớp tên địa danh, tên thuốc hoặc thuật ngữ ngành với từ điển chuẩn (dùng khoảng cách Levenshtein) để nắn lại các từ bị sai 1–2 dấu tiếng Việt.Tái cấu trúc không gian (Spatial Reconstruction):Code dựa vào tọa độ (x, y) đã lưu ở Bước 2 để biết dòng nào đứng trước, dòng nào đứng sau, dòng nào nằm thẳng hàng dọc với nhau (tạo thành cột/bảng).Từ đó, hệ thống ghép 25 chuỗi rời rạc thành đoạn văn bản hoàn chỉnh, bảng Markdown/Excel, hoặc đối tượng JSON có cấu trúc để lưu vào cơ sở dữ liệu.
+    │
+    ▼
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  
+│ 5. Hậu xử lý & Đóng gói kết quả (Post-processing & Output Assembly)                                                       │ 
+│  └── dọn dẹp lỗi chính tả, thứ tự                                                                                         │
+│                                                                                                                           │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 # Candidate (Thay vì chỉ trả về một đáp án duy nhất, mô hình thường giữ lại nhiều đáp án có xác suất cao nhất để xử lý tiếp)
 ```bash
