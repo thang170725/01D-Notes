@@ -3,7 +3,7 @@
   - [SSH (dùng để xác thực tài khoản sử dụng cặp khóa)](#ssh-dùng-để-xác-thực-tài-khoản-sử-dụng-cặp-khóa)
 - [GitHub Actions (tự động hóa quy trình phát triển phần mềm (CI/CD – Continuous Integration / Continuous Delivery).)](#github-actions-tự-động-hóa-quy-trình-phát-triển-phần-mềm-cicd--continuous-integration--continuous-delivery)
 - [gitingest (dùng để tóm tắt github repo)](#gitingest-dùng-để-tóm-tắt-github-repo)
-- [gitdiagram (dugnf để vẽ diagram repo)](#gitdiagram-dugnf-để-vẽ-diagram-repo)
+- [gitdiagram (dùng để vẽ diagram repo)](#gitdiagram-dùng-để-vẽ-diagram-repo)
 - [Practices](#practices)
   - [Cách dùng SSH key để push/pull](#cách-dùng-ssh-key-để-pushpull)
 - [Ask (câu hỏi)](#ask-câu-hỏi)
@@ -116,7 +116,7 @@ Dùng khi git/gitHub yêu cầu tài khoản và mật khẩu: nếu remote là 
 1. Truy cập vào một đường dẫn repo gitHub
 2. từ url tìm và đổi từ github -> gitingest
 ```
-# gitdiagram (dugnf để vẽ diagram repo)
+# gitdiagram (dùng để vẽ diagram repo)
 **Cách sử dụng**
 ```bash
 1. Truy cập vào một đường dẫn repo gitHub
