@@ -1,3 +1,14 @@
+- [File (Nhóm xử lý file)](#file-nhóm-xử-lý-file)
+  - [Read (Nhóm lấy dữ liệu)](#read-nhóm-lấy-dữ-liệu)
+    - [.read\_csv() (lấy dữ liệu từ file)](#read_csv-lấy-dữ-liệu-từ-file)
+  - [Ask](#ask)
+    - [sao file txt mà vãn dùng được read\_csv trong pandas?](#sao-file-txt-mà-vãn-dùng-được-read_csv-trong-pandas)
+- [SQL (Nhóm xử lý sql)](#sql-nhóm-xử-lý-sql)
+  - [Read (Nhóm đọc, lấy thông tin)](#read-nhóm-đọc-lấy-thông-tin)
+    - [pd.read\_sql()](#pdread_sql)
+  - [Write (Nhóm ghi dữ liệu)](#write-nhóm-ghi-dữ-liệu)
+    - [DataFrame.to\_sql()](#dataframeto_sql)
+- [set\_option](#set_option)
 - [Series (Cấu trúc dữ liệu 1 chiều)](#series-cấu-trúc-dữ-liệu-1-chiều)
 - [DataFrame (tao dữ liêụ 2 chiều dạng bảng)](#dataframe-tao-dữ-liêụ-2-chiều-dạng-bảng)
 - [Display (Nhóm cung cấp thông tin)](#display-nhóm-cung-cấp-thông-tin)
@@ -52,7 +63,7 @@
     - [resample() (đổi tần suất thời gian)](#resample-đổi-tần-suất-thời-gian)
     - [pd.Timedelta()](#pdtimedelta)
 - [Compare Function (Nhóm chức năng so sánh)](#compare-function-nhóm-chức-năng-so-sánh)
-  - [.eq()](#eq)
+  - [.eq() (dùng để so sánh bằng == giữa các phần tử)](#eq-dùng-để-so-sánh-bằng--giữa-các-phần-tử)
 - [shift() — lấy giá trị trong quá khứ (lag)](#shift--lấy-giá-trị-trong-quá-khứ-lag)
 - [rolling() (cửa sổ trượt)](#rolling-cửa-sổ-trượt)
 - [autocorrelation\_plot()](#autocorrelation_plot)
@@ -77,7 +88,366 @@
 - [unstack() (chuyển một cấp của Index thành cột pivot dữ liệu)](#unstack-chuyển-một-cấp-của-index-thành-cột-pivot-dữ-liệu)
   - [.eval() (Đánh giá biểu thức)](#eval-đánh-giá-biểu-thức)
   - [.format()](#format)
+- [.sum() (tính tổng)](#sum-tính-tổng)
+- [.cumsum() (cumulative sum) (Là tổng tích lũy / cộng dồn)](#cumsum-cumulative-sum-là-tổng-tích-lũy--cộng-dồn)
+- [.mean() (Dùng để tính giá trị trung bình)](#mean-dùng-để-tính-giá-trị-trung-bình)
+- [.median() (Trung vị)](#median-trung-vị)
+- [.std() (Độ lệch chuẩn)](#std-độ-lệch-chuẩn)
+- [.var() (Phương sai)](#var-phương-sai)
+- [.quantile() (Lấy percentile)](#quantile-lấy-percentile)
+- [.round() (làm tròn sau dấu thập phân)](#round-làm-tròn-sau-dấu-thập-phân)
+- [ewm() (Trung bình động có trọng số)](#ewm-trung-bình-động-có-trọng-số)
+- [.expanding() (Tính từ đầu đến hiện tại)](#expanding-tính-từ-đầu-đến-hiện-tại)
+- [.pct\_change() (Tính phần trăm thay đổi)](#pct_change-tính-phần-trăm-thay-đổi)
+- [.diff() (Sai phân)](#diff-sai-phân)
 ---
+# File (Nhóm xử lý file)
+## Read (Nhóm lấy dữ liệu)
+### .read_csv() (lấy dữ liệu từ file)
+```bash
+Nó đọc delimited text files (file văn bản có cột ngăn cách bằng ký tự phân tách)
+
+ví dụ:
+    + .csv → phân tách bởi dấu phẩy ,
+    + .tsv → phân tách bởi tab \t
+    + .txt → có thể phân tách bởi ;, |, tab,... miễn là chỉ rõ sep=...
+```
+**Syn**
+```bash
+import pandas as pd
+
+li = pd.read_csv(
+    "danhSach.csv", 
+    header=0,
+    name['id', 'fullname']
+    sep=',',
+    decimal=','
+    index=[], 
+    encoding=’utf-8’,
+    dtype=str,
+    na_values=["", "NULL", "None"],
+    parse_dates=[0]
+) # dữ liệu hiển thị dưới dạng dataframe
+
+- Input:
+    + header=           : chỉ định dòng nào trong file được dùng làm tiêu đề cột. 0 là mặc định
+    + name=             : cho phép tự định nghĩa tên cột
+    + sep=';'           : Phân cách
+    + decimal=','       : Nói cho Pandas dấu "," là dấu thập phân
+    + parse_dates=[0]   : Bảo Pandas cột số 0 (cột đầu tiên) hãy chuyển thành kiểu ngày giờ.
+    + low_memory=False: Hạn chế Pandas suy luận kiểu dữ liệu theo từng phần nhỏ của file, giúp việc xác định kiểu dữ liệu nhất quán hơn
+    + index_col=int : dùng để chỉ định cột nào được sử dụng làm chỉ mục của DataFrame thay vì tạo index mặc định từ 0, 1, 2, 3....
+```
+## Ask
+### sao file txt mà vãn dùng được read_csv trong pandas?
+```bash
+Vì pandas.read_csv() không bắt buộc file phải có đuôi .csv nhé. Nó có thể đọc cả file .txt, miễn là nội dung bên trong có cấu trúc dữ liệu dạng bảng và được phân tách bằng ký tự phù hợp.
+```
+**Ex: Ví dụ file TXT**
+*Giả sử bạn có file data.txt*
+```txt
+name,age,salary
+An,25,1000
+Binh,30,1500
+Cuong,28,2000
+```
+```py
+
+import pandas as pd
+
+df = pd.read_csv("data.txt")
+print(df)
+
+Kết quả:
+
+name
+
+age
+
+salary
+
+An
+
+25
+
+1000
+
+Binh
+
+30
+
+1500
+
+Cuong
+
+28
+
+2000
+
+1. Nếu file TXT sử dụng dấu phân cách khác
+Ví dụ dữ liệu phân cách bằng dấu cách:
+
+name age salary
+An 25 1000
+Binh 30 1500
+Đọc bằng:
+
+df = pd.read_csv("data.txt", sep=r"\s+")
+
+Nếu phân cách bằng dấu ;:
+
+df = pd.read_csv("data.txt", sep=";")
+
+Nếu phân cách bằng dấu tab:
+
+df = pd.read_csv("data.txt", sep="\t")
+
+3. Vậy tại sao lại có tên read_csv()?
+CSV là viết tắt của Comma-Separated Values (các giá trị được phân tách bằng dấu phẩy).
+
+Tuy nhiên, read_csv() thực chất là hàm đọc dữ liệu dạng bảng có cấu trúc phân tách, chứ không kiểm tra bắt buộc phần mở rộng file phải là .csv.
+
+Ghi nhớ:
+
+.csv, .txt là phần mở rộng của file.
+
+sep quy định ký tự phân cách dữ liệu.
+
+Nội dung và cấu trúc dữ liệu mới quyết định cách đọc bằng Pandas.
+
+Bạn có thể dùng pd.read_csv("file.txt", sep=None, engine="python") để Pandas thử tự nhận diện dấu phân cách khi chưa biết dữ liệu sử dụng ký tự nào.
+## Write (Nhóm ghi dữ liệu)
+### .to_csv() (Ghi dữ liệu vào file csv)
+**Syn**
+```bash
+df.to_csv(
+    "file.csv",
+    index=True
+)
+
+- Input:
+    + index: Có ghi cột index của DataFrame ra file CSV hay không.
+```
+# SQL (Nhóm xử lý sql)
+## Read (Nhóm đọc, lấy thông tin)
+### pd.read_sql()
+```bash
+- pandas.read_sql dùng để chạy SQL và trả kết quả về DataFrame.
+- Nó là cầu nối giữa:
+    + SQL (MariaDB / MySQL / PostgreSQL…)
+    + Pandas (DataFrame)
+- Rất hay dùng cho:
+    + Data analysis
+    + Report
+    + ETL
+    + Export CSV / Excel
+    + Test nhanh DB
+- read_sql:
+    + Mở connection
+    + Execute
+    + Fetch all
+    + Build DataFrame
+```
+**Khi nào NÊN dùng read_sql?**
+```bash
+- NÊN:
+    + Làm data analysis
+    + Tool admin
+    + Export dữ liệu
+    + Notebook / script
+    + Báo cáo
+KHÔNG NÊN:
+    + API backend realtime
+    + CRUD business logic
+    + Query lớn streaming (vì load hết vào RAM)
+```
+**So sánh read_sql vs SQLAlchemy Core**
+```bash
+Tiêu chí	    read_sql	Core
+Output	        DataFrame	Row / Mapping
+Hiệu năng	    Trung bình	Cao
+Memory	        Load all	Có thể stream
+Dùng cho API	❌	        ✅
+Dùng cho report	✅	        ⚠️
+```
+**Syn**
+```bash
+pandas.read_sql(
+    sql,
+    con,
+    params=None,
+    index_col=None,
+    parse_dates=None
+)
+
+- sql	        : Câu SQL string hoặc SQLAlchemy Select
+- con	        : DB connection / engine
+- params	    : Bind parameter
+- index_col	    : Cột làm index
+- parse_dates	: Parse cột ngày
+```
+**Ex1: Dùng SQL STRING (đơn giản nhất)**
+```python
+import pandas as pd
+
+query = """
+SELECT id, name, city
+FROM districts
+LIMIT 10
+"""
+
+df = pd.read_sql(query, con=engine)
+
+print(df)
+
+#    id        name      city
+# 0   1     District A   Hanoi
+# 1   2     District B   Hanoi
+...
+
+```
+**Ex2: Bind parameter (RẤT QUAN TRỌNG)**
+```python
+query = """
+SELECT id, name
+FROM districts
+WHERE city = %(city)s
+LIMIT %(limit)s
+"""
+
+df = pd.read_sql(
+    query,
+    con=engine,
+    params={
+        "city": "Hanoi",
+        "limit": 5
+    }
+)
+
+# An toàn
+```
+**Ex3: Dùng SQLAlchemy Table + select (chuẩn hơn)**
+```python
+from sqlalchemy import select
+import pandas as pd
+
+districts = table_factory.get("districts")
+
+stmt = (
+    select(
+        districts.c.id,
+        districts.c.name,
+        districts.c.city
+    )
+    .limit(10)
+)
+
+df = pd.read_sql(stmt, con=engine)
+
+print(df.head())
+
+
+# read_sql nhận trực tiếp Select object
+# Không cần convert sang string
+```
+## Write (Nhóm ghi dữ liệu)
+### DataFrame.to_sql()
+```bash
+- to_sql dùng để:
+    + Tạo bảng mới trong database từ DataFrame
+    + Hoặc ghi thêm / ghi đè dữ liệu vào bảng đã có
+    + Tự động ánh xạ kiểu dữ liệu Pandas → SQL
+    + Thường dùng trong:
+ETL (Extract – Transform – Load)
+    + Data analysis
+    + Machine learning pipeline
+    + Báo cáo, dashboard
+```
+**Syn**
+```bash
+DataFrame.to_sql(
+    name,
+    con,
+    if_exists='fail',
+    index=True,
+    index_label=None
+)
+
+- name	    : Tên bảng SQL
+- con	    : Kết nối database (SQLAlchemy engine hoặc connection)
+- if_exists	: Cách xử lý nếu bảng đã tồn tại. if_exists có 3 giá trị:
+    + 'fail' → báo lỗi (mặc định)
+    + 'replace' → xóa bảng cũ, tạo lại
+    + 'append' → ghi thêm dữ liệu
+- index 	: Có ghi index của DataFrame vào DB không
+```
+**Ex1: SQLite – đơn giản nhất**
+```python
+# Bước 1: Tạo DataFrame
+import pandas as pd
+
+df = pd.DataFrame({
+    "id": [1, 2, 3],
+    "name": ["An", "Bình", "Chi"],
+    "age": [20, 21, 22]
+})
+
+# Bước 2: Kết nối database (SQLite)
+from sqlalchemy import create_engine
+
+engine = create_engine("sqlite:///students.db") # File students.db sẽ được tạo nếu chưa tồn tại.
+
+# Bước 3: Ghi DataFrame vào SQL bằng to_sql
+df.to_sql(
+    name="students",
+    con=engine,
+    if_exists="replace",
+    index=False
+)
+
+# Bảng students được tạo: SELECT * FROM students;
+```
+# set_option
+import pandas as pd
+
+pd.set_option("display.max_columns", None)
+pd.set_option("display.expand_frame_repr", False)
+
+df = pd.read_csv("data.csv", index_col=0)
+
+display(df)
+Vì None và False là hai giá trị đặc biệt trong Python, dùng để điều khiển cách Pandas hiển thị dữ liệu.
+1. None là gì?
+pd.set_option("display.max_columns", None)
+
+
+
+- None nghĩa là không giới hạn.
+- Pandas mặc định giới hạn số cột được hiển thị.
+- Đặt None nghĩa là yêu cầu hiển thị tất cả các cột.
+Ví dụ:
+- display.max_columns = 10: Hiển thị tối đa 10 cột.
+- display.max_columns = 50: Hiển thị tối đa 50 cột.
+- display.max_columns = None: Hiển thị tất cả cột.
+2. False là gì?
+pd.set_option("display.expand_frame_repr", False)
+
+
+
+- True: Cho phép Pandas chia DataFrame thành nhiều khối khi quá rộng.
+- False: Không chia thành nhiều khối, cố gắng hiển thị trên một dòng dài.
+3. Phân biệt nhanh
+Giá trị	Ý nghĩa
+True	Bật
+False	Tắt
+None	Không có giá trị / không giới hạn (tùy tham số)
+
+Bạn chỉ cần nhớ:
+pd.set_option("display.max_columns", None)pd.set_option("display.expand_frame_repr", False)
+
+
+
+Hai cấu hình này giúp DataFrame hiển thị đủ cột và không chủ động chia thành nhiều khối. Bạn có thể thử đổi False thành True để quan sát sự khác biệt.
 # Series (Cấu trúc dữ liệu 1 chiều)
 **Ex**
 ```python
@@ -1292,6 +1662,11 @@ df.resample(rule).mean()
         - "H" giờ
         - "W" tuần
         - "M" tháng
+    + closed=str: quyết định lấy những dòng nào
+        - "right": Có nghĩa là lấy dữ liệu theo khoảng(00:00, 01:00]
+    + label=str: quyết định đặt tên cho dòng kết quả
+        - "right": dòng kết quả được đặt thời gian là 01:00.
+        - "left": Thì dòng kết quả được đặt thời gian là 00:00.
 ```
 **Ex**
 ```python
@@ -1359,10 +1734,7 @@ print(pd.Timedelta("30min"))
 # 0 days 00:30:00
 ```
 # Compare Function (Nhóm chức năng so sánh)
-## .eq() 
-```bash
-dùng để so sánh bằng (==) giữa các phần tử, nhưng có một số điểm tiện hơn so với dùng == trực tiếp.
-```
+## .eq() (dùng để so sánh bằng == giữa các phần tử)
 **Syn**
 ```bash
 df['col'].eq(value) # 👉 Tương đương: df['col'] == value
@@ -1699,4 +2071,181 @@ df["rate"] = df["rate"].apply(
 #     rate
 # 0  12.3%
 # 1  56.8%
+```
+- [.sum() (tính tổng)](#sum-tính-tổng)
+- [.cumsum() (cumulative sum) (Là tổng tích lũy / cộng dồn)](#cumsum-cumulative-sum-là-tổng-tích-lũy--cộng-dồn)
+- [.mean() (Dùng để tính giá trị trung bình)](#mean-dùng-để-tính-giá-trị-trung-bình)
+- [.median() (Trung vị)](#median-trung-vị)
+- [.std() (Độ lệch chuẩn)](#std-độ-lệch-chuẩn)
+- [.var() (Phương sai)](#var-phương-sai)
+- [.quantile() (Lấy percentile)](#quantile-lấy-percentile)
+- [.round() (làm tròn sau dấu thập phân)](#round-làm-tròn-sau-dấu-thập-phân)
+---
+# .sum() (tính tổng)
+**Syn**
+```bash
+df.sum()
+
+Input: Dataframe | Series
+    + axis=:
+        - 0: tính theo cột
+        - 1: tính theo hàng
+Output: Series
+```
+**Ex**
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "A": [1,2,3],
+    "B": [4,5,6]
+})
+
+print(df.sum())
+# A     6
+# B    15
+```
+# .cumsum() (cumulative sum) (Là tổng tích lũy / cộng dồn)
+```bash
+Nó không cộng tất cả một lần như sum(), mà cộng dồn từng bước.
+```
+**Syn**
+```bash
+series.cumsum() hoặc df.cumsum(axis=0)
+
+- Input:
+    + axis=0 (mặc định): cộng dồn theo cột
+    + axis=1: cộng dồn theo hàng
+```
+**Ex1: cumsum với series**
+```python
+import pandas as pd
+
+s = pd.Series([2, 4, 6, 8])
+
+print(s.cumsum())
+# 0     2
+# 1     6
+# 2    12
+# 3    20
+```
+**Ex2: Với dataframe**
+```python
+df = pd.DataFrame({
+    'A':[1,2,3],
+    'B':[4,5,6]
+})
+
+print(df.cumsum())
+#    A   B
+# 0  1   4
+# 1  3   9
+# 2  6  15
+```
+# .mean() (Dùng để tính giá trị trung bình)
+**Ex1: mean với series**
+```python
+import pandas as pd
+
+scores = pd.Series([8, 7, 9, 6, 10])
+
+print(scores.mean()) # 8.0
+```
+**Ex2: mean với Dataframe**
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    'Math': [8, 7, 9],
+    'English': [6, 8, 7]
+})
+
+print(df.mean())
+# Math       8.0
+# English    7.0
+# dtype: float64
+```
+# .median() (Trung vị)
+```bash
+Rất hay dùng khi dữ liệu có outlier
+```
+**Syn**
+```bash
+import pandas as pd
+Dataframe | Series.median(
+    axis=
+) 
+```
+**Ex**
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "A": [1,2,3],
+    "B": [4,5,6]
+})
+print(f"{df}\n")
+
+df.loc[len(df)] = df.median(axis=0)
+df.rename(index={3: "Median"}, inplace=True)
+print(df)
+#    A  B
+# 0  1  4
+# 1  2  5
+# 2  3  6
+
+#           A    B
+# 0       1.0  4.0
+# 1       2.0  5.0
+# 2       3.0  6.0
+# Median  2.0  5.0
+```
+# .std() (Độ lệch chuẩn)
+```bash
+df["salary"].std()
+```
+# .var() (Phương sai)
+```bash
+df["salary"].var()
+```
+# .quantile() (Lấy percentile)
+```bash
+Dùng nhiều trong phát hiện outlier.
+```
+```bash
+df["salary"].quantile(0.25)
+df["salary"].quantile([0.25,0.5,0.75])
+```
+# .round() (làm tròn sau dấu thập phân)
+```python
+df = pd.DataFrame({
+    "A": [1.2345, 2.3456],
+    "B": [3.4567, 4.5678]
+})
+
+df = df.round(2)
+#       A     B
+# 0  1.23  3.46
+# 1  2.35  4.57
+```
+# ewm() (Trung bình động có trọng số)
+```python
+Dùng nhiều trong tài chính.
+```
+**Syn**
+```python
+df["sales"].ewm(span=5).mean()
+```
+# .expanding() (Tính từ đầu đến hiện tại)
+**Ex**
+```bash
+df["sales"].expanding().mean()
+```
+# .pct_change() (Tính phần trăm thay đổi)
+```python
+df["sales"].pct_change()
+```
+# .diff() (Sai phân)
+```python
+df["sales"].diff()
 ```

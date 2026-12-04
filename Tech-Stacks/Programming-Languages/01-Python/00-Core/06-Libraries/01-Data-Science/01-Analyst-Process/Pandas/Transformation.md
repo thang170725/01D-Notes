@@ -16,6 +16,7 @@
   - [.get\_dummies() (One-hot encoding)](#get_dummies-one-hot-encoding)
   - [.merge()](#merge)
   - [.join() (Join theo index)](#join-join-theo-index)
+  - [.query() (Lọc bằng biểu thức)](#query-lọc-bằng-biểu-thức)
 ---
 # Transformation (biến đổi cấu trúc dữ liệu)
 ## .rename() (đổi tên cột | chỉ mục)
@@ -333,8 +334,7 @@ df.set_index(
 ```
 ## .reset_index() (đưa index hiện tại trở lại thành cột bình thường)
 ```bash
-- reset_index() trong pandas dùng để đưa index hiện tại trở lại thành cột bình thường, đồng thời tạo lại index mới mặc định 0,1,2,....
-- Nó thường dùng sau các thao tác như:
+Nó thường dùng sau các thao tác như:
     + groupby()
     + resample()
     + pivot_table()
@@ -444,6 +444,8 @@ pd.melt(df, id_vars=?,
 
 - Input:
     + id_vars: những cột được giữ nguyên
+    + var_name=str: tên cột mới
+    + value_name=str: tên cột mới chứa giá trị
 ```
 **Ex**
 ```python
