@@ -1,8 +1,14 @@
 - [Parameter (tham số mô hình)](#parameter-tham-số-mô-hình)
 - [Hyperparameter](#hyperparameter)
 - [Minkowski (Minkowski Distance - đo "độ xa" giữa hai điểm).](#minkowski-minkowski-distance---đo-độ-xa-giữa-hai-điểm)
-- [Phương sai](#phương-sai)
-- [Độ lệch chuẩn tổng thể và độ lệch chuẩn mẫu](#độ-lệch-chuẩn-tổng-thể-và-độ-lệch-chuẩn-mẫu)
+- [Phương sai (cho biết mức độ phân tán của các giá trị trong tập dữ liệu so với giá trị trung bình của tập dữ liệu đó)](#phương-sai-cho-biết-mức-độ-phân-tán-của-các-giá-trị-trong-tập-dữ-liệu-so-với-giá-trị-trung-bình-của-tập-dữ-liệu-đó)
+  - [Ask](#ask)
+    - [Tại sao phải bình phương rồi lấy căn?](#tại-sao-phải-bình-phương-rồi-lấy-căn)
+- [Độ lệch chuẩn (cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)](#độ-lệch-chuẩn-cho-chúng-ta-biết-các-giá-trị-trong-một-tập-dữ-liệu-phân-tán-xa-hay-gần-giá-trị-trung-bình)
+  - [độ lệch chuẩn mẫu](#độ-lệch-chuẩn-mẫu)
+  - [độ lệch chuẩn tổng thể](#độ-lệch-chuẩn-tổng-thể)
+  - [Ask](#ask-1)
+    - [Tại sao chúng ta cần biết độ lệch chuẩn?](#tại-sao-chúng-ta-cần-biết-độ-lệch-chuẩn)
 - [Bias (mô hình lệch có hệ thống khỏi đáp án đúng)](#bias-mô-hình-lệch-có-hệ-thống-khỏi-đáp-án-đúng)
 - [Variance (mô hình quá nhạy với dữ liệu train)](#variance-mô-hình-quá-nhạy-với-dữ-liệu-train)
 - [Cấp số cộng](#cấp-số-cộng)
@@ -27,6 +33,9 @@
   - [K-Fold Cross Validation](#k-fold-cross-validation)
   - [Stratified K-Fold](#stratified-k-fold)
   - [TimeSeriesSplit](#timeseriessplit)
+- [Ask](#ask-2)
+  - [thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau](#thế-phương-sai-cũng-dùng-để-xem-mức-độ-phân-tán-độ-lệch-chuẩn-cũng-thế-thì-2-cái-này-khác-gì-nhau)
+- [Tính phương sai mẫuvariance = raw.var()# Tính độ lệch chuẩn mẫustd = raw.std()# Kiểm tra mối quan hệprint("Variance:")print(variance.head())print("\\nStandard Deviation:")print(std.head())# Kiểm tra SD = sqrt(Variance)import numpy as npprint(    np.allclose(        std,        np.sqrt(variance)    ))](#tính-phương-sai-mẫuvariance--rawvar-tính-độ-lệch-chuẩn-mẫustd--rawstd-kiểm-tra-mối-quan-hệprintvarianceprintvarianceheadprintnstandard-deviationprintstdhead-kiểm-tra-sd--sqrtvarianceimport-numpy-as-npprint----npallclose--------std--------npsqrtvariance----)
 ---
 # Parameter (tham số mô hình)
 ```bash
@@ -152,12 +161,43 @@ Hãy coi Minkowski như một "hộp công thức khoảng cách":
 Nói ngắn gọn:
     Minkowski Distance là công thức tổng quát sinh ra nhiều loại khoảng cách khác nhau bằng cách thay đổi tham số p.
 ```
-# Phương sai
+# Phương sai (cho biết mức độ phân tán của các giá trị trong tập dữ liệu so với giá trị trung bình của tập dữ liệu đó)
+## Ask
+### Tại sao phải bình phương rồi lấy căn?
 ```bash
-Phương sai là một số đo cho biết mức độ phân tán của các giá trị trong tập dữ liệu so với giá trị trung bình của tập dữ liệu đó. Phương sai cho biết các giá trị trong tập dữ liệu “lan rộng” ra sao xung quanh giá trị trung bình.
-Phương sai càng lớn thì giá trị trong tập dữ liệu càng phân tán xa so với giá trị trung bình và ngược lại.
+- Bình phương giúp các khoảng cách âm và dương không triệt tiêu lẫn nhau.
+- Lấy căn bậc hai giúp đưa kết quả về cùng đơn vị với dữ liệu ban đầu.
 ```
-# Độ lệch chuẩn tổng thể và độ lệch chuẩn mẫu 
+# Độ lệch chuẩn (cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)
+```bash
+- Độ lệch chuẩn nhỏ: Các giá trị thường nằm gần giá trị trung bình.
+- Độ lệch chuẩn lớn: Các giá trị phân tán rộng, có nhiều giá trị cách xa trung bình.
+```
+**Tại sao cần độ lệch chuẩn trong AI**
+```bash
+Hãy tưởng tượng bạn có hai nhóm dữ liệu về mức tiêu thụ điện:
+    - Nhóm A: [48, 49, 50, 51, 52] -> Giá trị trung bình = 50 # Các giá trị tập trung quanh mức 50
+    - Nhóm B: [10, 30, 50, 70, 90] -> Giá trị trung bình = 50 # Các giá trị phân tán rộng quanh mức 50
+
+=> Cả hai nhóm đều có giá trị trung bình bằng 50. Nhưng:
+    - Nhóm A: Mức tiêu thụ điện tương đối ổn định.
+    - Nhóm B: Mức tiêu thụ điện biến động rất lớn.
+-> Nếu chỉ nhìn vào Mean (trung bình), chúng ta không thể nhận ra sự khác biệt này. # Đây chính là lý do cần đến Standard Deviation.
+```
+## độ lệch chuẩn mẫu 
+**Ex: 5 số 12,34,45,70,86**
+```bash
+1. Tính trung bình cộng: (12 + 34 + 45 + 70 + 86) / 5 = 49.4 
+2. Tính khoảng cách từ của từng giá trị đên mean:
+    - A = (12-49.4)
+    - B = (34-49.4)
+    - C = (45-49.4)
+    - ...
+3. Bình phương khoảng cách của từng giá trị điến mean và tính phương sai mẫu: 
+    (A**2 + B**2 + C**2 + ... / (5-1) = 854.8 
+4. Tính độ lệch chuẩn mẫu: sqrt(854.8)= 29.23696291
+```
+## độ lệch chuẩn tổng thể
 **Ex: 5 số 12,34,45,70,86**
 ```bash
 1. Tính trung bình cộng: (12 + 34 + 45 + 70 + 86) / 5 = 49.4 
@@ -166,7 +206,17 @@ Phương sai càng lớn thì giá trị trong tập dữ liệu càng phân tá
     Tính phương sai tổng thể: ((12-49.4)**2 + (34-49.4)**2 + (45-49.4)**2 + …) / 5 = 683.84  
 3. 
     Tính độ lệch chuẩn của phương sai mẫu: np.sqrt(854.8)= 29.23696291
-    Tính độ lệch chuẩn của phương sai tổng thể: np.sqrt(683.84) = 26.15 
+    Tính độ lệch chuẩn của phương sai tổng thể: np.sqrt(683.84) = 26.15
+```
+## Ask 
+### Tại sao chúng ta cần biết độ lệch chuẩn?
+```bash
+Có 5 ứng dụng rất quan trọng.
+    - Ứng dụng 1: Đánh giá mức độ ổn định của dữ liệu
+    - Ứng dụng 2: Phát hiện Outlier (giá trị ngoại lai)
+    - Ứng dụng 3: Chuẩn hóa dữ liệu (Standardization) trong Machine Learning
+    - Ứng dụng 4: Đánh giá mức độ biến động theo thời gian
+    - Ứng dụng 5: Đánh giá độ ổn định của mô hình Machine Learning
 ```
 # Bias (mô hình lệch có hệ thống khỏi đáp án đúng)
 ```bash
@@ -1360,3 +1410,121 @@ Ví dụ:
 KFold()
 StratifiedKFold()
 TimeSeriesSplit()
+# Ask
+## thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau
+Đúng rồi! Bạn đã nhận ra một điểm rất quan trọng: Phương sai (Variance) và độ lệch chuẩn (Standard Deviation) đều đo lường mức độ phân tán của dữ liệu quanh giá trị trung bình.
+
+Vậy tại sao chúng ta cần cả hai? Tại sao không dùng một cái là đủ?
+
+Câu trả lời nằm ở cách biểu diễn mức độ phân tán và đơn vị đo lường của chúng.
+1. Phương sai và độ lệch chuẩn khác nhau thế nào?
+Về bản chất, độ lệch chuẩn chính là căn bậc hai của phương sai.
+\[
+\boxed{SD = \sqrt{Variance}}
+\]
+Và ngược lại:
+\[
+\boxed{Variance = SD^2}
+\]
+Cả hai đều được tính dựa trên khoảng cách giữa từng giá trị và giá trị trung bình.
+
+Ví dụ, có tập dữ liệu:
+\[
+X = [10,20,30,40,50]
+\]
+Mean = 30.
+Giá trị	Khoảng cách đến Mean	Bình phương khoảng cách
+10	-20	400
+20	-10	100
+30	0	0
+40	10	100
+50	20	400
+Phương sai mẫu:
+\[
+s^2 = \frac{400+100+0+100+400}{5-1}=250
+\]
+Độ lệch chuẩn mẫu:
+\[
+s = \sqrt{250} \approx 15.81
+\]
+Variance
+250
+Đơn vị bình phương
+Standard Deviation
+15.81
+Cùng đơn vị với dữ liệu
+Mối quan hệ giữa hai đại lượng
+√250 = 15.81
+2. Điểm khác biệt quan trọng nhất: Đơn vị đo lường
+Đây chính là lý do chúng ta cần phân biệt hai đại lượng này.
+
+Giả sử bạn đang đo mức tiêu thụ điện với đơn vị kWh.
+- Mean có đơn vị: kWh.
+- Standard Deviation có đơn vị: kWh.
+- Variance có đơn vị: kWh².
+Ví dụ:
+
+Bạn có một hệ thống đo nhiệt độ:
+- Variance = 100 °C².
+- Standard Deviation = 10 °C.
+Nếu nói nhiệt độ có độ lệch chuẩn 10°C, chúng ta dễ dàng hình dung mức độ biến động.
+
+Nhưng nếu nói phương sai là 100°C² thì khó diễn giải hơn rất nhiều.
+
+Vì vậy, độ lệch chuẩn thường trực quan và dễ giải thích hơn khi phân tích dữ liệu thực tế.
+3. Vậy tại sao vẫn cần phương sai?
+Nếu độ lệch chuẩn dễ hiểu hơn thì tại sao trong thống kê và Machine Learning vẫn sử dụng phương sai rất nhiều?
+
+Có 3 lý do chính.
+
+Lý do 1: Phương sai là nền tảng của nhiều phương pháp thống kê
+
+Ví dụ:
+- ANOVA (Analysis of Variance).
+- PCA (Principal Component Analysis).
+- Covariance (Hiệp phương sai).
+- Gaussian Distribution (Phân phối chuẩn).
+Đặc biệt trong PCA, chúng ta quan tâm đến phương sai để xác định những hướng dữ liệu có mức biến thiên lớn nhất.
+
+Lý do 2: Bình phương giúp nhấn mạnh những sai lệch lớn
+
+Giả sử có hai sai lệch:
+- Sai lệch 2 → bình phương = 4.
+- Sai lệch 10 → bình phương = 100.
+Sai lệch 10 lớn gấp 5 lần sai lệch 2, nhưng bình phương của nó lớn gấp 25 lần.
+
+Điều này khiến phương sai nhạy cảm với những giá trị nằm xa trung bình.
+
+Lý do 3: Phương sai có tính chất toán học thuận tiện
+
+Ví dụ, nếu hai biến ngẫu nhiên độc lập:
+\[
+Var(X+Y)=Var(X)+Var(Y)
+\]
+Trong khi đó, độ lệch chuẩn không thể cộng trực tiếp theo cách này:
+\[
+SD(X+Y) \neq SD(X)+SD(Y)
+\]
+Tính chất này khiến phương sai rất hữu ích trong việc xây dựng các mô hình xác suất và thống kê.
+4. Khi nào nên sử dụng cái nào?
+Mục đích	Nên sử dụng
+Mô tả mức độ biến động dữ liệu	Std
+Giải thích dữ liệu cho người khác	Std
+So sánh độ phân tán giữa các nhóm cùng đơn vị	Std hoặc Variance
+PCA	Variance
+ANOVA	Variance
+Phân tích xác suất, thống kê	Cả hai
+Standardization	Std
+5. Thử nghiệm trực tiếp bằng Pandas
+Bạn có thể tự tính cả hai trên dataset Electricity Load Diagrams:
+# Tính phương sai mẫuvariance = raw.var()# Tính độ lệch chuẩn mẫustd = raw.std()# Kiểm tra mối quan hệprint("Variance:")print(variance.head())print("\nStandard Deviation:")print(std.head())# Kiểm tra SD = sqrt(Variance)import numpy as npprint(    np.allclose(        std,        np.sqrt(variance)    ))
+Kết quả cuối cùng sẽ là:
+True
+Vì mặc định cả var() và std() của Pandas đều sử dụng ddof=1.
+6. Điều cần ghi nhớ
+Hãy hình dung như thế này:
+- Variance: Đo mức độ phân tán bằng bình phương khoảng cách đến trung bình. Rất hữu ích trong toán học và các thuật toán thống kê.
+- Standard Deviation: Lấy căn bậc hai của phương sai để đưa kết quả về đơn vị ban đầu, giúp con người dễ hiểu và diễn giải.
+Hai đại lượng không cạnh tranh với nhau mà bổ trợ cho nhau.
+
+Một kiến thức tiếp theo rất đáng tìm hiểu là Covariance và Correlation. Chúng giúp bạn trả lời một câu hỏi khác: Không chỉ biết từng biến phân tán như thế nào, mà còn biết hai biến có xu hướng thay đổi cùng nhau hay ngược chiều nhau hay không. Đây là kiến thức đặc biệt hữu ích khi phân tích nhiều công tơ điện trong dataset của bạn.

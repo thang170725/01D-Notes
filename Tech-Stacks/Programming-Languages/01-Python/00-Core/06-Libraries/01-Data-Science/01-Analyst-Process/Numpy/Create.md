@@ -369,11 +369,9 @@ print(result) # [2 3 6 2 1]
 np.random.choice(a, size=None, replace=True, p=None)
 
 - Input:
-  + a:
-    - Nếu là số nguyên n → chọn từ 0 đến n-1
-    - Nếu là list/array → chọn từ các phần tử đó
+  + a=int|list:
   + size: Số lượng phần tử muốn lấy
-  + replace=True:
+  + replace=bool:
     - True: lấy có hoàn lại (có thể trùng)
     - False: không hoàn lại (không trùng)
   + p: Xác suất chọn từng phần tử

@@ -1,28 +1,26 @@
+- [set\_option](#set_option)
 - [File (Nhóm xử lý file)](#file-nhóm-xử-lý-file)
   - [Read (Nhóm lấy dữ liệu)](#read-nhóm-lấy-dữ-liệu)
     - [.read\_csv() (lấy dữ liệu từ file)](#read_csv-lấy-dữ-liệu-từ-file)
-  - [Ask](#ask)
-    - [sao file txt mà vãn dùng được read\_csv trong pandas?](#sao-file-txt-mà-vãn-dùng-được-read_csv-trong-pandas)
+      - [.index](#index)
+      - [Ask](#ask)
+        - [sao file txt mà vãn dùng được read\_csv trong pandas?](#sao-file-txt-mà-vãn-dùng-được-read_csv-trong-pandas)
 - [SQL (Nhóm xử lý sql)](#sql-nhóm-xử-lý-sql)
   - [Read (Nhóm đọc, lấy thông tin)](#read-nhóm-đọc-lấy-thông-tin)
     - [pd.read\_sql()](#pdread_sql)
   - [Write (Nhóm ghi dữ liệu)](#write-nhóm-ghi-dữ-liệu)
     - [DataFrame.to\_sql()](#dataframeto_sql)
-- [set\_option](#set_option)
 - [Series (Cấu trúc dữ liệu 1 chiều)](#series-cấu-trúc-dữ-liệu-1-chiều)
 - [DataFrame (tao dữ liêụ 2 chiều dạng bảng)](#dataframe-tao-dữ-liêụ-2-chiều-dạng-bảng)
 - [Display (Nhóm cung cấp thông tin)](#display-nhóm-cung-cấp-thông-tin)
-  - [.head()](#head)
-  - [.shape](#shape)
   - [.columns (Lấy danh sách tên các cột của dataframe)](#columns-lấy-danh-sách-tên-các-cột-của-dataframe)
   - [.tail()](#tail)
   - [.value\_counts() (đếm tần suât xuất hiện của các các giá trị trong một Series hoặc cột Dataframe)](#value_counts-đếm-tần-suât-xuất-hiện-của-các-các-giá-trị-trong-một-series-hoặc-cột-dataframe)
   - [pd.options.display.max\_rows](#pdoptionsdisplaymax_rows)
   - [unique() (Dùng để lấy các giá trị không trùng lặp trong một Series/cột)](#unique-dùng-để-lấy-các-giá-trị-không-trùng-lặp-trong-một-seriescột)
   - [.nunique() (Để đếm tổng số lượng các giá trị khác nhau trong một cột nào đó)](#nunique-để-đếm-tổng-số-lượng-các-giá-trị-khác-nhau-trong-một-cột-nào-đó)
-  - [.index()](#index)
+  - [.index()](#index-1)
   - [.info() (xem nhanh cấu trúc tổng quan của dữ liệu)](#info-xem-nhanh-cấu-trúc-tổng-quan-của-dữ-liệu)
-  - [.describe() (mô tả dữ liệu)](#describe-mô-tả-dữ-liệu)
   - [.dtype (Xem kiểu dữ liệu 1 series)](#dtype-xem-kiểu-dữ-liệu-1-series)
   - [.dtypes (Xem kiểu dữ liệu của tất cả các cột bằng)](#dtypes-xem-kiểu-dữ-liệu-của-tất-cả-các-cột-bằng)
   - [.isin() (kiểm tra một giá trị có nằm trong một danh sách/tập hợp giá trị hay không)](#isin-kiểm-tra-một-giá-trị-có-nằm-trong-một-danh-sáchtập-hợp-giá-trị-hay-không)
@@ -94,13 +92,52 @@
 - [.median() (Trung vị)](#median-trung-vị)
 - [.std() (Độ lệch chuẩn)](#std-độ-lệch-chuẩn)
 - [.var() (Phương sai)](#var-phương-sai)
-- [.quantile() (Lấy percentile)](#quantile-lấy-percentile)
-- [.round() (làm tròn sau dấu thập phân)](#round-làm-tròn-sau-dấu-thập-phân)
 - [ewm() (Trung bình động có trọng số)](#ewm-trung-bình-động-có-trọng-số)
 - [.expanding() (Tính từ đầu đến hiện tại)](#expanding-tính-từ-đầu-đến-hiện-tại)
 - [.pct\_change() (Tính phần trăm thay đổi)](#pct_change-tính-phần-trăm-thay-đổi)
 - [.diff() (Sai phân)](#diff-sai-phân)
 ---
+# set_option
+import pandas as pd
+
+pd.set_option("display.max_columns", None)
+pd.set_option("display.expand_frame_repr", False)
+
+df = pd.read_csv("data.csv", index_col=0)
+
+display(df)
+Vì None và False là hai giá trị đặc biệt trong Python, dùng để điều khiển cách Pandas hiển thị dữ liệu.
+1. None là gì?
+pd.set_option("display.max_columns", None)
+
+
+
+- None nghĩa là không giới hạn.
+- Pandas mặc định giới hạn số cột được hiển thị.
+- Đặt None nghĩa là yêu cầu hiển thị tất cả các cột.
+Ví dụ:
+- display.max_columns = 10: Hiển thị tối đa 10 cột.
+- display.max_columns = 50: Hiển thị tối đa 50 cột.
+- display.max_columns = None: Hiển thị tất cả cột.
+2. False là gì?
+pd.set_option("display.expand_frame_repr", False)
+
+
+
+- True: Cho phép Pandas chia DataFrame thành nhiều khối khi quá rộng.
+- False: Không chia thành nhiều khối, cố gắng hiển thị trên một dòng dài.
+3. Phân biệt nhanh
+Giá trị	Ý nghĩa
+True	Bật
+False	Tắt
+None	Không có giá trị / không giới hạn (tùy tham số)
+
+Bạn chỉ cần nhớ:
+pd.set_option("display.max_columns", None)pd.set_option("display.expand_frame_repr", False)
+
+
+
+Hai cấu hình này giúp DataFrame hiển thị đủ cột và không chủ động chia thành nhiều khối. Bạn có thể thử đổi False thành True để quan sát sự khác biệt.
 # File (Nhóm xử lý file)
 ## Read (Nhóm lấy dữ liệu)
 ### .read_csv() (lấy dữ liệu từ file)
@@ -132,14 +169,15 @@ li = pd.read_csv(
 - Input:
     + header=           : chỉ định dòng nào trong file được dùng làm tiêu đề cột. 0 là mặc định
     + name=             : cho phép tự định nghĩa tên cột
-    + sep=';'           : Phân cách
+    + sep=str           : Phân cách
     + decimal=','       : Nói cho Pandas dấu "," là dấu thập phân
     + parse_dates=[0]   : Bảo Pandas cột số 0 (cột đầu tiên) hãy chuyển thành kiểu ngày giờ.
     + low_memory=False: Hạn chế Pandas suy luận kiểu dữ liệu theo từng phần nhỏ của file, giúp việc xác định kiểu dữ liệu nhất quán hơn
-    + index_col=int : dùng để chỉ định cột nào được sử dụng làm chỉ mục của DataFrame thay vì tạo index mặc định từ 0, 1, 2, 3....
+    + index_col=int: dùng để chỉ định cột nào được sử dụng làm chỉ mục của DataFrame thay vì tạo index mặc định từ 0, 1, 2, 3....
 ```
-## Ask
-### sao file txt mà vãn dùng được read_csv trong pandas?
+#### .index
+#### Ask
+##### sao file txt mà vãn dùng được read_csv trong pandas?
 ```bash
 Vì pandas.read_csv() không bắt buộc file phải có đuôi .csv nhé. Nó có thể đọc cả file .txt, miễn là nội dung bên trong có cấu trúc dữ liệu dạng bảng và được phân tách bằng ký tự phù hợp.
 ```
@@ -407,47 +445,6 @@ df.to_sql(
 
 # Bảng students được tạo: SELECT * FROM students;
 ```
-# set_option
-import pandas as pd
-
-pd.set_option("display.max_columns", None)
-pd.set_option("display.expand_frame_repr", False)
-
-df = pd.read_csv("data.csv", index_col=0)
-
-display(df)
-Vì None và False là hai giá trị đặc biệt trong Python, dùng để điều khiển cách Pandas hiển thị dữ liệu.
-1. None là gì?
-pd.set_option("display.max_columns", None)
-
-
-
-- None nghĩa là không giới hạn.
-- Pandas mặc định giới hạn số cột được hiển thị.
-- Đặt None nghĩa là yêu cầu hiển thị tất cả các cột.
-Ví dụ:
-- display.max_columns = 10: Hiển thị tối đa 10 cột.
-- display.max_columns = 50: Hiển thị tối đa 50 cột.
-- display.max_columns = None: Hiển thị tất cả cột.
-2. False là gì?
-pd.set_option("display.expand_frame_repr", False)
-
-
-
-- True: Cho phép Pandas chia DataFrame thành nhiều khối khi quá rộng.
-- False: Không chia thành nhiều khối, cố gắng hiển thị trên một dòng dài.
-3. Phân biệt nhanh
-Giá trị	Ý nghĩa
-True	Bật
-False	Tắt
-None	Không có giá trị / không giới hạn (tùy tham số)
-
-Bạn chỉ cần nhớ:
-pd.set_option("display.max_columns", None)pd.set_option("display.expand_frame_repr", False)
-
-
-
-Hai cấu hình này giúp DataFrame hiển thị đủ cột và không chủ động chia thành nhiều khối. Bạn có thể thử đổi False thành True để quan sát sự khác biệt.
 # Series (Cấu trúc dữ liệu 1 chiều)
 **Ex**
 ```python
@@ -536,46 +533,6 @@ print(df)
 # 0  1  2  3  4  5
 ```
 # Display (Nhóm cung cấp thông tin)
-## .head()
-```bash
-- Một trong những phương pháp được sử dụng nhiều nhất để có được cái nhìn tổng quan nhanh về DataFrame là phương pháp head().
-- head() trả về các tiêu đề và số lượng hàng được chỉ định, bắt đầu từ trên cùng hoặc lấy ra n dòng đầu tiên.
-```
-**Ex**
-```python
-import pandas as pd
-
-df = pd.read_csv('data.csv')
-
-print(df.head(10)) # lấy ra 10 dòng dầu tiên
-print(df.head()) # tự động lấy ra 5 dòng đầu tiên (mặc địch)
-
-#    Duration  Pulse  Maxpulse  Calories
-# 0        60    110       130     409.1
-# 1        60    117       145     479.0
-# 2        60    103       135     340.0
-# 3        45    109       175     282.4
-# 4        45    117       148     406.0
-# 5        60    102       127     300.5
-# 6        60    110       136     374.0
-# 7        45    104       134     253.3
-# 8        30    109       133     195.1
-# 9        60     98       124     269.0
-#    Duration  Pulse  Maxpulse  Calories
-# 0        60    110       130     409.1
-# 1        60    117       145     479.0
-# 2        60    103       135     340.0
-# 3        45    109       175     282.4
-# 4        45    117       148     406.0
-```
-## .shape
-```bash
-- Trả về số lượng hàng cột có trong dataFrame
-```
-**Ex**
-```python
-print(df.shape)
-```
 ## .columns (Lấy danh sách tên các cột của dataframe)
 ```bash
 Dùng để:
@@ -762,32 +719,7 @@ dtypes: float64(1), object(1)
 memory usage: 176.0+ bytes
 None
 ```
-## .describe() (mô tả dữ liệu)
-**Ex**
-```python
-df = pd.DataFrame({    
-    'name': ['thinh', 'thang', 'tu', 'thang', 'thinh'],    
-    'age': [18,None,21,20,18]
-})
-#         age
-# count   4.00
-# mean   19.25
-# std     1.50
-# min    18.00
-# 25%    18.00
-# 50%    19.00
-# 75%    20.25
-# max    21.00
 
-# count = 4 → có 4 giá trị hợp lệ (bỏ qua None)
-# mean = 19.25 → trung bình: (18 + 21 + 20 + 18) / 4
-# std = 1.50 → độ lệch chuẩn (mức độ phân tán)
-# min = 18 → nhỏ nhất
-# 25% = 18 → Q1 (phần tư thứ 1)
-# 50% = 19 → median (trung vị)
-# 75% = 20.25 → Q3
-# max = 21 → lớn nhất
-```
 ## .dtype (Xem kiểu dữ liệu 1 series)
 **Syn**
 ```bash
@@ -2072,15 +2004,6 @@ df["rate"] = df["rate"].apply(
 # 0  12.3%
 # 1  56.8%
 ```
-- [.sum() (tính tổng)](#sum-tính-tổng)
-- [.cumsum() (cumulative sum) (Là tổng tích lũy / cộng dồn)](#cumsum-cumulative-sum-là-tổng-tích-lũy--cộng-dồn)
-- [.mean() (Dùng để tính giá trị trung bình)](#mean-dùng-để-tính-giá-trị-trung-bình)
-- [.median() (Trung vị)](#median-trung-vị)
-- [.std() (Độ lệch chuẩn)](#std-độ-lệch-chuẩn)
-- [.var() (Phương sai)](#var-phương-sai)
-- [.quantile() (Lấy percentile)](#quantile-lấy-percentile)
-- [.round() (làm tròn sau dấu thập phân)](#round-làm-tròn-sau-dấu-thập-phân)
----
 # .sum() (tính tổng)
 **Syn**
 ```bash
@@ -2207,26 +2130,6 @@ df["salary"].std()
 # .var() (Phương sai)
 ```bash
 df["salary"].var()
-```
-# .quantile() (Lấy percentile)
-```bash
-Dùng nhiều trong phát hiện outlier.
-```
-```bash
-df["salary"].quantile(0.25)
-df["salary"].quantile([0.25,0.5,0.75])
-```
-# .round() (làm tròn sau dấu thập phân)
-```python
-df = pd.DataFrame({
-    "A": [1.2345, 2.3456],
-    "B": [3.4567, 4.5678]
-})
-
-df = df.round(2)
-#       A     B
-# 0  1.23  3.46
-# 1  2.35  4.57
 ```
 # ewm() (Trung bình động có trọng số)
 ```python

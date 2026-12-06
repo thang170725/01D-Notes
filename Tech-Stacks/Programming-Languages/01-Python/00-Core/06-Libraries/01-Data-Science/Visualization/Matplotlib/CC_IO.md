@@ -8,7 +8,7 @@
   - [xlim \& ylim (Dùng để thiết lập phạm vi (giới hạn) trục x và trục y của biểu đồ.)](#xlim--ylim-dùng-để-thiết-lập-phạm-vi-giới-hạn-trục-x-và-trục-y-của-biểu-đồ)
 - [Config (Nhóm cấu hình)](#config-nhóm-cấu-hình)
 - [Axis()](#axis)
-  - [subplots() (Để cấu hình vùng hiển thị khi cần vẽ nhiều biểu đồ trong cùng 1 page)](#subplots-để-cấu-hình-vùng-hiển-thị-khi-cần-vẽ-nhiều-biểu-đồ-trong-cùng-1-page)
+- [subplots() (Để cấu hình vùng hiển thị khi cần vẽ nhiều biểu đồ trong cùng 1 page)](#subplots-để-cấu-hình-vùng-hiển-thị-khi-cần-vẽ-nhiều-biểu-đồ-trong-cùng-1-page)
   - [subplot()](#subplot)
     - [flatten()](#flatten)
   - [.subplots\_adjust() (dùng để điều chỉnh khoảng cách giữa các subplot (các biểu đồ con) trong cùng một figure)](#subplots_adjust-dùng-để-điều-chỉnh-khoảng-cách-giữa-các-subplot-các-biểu-đồ-con-trong-cùng-một-figure)
@@ -168,17 +168,14 @@ Tắt hoặc hiển thị trục X,Y trên hình ảnh (ẩn các số và vạc
 ```bash
 plt.axis(‘on | off’)
 ```
-## subplots() (Để cấu hình vùng hiển thị khi cần vẽ nhiều biểu đồ trong cùng 1 page)
-```bash
-Dùng khi vẽ phức tạp, nhiều axes, muốn quản lý dễ dàng.
-```
+# subplots() (Để cấu hình vùng hiển thị khi cần vẽ nhiều biểu đồ trong cùng 1 page)
 **Syn: subplots**
 ```bash
-self.fig, self.ax = plt.subplots(2, 2, figsize=(12, 5))
+fig, ax = plt.subplots(2, 2, figsize=(12, 5))
 
 - Output:
-    + fig: <class 'matplotlib.figure.Figure'>
-    + ax: là mảng numy 2d gồm các axes
+    + fig<class 'matplotlib.figure.Figure'>: khung hình tổng thể, giống như tờ giấy chứa các biểu đồ
+    + ax=numy 2d: các vùng vẽ biểu đồ nằm bên trong fig
 ```
 ## subplot()
 **Syn: subplot**
