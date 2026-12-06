@@ -1,16 +1,17 @@
-- [LightGBM](#lightgbm)
+- [LightGBM Introduction (là một thuật toán cũng như một model machine learning)](#lightgbm-introduction-là-một-thuật-toán-cũng-như-một-model-machine-learning)
   - [GOSS (Gradient-based One-Side Sampling - cách lấy mẫu dữ liệu thông minh trong LightGBM)](#goss-gradient-based-one-side-sampling---cách-lấy-mẫu-dữ-liệu-thông-minh-trong-lightgbm)
 - [Practices](#practices)
   - [Demo Pipeline của LightGBM bằng ý tưởng](#demo-pipeline-của-lightgbm-bằng-ý-tưởng)
 ---
-# LightGBM 
+# LightGBM Introduction (là một thuật toán cũng như một model machine learning)
+**Kiển thức nên học trước**
+[Link giới thiệu thuật toán boosting](Boosting.md)
+
 ```bash
-LightGBM - Light Gradient Boosting Machine là một model machine learning. 
-    Cụ thể hơn nó là dạng ensemble model - kết hợp nhiều mô hình nhỏ
+Cụ thể hơn nó là dạng ensemble model - kết hợp nhiều mô hình nhỏ
 
 Nó cùng “họ” XGBoost, CatBoost và được huấn luyện theo kiểu boosting
 ```
-**[Link giới thiệu thuật toán boosting](./Base.md#Boosting)**
 **Lịch sử ra đời**
 ```bash
 - Do Microsoft phát triển bắt đầu khoảng từ năm 2016
@@ -243,9 +244,7 @@ Dataset đơn giản:
 **Bước 0: Khởi tạo dự đoán ban đầu**
 ```bash
 LightGBM chưa có cây nào nên phải dự đoán một giá trị chung cho toàn bộ dữ liệu.
-    Với bài toán Regression (MSE), giá trị này chính là **trung bình của y**.
-
-y_pred0 = (100+120+150+170)/4=135
+    y_pred0 = (100+120+150+170)/4=135
 => Tất cả sample ban đầu: y_pred = [135, 135, 135, 135]
 
 Ban đầu:
@@ -256,9 +255,7 @@ Ban đầu:
     |3   |150|135     |
     |4   |170|135     |
 
-💡 Ý nghĩa:
-    Model hiện tại chỉ biết đoán:
-        > "Tôi chưa học gì cả nên mọi căn nhà đều có giá 135."
+💡 Ý nghĩa: Model hiện tại chỉ biết đoán -> "Tôi chưa học gì cả nên mọi căn nhà đều có giá 135."
 ```
 **Bước 1: Tính sai số - Pseudo Residual**
 ```bash

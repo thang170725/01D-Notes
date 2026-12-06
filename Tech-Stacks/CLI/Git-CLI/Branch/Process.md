@@ -1,10 +1,13 @@
+- [git fetch (Lấy các thông tin về commit mới từ central kiểm tra sự thay đổi)](#git-fetch-lấy-các-thông-tin-về-commit-mới-từ-central-kiểm-tra-sự-thay-đổi)
+  - [--prune](#--prune)
+  - [--track](#--track)
 - [git checkout (Tạo nhánh và chuyển sang nhánh đó (đây là cách cũ))](#git-checkout-tạo-nhánh-và-chuyển-sang-nhánh-đó-đây-là-cách-cũ)
   - [-b](#-b)
   - [--orphan (Tạo branch mới không có lịch sử)](#--orphan-tạo-branch-mới-không-có-lịch-sử)
 - [git branch (Dùng để tạo nhánh mới nhưng chưa chuyển sang)](#git-branch-dùng-để-tạo-nhánh-mới-nhưng-chưa-chuyển-sang)
   - [Display (Nhóm cung cấp thông tin)](#display-nhóm-cung-cấp-thông-tin)
     - [-l \& --list (chỉ liệt kê local branches trên máy của bạn, không phải toàn bộ nhánh trên GitHub)](#-l----list-chỉ-liệt-kê-local-branches-trên-máy-của-bạn-không-phải-toàn-bộ-nhánh-trên-github)
-    - [-a (Để xem nhánh trên cả local + remote.)](#-a-để-xem-nhánh-trên-cả-local--remote)
+    - [-a (Để xem nhánh trên cả local và remote)](#-a-để-xem-nhánh-trên-cả-local-và-remote)
     - [-r (liệt kê remote-tracking branches)](#-r-liệt-kê-remote-tracking-branches)
   - [Update (Nhóm cập cật)](#update-nhóm-cập-cật)
     - [-m (đổi tên nhánh)](#-m-đổi-tên-nhánh)
@@ -14,9 +17,6 @@
     - [-d (xóa nhanh trên máy local)](#-d-xóa-nhanh-trên-máy-local)
 - [git switch (vừa tạo branch vừa checkout sáng branch đó đây là cách mới)](#git-switch-vừa-tạo-branch-vừa-checkout-sáng-branch-đó-đây-là-cách-mới)
   - [-c (tạo nhánh mới đồng thời chuyển qua nhánh mới)](#-c-tạo-nhánh-mới-đồng-thời-chuyển-qua-nhánh-mới)
-- [git fetch (Lấy các thông tin về commit mới từ central, kiểm tra sự thay đổi)](#git-fetch-lấy-các-thông-tin-về-commit-mới-từ-central-kiểm-tra-sự-thay-đổi)
-  - [--prune](#--prune)
-  - [--track](#--track)
 - [git rebase (Tái cơ sở cho một nhánh)](#git-rebase-tái-cơ-sở-cho-một-nhánh)
   - [--abort](#--abort)
   - [-i](#-i)
@@ -31,6 +31,33 @@
 - [merge (gộp lịch sử commit, tức áp dụng các thay đổi changes/diffs không phải cộng file kiểu union)](#merge-gộp-lịch-sử-commit-tức-áp-dụng-các-thay-đổi-changesdiffs-không-phải-cộng-file-kiểu-union)
 - [`cherry-pick`, `interactive rebase`  dùng như thế nào](#cherry-pick-interactive-rebase--dùng-như-thế-nào)
 ---
+# git fetch (Lấy các thông tin về commit mới từ central kiểm tra sự thay đổi)
+**Nó làm gì?**
+```bash
+Git đi hỏi GitHub:
+  - Có commit mới nào không?
+  - Có branch mới nào không?
+  - Có branch nào thay đổi không?
+
+rồi cập nhật các remote-tracking branch:
+  - origin/main
+  - origin/dev2
+
+Nó KHÔNG:
+  - không sửa code working directory của bạn
+  - không merge vào branch đang đứng
+  - không commit gì cả
+=> An toàn.
+```
+**Syn**
+```bash
+git fetch origin # lấy thông tin / commit mới từ remote (origin) về, nhưng không merge vào branch hiện tại.
+```
+## --prune
+```bash
+git fetch --prune # --prune dọn các remote-tracking branch đã bị xóa
+```
+## --track
 # git checkout (Tạo nhánh và chuyển sang nhánh đó (đây là cách cũ))
 ## -b
 **Ex**
@@ -59,7 +86,7 @@ git branch dev2 # tạo nhánh dev2 nhưng chưa chuyển sang
 2. git branch -l
 3. git branch --list
 ```
-### -a (Để xem nhánh trên cả local + remote.)
+### -a (Để xem nhánh trên cả local và remote)
 **Syn**
 ```bash
 git branch -a
@@ -107,33 +134,6 @@ git branch -d <branch_name>
 ```bash
 git switch -c dev2 # -c = create
 ```
-# git fetch (Lấy các thông tin về commit mới từ central, kiểm tra sự thay đổi)
-**Nó làm gì?**
-```bash
-Git đi hỏi GitHub:
-  - Có commit mới nào không?
-  - Có branch mới nào không?
-  - Có branch nào thay đổi không?
-
-rồi cập nhật các remote-tracking branch:
-  - origin/main
-  - origin/dev2
-
-Nó KHÔNG:
-  - không sửa code working directory của bạn
-  - không merge vào branch đang đứng
-  - không commit gì cả
-=> An toàn.
-```
-**Syn**
-```bash
-git fetch origin # lấy thông tin / commit mới từ remote (origin) về, nhưng không merge vào branch hiện tại.
-```
-## --prune
-```bash
-git fetch --prune # --prune dọn các remote-tracking branch đã bị xóa
-```
-## --track
 # git rebase (Tái cơ sở cho một nhánh)
 **Ex**
 ```bash

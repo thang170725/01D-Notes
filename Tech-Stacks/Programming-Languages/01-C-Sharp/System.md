@@ -9,7 +9,7 @@
         - [Attributes (Truy cập các thuộc tính của phần tử)](#attributes-truy-cập-các-thuộc-tính-của-phần-tử)
         - [Name (Lấy tên phần tử)](#name-lấy-tên-phần-tử)
       - [CreateAttribute() (Tạo thuộc tính XML)](#createattribute-tạo-thuộc-tính-xml)
-      - [DocumentElement() (Lấy phần tử gốc)](#documentelement-lấy-phần-tử-gốc)
+      - [DocumentElement (Lấy phần tử gốc)](#documentelement-lấy-phần-tử-gốc)
       - [XmlElement (Đại diện cho một phần tử XML)](#xmlelement-đại-diện-cho-một-phần-tử-xml)
       - [XmlAttribute (Tạo và quản lý thuộc tính của phần tử XML)](#xmlattribute-tạo-và-quản-lý-thuộc-tính-của-phần-tử-xml)
   - [XmlNode (Đại diện cho một nút trong tài liệu XML)](#xmlnode-đại-diện-cho-một-nút-trong-tài-liệu-xml)
@@ -73,7 +73,7 @@ MessageBox.Show(ho.InnerText); // Nguyen Van
 ##### Attributes (Truy cập các thuộc tính của phần tử)
 ##### Name (Lấy tên phần tử)
 #### CreateAttribute() (Tạo thuộc tính XML)
-#### DocumentElement() (Lấy phần tử gốc)
+#### DocumentElement (Lấy phần tử gốc)
 **Ex**
 ```xml
 <ds>
@@ -111,9 +111,8 @@ XmlNode node = doc.SelectSingleNode("đường_dẫn_XPath");
 ```bash
 XmlNodeList danhSach = doc.SelectNodes("đường_dẫn_XPath");
 ```
-
-
-Ví dụ có file XML:
+**Ex**
+```xml
 <ds>
     <nhanvien manv="NV01">
         <hoten>
@@ -131,42 +130,7 @@ Ví dụ có file XML:
         <diachi>Da Nang</diachi>
     </nhanvien>
 </ds>
-
-
-Muốn tìm nhân viên NV01:
-XmlNode nv = doc.SelectSingleNode("/ds/nhanvien");
-
-
-Kết quả: Lấy nhân viên đầu tiên trong danh sách.
-
-Muốn lấy nhân viên có mã NV02:
-XmlNode nv = doc.SelectSingleNode(
-    "/ds/nhanvien[@manv='NV02']"
-);
-
-
-Kết quả: Lấy nút nhân viên NV02.
-
-Giải thích XPath:
-Thành phần	Ý nghĩa
-/	Bắt đầu từ nút gốc
-ds	Thẻ gốc
-nhanvien	Thẻ nhân viên
-@manv	Thuộc tính manv
-[@manv='NV02']	Điều kiện mã nhân viên bằng NV02
-
-Nếu không tìm thấy, SelectSingleNode() trả về null.
-
-Vì vậy thường phải kiểm tra:
-if (nv != null)
-{
-    MessageBox.Show("Tìm thấy nhân viên!");
-}
-else
-{
-    MessageBox.Show("Không tìm thấy!");
-}
-**Ex2: Tìm và lấy tất cả các nút thỏa mãn điều kiện**
+```
 ```c#
 XmlNodeList danhSach = doc.SelectNodes("/ds/nhanvien");
 
