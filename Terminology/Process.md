@@ -11,7 +11,6 @@
   - [Domain website (Được hiểu là một tên miền (url) trỏ tới website)](#domain-website-được-hiểu-là-một-tên-miền-url-trỏ-tới-website)
 - [Computer Network (mạng máy tính)](#computer-network-mạng-máy-tính)
   - [DNS (Domain Name System dùng để phân giải tên miền)](#dns-domain-name-system-dùng-để-phân-giải-tên-miền)
-  - [proxy](#proxy)
   - [nslookup ...](#nslookup-)
   - [Test-NetConnection -ComputerName 123.123.123.123 -Port 80](#test-netconnection--computername-123123123123--port-80)
   - [gRPC (Google Remote Procedure Call là một framework/protocol dùng để cho các service giao tiếp với nhau qua mạng)](#grpc-google-remote-procedure-call-là-một-frameworkprotocol-dùng-để-cho-các-service-giao-tiếp-với-nhau-qua-mạng)
@@ -96,7 +95,6 @@ New gTLD (mới)
 ```bash
 google.com A → 142.250.190.78
 ```
-## proxy
 ## nslookup ...
 **Ex**
 ```bash

@@ -58,7 +58,6 @@ GoF Design Patterns
 │     ├── Decorator
 │     ├── Facade
 │     ├── Flyweight
-│     └── Proxy
 │
 └── Behavioral
       ├── Observer
@@ -77,7 +76,7 @@ Bạn không cần học thuộc 23 cái ngay.
 
 Trong thực tế, Factory, Strategy, Adapter, Observer, Builder, Singleton, Decorator, Facade là những cái rất đáng hiểu trước.
 
-3. Factory Pattern
+1. Factory Pattern
 Vấn đề
 
 Bạn cần tạo object tùy theo loại.
@@ -508,8 +507,6 @@ Spring Boot
 │
 ├── Factory
 │
-├── Proxy
-│
 ├── Template Method
 │
 ├── Strategy
@@ -539,7 +536,7 @@ Hãy hiểu:
 
 Pattern giải quyết vấn đề thiết kế nào?
 
-12. Cách học GoF hiệu quả
+1.  Cách học GoF hiệu quả
 
 Mình khuyên không học:
 
