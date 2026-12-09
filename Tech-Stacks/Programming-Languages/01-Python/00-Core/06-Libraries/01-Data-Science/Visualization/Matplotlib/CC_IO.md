@@ -13,7 +13,7 @@
     - [flatten()](#flatten)
   - [.subplots\_adjust() (dùng để điều chỉnh khoảng cách giữa các subplot (các biểu đồ con) trong cùng một figure)](#subplots_adjust-dùng-để-điều-chỉnh-khoảng-cách-giữa-các-subplot-các-biểu-đồ-con-trong-cùng-một-figure)
 - [figure() (Cài đặt kích thước của một khung hình)](#figure-cài-đặt-kích-thước-của-một-khung-hình)
-  - [tight\_layout() (Để các biểu đồ không bị chồng lên nhau nếu một giao diện có nhiều biểu đồ)](#tight_layout-để-các-biểu-đồ-không-bị-chồng-lên-nhau-nếu-một-giao-diện-có-nhiều-biểu-đồ)
+- [tight\_layout() (Để các biểu đồ không bị chồng lên nhau nếu một giao diện có nhiều biểu đồ)](#tight_layout-để-các-biểu-đồ-không-bị-chồng-lên-nhau-nếu-một-giao-diện-có-nhiều-biểu-đồ)
 - [.colorbar()](#colorbar)
 - [.legend() (Hiển thị chú thích)](#legend-hiển-thị-chú-thích)
 - [.grid() (Hiện lưới)](#grid-hiện-lưới)
@@ -323,7 +323,7 @@ plt.figure(figsize=(10,4)) # cài đặt khung hình với kích thước 10x4 i
 plt.imshow(digits.images[0], cmap='gray')
 plt.show()
 ```
-## tight_layout() (Để các biểu đồ không bị chồng lên nhau nếu một giao diện có nhiều biểu đồ)
+# tight_layout() (Để các biểu đồ không bị chồng lên nhau nếu một giao diện có nhiều biểu đồ)
 **Syn**
 ```bash
 plt.tight_layout()

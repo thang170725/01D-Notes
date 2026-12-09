@@ -51,9 +51,9 @@ Phong cách  Khá “thô” nếu không chỉnh                           Mặ
 ```
 # Chart (Nhóm vẽ biểu đồ)
 ## .lineplot() (vẽ biểu đồ đường )
+**Dùng để làm gì?**
 ```bash
-Dùng để làm gì?
-    - Hiển thị xu hướng theo thời gian hoặc thứ tự.
+Hiển thị xu hướng theo thời gian hoặc thứ tự.
 ```
 **Syn**
 ```bash
@@ -68,7 +68,9 @@ sns.lineplot(
     estimator='mean',
     errorbar=('ci',95),
     markers=False,
-    dashes=True
+    dashes=True,
+    color="steelblue",
+    linewidth=0.8
 )
 
 - Input:
@@ -76,6 +78,8 @@ sns.lineplot(
     + x     : Biến trục X
     + y     : Biến trục Y
     + ax    : dùng để chỉ vẽ vào đâu. ax=axes[i] nghĩa là: "Vẽ lineplot này vào subplot số i"
+    + color=str: 
+    + linewidth=float: độ dày đường biểu diễn
 ```
 **Ex: Với dữ liệu dạng time series điện năng**
 ```python

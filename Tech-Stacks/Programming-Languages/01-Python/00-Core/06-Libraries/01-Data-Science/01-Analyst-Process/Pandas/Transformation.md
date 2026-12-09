@@ -3,7 +3,7 @@
   - [.concat() (nối hoặc thêm dữ liệu mới vào dataframe)](#concat-nối-hoặc-thêm-dữ-liệu-mới-vào-dataframe)
   - [fillna()](#fillna)
   - [.values \& to\_numpy()](#values--to_numpy)
-  - [.sort\_values()](#sort_values)
+- [.sort\_values() (Là hàm sắp xếp của pandas)](#sort_values-là-hàm-sắp-xếp-của-pandas)
   - [.groupby() (dùng để nhóm dữ liệu)](#groupby-dùng-để-nhóm-dữ-liệu)
   - [.transform()](#transform)
   - [qcut()](#qcut)
@@ -19,47 +19,27 @@
   - [.query() (Lọc bằng biểu thức)](#query-lọc-bằng-biểu-thức)
 ---
 # .name (đặt tên cho DataFrame trong Pandas)
-1. Hiểu qua ví dụ
-Giả sử file CSV có dữ liệu:
+**Ex**
+*Giả sử file CSV có dữ liệu*
+```bash
 Date;MT_001;MT_002
 01/01/2012 00:00;1,25;2,50
 01/01/2012 00:15;1,30;2,60
 01/01/2012 00:30;1,35;2,70
-Khi đọc bằng:
-raw = pd.read_csv(    input_path,    sep=";",    decimal=",",    parse_dates=[0],    index_col=0)
-DataFrame sẽ có dạng:
-	MT_001	MT_002
-01/01/2012 00:00	1.25	2.50
-01/01/2012 00:15	1.30	2.60
-01/01/2012 00:30	1.35	2.70
-Lúc này:
-- index_col=0: lấy cột đầu tiên làm Index.
-- parse_dates=[0]: chuyển cột đầu tiên thành kiểu ngày giờ (datetime).
-- raw.index.name = "timestamp": đặt tên cho Index là timestamp.
-2. Trước và sau khi đặt tên
-Trước:
-print(raw.index.name)
-Kết quả:
-None
-Sau:
-raw.index.name = "timestamp"print(raw.index.name)
-Kết quả:
-timestamp
-3. Phân biệt raw.index.name và raw.columns.name
-Thuộc tính	Ý nghĩa
-raw.index.name	Tên của Index (trục hàng)
-raw.columns.name	Tên của Index cột (trục cột)
-raw.columns	Danh sách tên các cột
-raw.index	Danh sách các chỉ mục hàng
-Ví dụ:
-raw.index.name = "timestamp"raw.columns.name = "meter_id"
-Khi đó, DataFrame có thể được hiểu là:
-- Hàng đại diện cho thời điểm đo.
-- Cột đại diện cho mã công tơ điện.
-- Giá trị trong bảng đại diện cho mức tiêu thụ điện.
-Tóm lại: raw.index.name = "timestamp" không tạo thêm một cột mới, không thay đổi dữ liệu. Nó chỉ đặt nhãn cho trục Index để DataFrame dễ hiểu và dễ quản lý hơn.
+```
+```py
+raw = pd.read_csv(
+    input_path,
+    sep=";",
+    decimal=",",
+    parse_dates=[0],
+    index_col=0
+)
 
-Một bước hữu ích tiếp theo là tìm hiểu set_index() và reset_index() vì hai hàm này giúp bạn chuyển đổi giữa cột dữ liệu và Index khi xử lý Time Series.
+print(raw.index.name) # None
+raw.index.name = "timestamp"
+print(raw.index.name) # timestamp
+```
 # .rename() | .rename (Dùng để đổi tên cột hoặc chỉ mục của dataframe)
 **Syn**
 ```bash
@@ -201,10 +181,7 @@ df = df['size'].to_numpy()
 
 print(df, type(df)) # [ 850  900 1200 1500] <class 'numpy.ndarray'>
 ```
-## .sort_values()
-```bash
-- Là hàm sắp xếp của pandas.
-```
+# .sort_values() (Là hàm sắp xếp của pandas)
 **Syn**
 ```bash
 df.sort_values(

@@ -1,6 +1,34 @@
+- [.min()](#min)
+- [.max()](#max)
+- [.mean() (Dùng để tính giá trị trung bình)](#mean-dùng-để-tính-giá-trị-trung-bình)
 - [.quantile() (dùng để tính phân vị Quantile của dữ liệu)](#quantile-dùng-để-tính-phân-vị-quantile-của-dữ-liệu)
 - [.round() (làm tròn sau dấu thập phân)](#round-làm-tròn-sau-dấu-thập-phân)
 ---
+# .min()
+# .max()
+# .mean() (Dùng để tính giá trị trung bình)
+**Ex1: mean với series**
+```python
+import pandas as pd
+
+scores = pd.Series([8, 7, 9, 6, 10])
+
+print(scores.mean()) # 8.0
+```
+**Ex2: mean với Dataframe**
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    'Math': [8, 7, 9],
+    'English': [6, 8, 7]
+})
+
+print(df.mean())
+# Math       8.0
+# English    7.0
+# dtype: float64
+```
 # .quantile() (dùng để tính phân vị Quantile của dữ liệu)
 **Quantile giúp ích gì trong Data Science?**
 ```bash

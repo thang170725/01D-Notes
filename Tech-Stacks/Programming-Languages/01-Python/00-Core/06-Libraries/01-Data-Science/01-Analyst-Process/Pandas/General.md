@@ -88,7 +88,6 @@
   - [.format()](#format)
 - [.sum() (tính tổng)](#sum-tính-tổng)
 - [.cumsum() (cumulative sum) (Là tổng tích lũy / cộng dồn)](#cumsum-cumulative-sum-là-tổng-tích-lũy--cộng-dồn)
-- [.mean() (Dùng để tính giá trị trung bình)](#mean-dùng-để-tính-giá-trị-trung-bình)
 - [.median() (Trung vị)](#median-trung-vị)
 - [.std() (Độ lệch chuẩn)](#std-độ-lệch-chuẩn)
 - [.var() (Phương sai)](#var-phương-sai)
@@ -2064,29 +2063,6 @@ print(df.cumsum())
 # 0  1   4
 # 1  3   9
 # 2  6  15
-```
-# .mean() (Dùng để tính giá trị trung bình)
-**Ex1: mean với series**
-```python
-import pandas as pd
-
-scores = pd.Series([8, 7, 9, 6, 10])
-
-print(scores.mean()) # 8.0
-```
-**Ex2: mean với Dataframe**
-```python
-import pandas as pd
-
-df = pd.DataFrame({
-    'Math': [8, 7, 9],
-    'English': [6, 8, 7]
-})
-
-print(df.mean())
-# Math       8.0
-# English    7.0
-# dtype: float64
 ```
 # .median() (Trung vị)
 ```bash
