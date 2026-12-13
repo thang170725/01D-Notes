@@ -4,6 +4,9 @@
 - [Cài bộ gõ tiếng việt (linux)](#cài-bộ-gõ-tiếng-việt-linux)
 - [Gỡ, xóa phần mềm, …](#gỡ-xóa-phần-mềm-)
 - [Cách mở khóa Office 365](#cách-mở-khóa-office-365)
+- [cloc (đếm số lượng dòng trong các file)](#cloc-đếm-số-lượng-dòng-trong-các-file)
+  - [Installation](#installation)
+  - [--version (Kiểm tra đã cài thành công)](#--version-kiểm-tra-đã-cài-thành-công)
 ---
 # Install & run .deb
 ```bash
@@ -56,3 +59,34 @@ ffmpeg -i dance_korea.mp4 -c:v libx264 -c:a aac output.mp4 # thường xuất hi
 2. nhập số 2
 3. nhập số 1
 ```
+# cloc (đếm số lượng dòng trong các file)
+## Installation
+**Ubuntu / Debian**
+```bash
+sudo apt update
+sudo apt install cloc
+```
+**Fedora**
+```bash
+sudo dnf install cloc
+```
+**Arch Linux**
+```bash
+sudo pacman -S cloc
+```
+## --version (Kiểm tra đã cài thành công)
+**Ex: Đếm toàn bộ project**
+```bash
+cloc .
+```
+**Ex: Chỉ đếm Python**
+```bash
+cloc . --include-lang=Python
+```
+**Ex: Bỏ qua các thư mục không cần thống kê**
+```bash
+cloc . --exclude-dir=.venv,__pycache__,node_modules,.git
+```
+Lưu ý: cloc là công cụ độc lập, không cần cài vào virtual environment Python (.venv).
+
+cloc . --vcs=git
