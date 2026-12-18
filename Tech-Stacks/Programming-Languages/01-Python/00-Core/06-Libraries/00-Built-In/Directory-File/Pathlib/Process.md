@@ -12,6 +12,7 @@
   - [.resolve() (dùng để chuyển đường dẫn thành đường dẫn tuyệt đối)](#resolve-dùng-để-chuyển-đường-dẫn-thành-đường-dẫn-tuyệt-đối)
 - [stem (tên file không bao gồm phần đuôi mở rộng)](#stem-tên-file-không-bao-gồm-phần-đuôi-mở-rộng)
 - [with\_name() (tạo ra một đường dẫn mới bằng cách thay tên file, nhưng giữ nguyên thư mục chứa file)](#with_name-tạo-ra-một-đường-dẫn-mới-bằng-cách-thay-tên-file-nhưng-giữ-nguyên-thư-mục-chứa-file)
+- [unlink() (dùng để xóa một file khỏi ổ đĩa)](#unlink-dùng-để-xóa-một-file-khỏi-ổ-đĩa)
 ---
 # Path (Tạo đối tượng)
 ```bash
@@ -284,3 +285,86 @@ new_file = output_file.with_name("report.json")
 print(new_file) # D:\data\report.json
 # Lưu ý: with_name() chỉ tạo đối tượng đường dẫn mới, không tự tạo file trên ổ đĩa.
 ```
+# unlink() (dùng để xóa một file khỏi ổ đĩa)
+
+Trong dự án Zalo Bot của bạn, dòng QR_FILE.unlink(missing_ok=True) có nhiệm vụ xóa ảnh QR cũ trước khi tạo QR mới.
+1. unlink() thuộc thư viện nào?
+from pathlib import Path
+Ví dụ tạo một đường dẫn:
+from pathlib import PathQR_FILE = Path("qr/qr.png")
+Lúc này QR_FILE là một đối tượng Path, có thể sử dụng các phương thức như:
+- .exists() – kiểm tra file có tồn tại không.
+- .unlink() – xóa file.
+- .mkdir() – tạo thư mục.
+- .rename() – đổi tên file.
+- .read_text() – đọc nội dung file dạng văn bản.
+- .write_text() – ghi nội dung vào file dạng văn bản.
+2. Cú pháp unlink()
+Path.unlink(missing_ok=False)
+Có 1 tham số:
+Tham số	Ý nghĩa
+missing_ok	Cho phép file không tồn tại mà không báo lỗi
+Có hai trường hợp:
+
+Trường hợp 1:
+QR_FILE.unlink()
+- File tồn tại: xóa file.
+- File không tồn tại: báo lỗi FileNotFoundError.
+Trường hợp 2:
+QR_FILE.unlink(missing_ok=True)
+- File tồn tại: xóa file.
+- File không tồn tại: bỏ qua, không báo lỗi.
+3. Ví dụ thực tế
+Giả sử cấu trúc thư mục:
+project/
+├── main.py
+└── qr/
+    └── qr.png
+File qr.png đang chứa mã QR đăng nhập Zalo cũ.
+
+Code:
+from pathlib import PathQR_FILE = Path("qr/qr.png")QR_FILE.unlink(missing_ok=True)print("Đã xóa QR cũ")
+Kết quả:
+Đã xóa QR cũ
+Sau khi chạy:
+project/
+├── main.py
+└── qr/
+File qr.png đã bị xóa.
+4. Phân tích đoạn code Zalo Bot của bạn
+Đoạn code:
+QR_FILE.unlink(missing_ok=True)if request("/relogin", {"forceQR": True}).get("success") is not True:    raise RuntimeError("Bridge từ chối relogin")print(    "Đang tạo QR; chờ quét và xác nhận trong Zalo. Nhấn Ctrl+C để ngừng chờ.",    flush=True)
+Giải thích thứ tự thực hiện:
+1. Xóa QR cũ
+   QR_FILE.unlink(missing_ok=True)
+   
+   
+   Xóa ảnh QR cũ nếu tồn tại.
+2. Yêu cầu Bridge đăng nhập lại
+   request("/relogin", {"forceQR": True})
+   
+   
+   Gửi yêu cầu tạo QR mới.
+3. Kiểm tra kết quả
+   .get("success") is not True
+   
+   
+   Nếu Bridge không trả về success = True, chương trình báo lỗi.
+4. Thông báo cho người vận hành
+   print("Đang tạo QR...", flush=True)
+   
+   
+   In thông báo và đẩy nội dung ra terminal ngay lập tức.
+5. Một số phương thức pathlib nên biết
+Phương thức	Chức năng	Ví dụ
+exists()	Kiểm tra tồn tại	p.exists()
+unlink()	Xóa file	p.unlink()
+mkdir()	Tạo thư mục	p.mkdir()
+rmdir()	Xóa thư mục rỗng	p.rmdir()
+rename()	Đổi tên file	"p.rename(""new.png"")"
+is_file()	Kiểm tra có phải file	p.is_file()
+is_dir()	Kiểm tra có phải thư mục	p.is_dir()
+stat()	Lấy thông tin file	p.stat()
+Lưu ý: unlink() chỉ xóa file hoặc symbolic link, không dùng để xóa thư mục thông thường. Muốn xóa thư mục rỗng thì dùng rmdir().
+
+Tóm lại: Trong code đăng nhập Zalo của bạn, QR_FILE.unlink(missing_ok=True) giúp loại bỏ QR cũ để tránh nhầm lẫn giữa mã QR đăng nhập cũ và mã QR mới.

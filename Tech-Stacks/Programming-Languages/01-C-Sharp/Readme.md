@@ -10,6 +10,7 @@
   - [string (Chuỗi)](#string-chuỗi)
     - [$ (String interpolation)](#-string-interpolation)
     - [.Trim() (Loại bỏ khoảng trắng ở đầu và cuối chuỗi)](#trim-loại-bỏ-khoảng-trắng-ở-đầu-và-cuối-chuỗi)
+    - [string.Format(...)](#stringformat)
   - [var](#var)
     - [ToString() (Chuyển một giá trị hoặc đối tượng thành kiểu chuỗi string)](#tostring-chuyển-một-giá-trị-hoặc-đối-tượng-thành-kiểu-chuỗi-string)
     - [string.IsNullOrEmpty() (Kiểm tra chuỗi có bị null hoặc rỗng hay không)](#stringisnullorempty-kiểm-tra-chuỗi-có-bị-null-hoặc-rỗng-hay-không)
@@ -152,6 +153,19 @@ tenChuoi.Trim()
 ```csharp
 string maNV = txtMaNV.Text.Trim();
 ```
+### string.Format(...)
+Cú pháp:
+
+C#
+string s = string.Format("mẫu {0} {1}", giá_trị_0, giá_trị_1);
+Cách dùng: Ghép các biến từ giao diện WinForms vào chuỗi tham số truy vấn (?ma=...&ten=...) để nối vào URL gọi Web API (POST, PUT).
+
+Ví dụ:
+
+C#
+string postString = string.Format("?ma={0}&ten={1}&gia={2}&madm={3}",
+    txtMaSP.Text, txtTenSP.Text, txtDonGia.Text, cboDanhMuc.SelectedValue);
+Kết quả giả định: postString thành "?ma=111&ten=abc&gia=400&madm=1".
 ## var 
 **Ex**
 ```csharp

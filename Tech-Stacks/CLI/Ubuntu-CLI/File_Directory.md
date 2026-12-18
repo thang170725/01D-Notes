@@ -6,7 +6,7 @@
   - [cat](#cat)
 - [Remove (Xóa)](#remove-xóa)
   - [rmdir](#rmdir)
-- [chmod (change mode, dùng để thay đổi quyền (permission) của file hoặc thư mục trên Linux/macOS)](#chmod-change-mode-dùng-để-thay-đổi-quyền-permission-của-file-hoặc-thư-mục-trên-linuxmacos)
+- [chmod (change mode dùng để thay đổi quyền permission của file hoặc thư mục trên Linux macOS)](#chmod-change-mode-dùng-để-thay-đổi-quyền-permission-của-file-hoặc-thư-mục-trên-linux-macos)
 ---
 # Create & Config (Tạo & Cấu hình)
 ## mkdir & touch
@@ -46,8 +46,8 @@ cat file.text # Liệt kê nội dung của file.txt
 ```bash
 xóa thư mục thư mục a phải là thư mục trống.
 ```
-# chmod (change mode, dùng để thay đổi quyền (permission) của file hoặc thư mục trên Linux/macOS)
-**Ex**
+# chmod (change mode dùng để thay đổi quyền permission của file hoặc thư mục trên Linux macOS)
+**Ex: thay đổi quyền để chạy run.sh**
 ```bash
 Bạn có file: run.sh
   Nội dung:

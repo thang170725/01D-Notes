@@ -19,6 +19,14 @@
       - [ReplaceChild() (Thay nút cũ bằng nút mới)](#replacechild-thay-nút-cũ-bằng-nút-mới)
       - [SelectSingleNode() (Tìm một nút theo XPath)](#selectsinglenode-tìm-một-nút-theo-xpath)
       - [SelectNodes() (Tìm nhiều nút theo XPath)](#selectnodes-tìm-nhiều-nút-theo-xpath)
+  - [DataSource, DisplayMember, ValueMember (ComboBox \& DataGridView)](#datasource-displaymember-valuemember-combobox--datagridview)
+  - [cboDanhMuc.SelectedValue](#cbodanhmucselectedvalue)
+  - [dataGridView1\_CellClick \& Rows\[d\].Cells\[i\].ValueCú pháp:C#private void dataGridView1\_CellClick(object sender, DataGridViewCellEventArgs e)](#datagridview1_cellclick--rowsdcellsivaluecú-phápcprivate-void-datagridview1_cellclickobject-sender-datagridviewcelleventargs-e)
+- [Runtime](#runtime)
+  - [Serialization](#serialization)
+    - [DataContractJsonSerializer (Tạo bộ đọc/chuyển dữ liệu JSON trả về từ Web API thành đối tượng, mảng hoặc kiểu bool trong C# WinForms)](#datacontractjsonserializer-tạo-bộ-đọcchuyển-dữ-liệu-json-trả-về-từ-web-api-thành-đối-tượng-mảng-hoặc-kiểu-bool-trong-c-winforms)
+      - [.ReadObject(...) (Đọc luồng dữ liệu trả về từ API (thông qua GetResponseStream()) và biến nó thành đối tượng C# theo kiểu đã khai báo ở DataContractJsonSerializer.)](#readobject-đọc-luồng-dữ-liệu-trả-về-từ-api-thông-qua-getresponsestream-và-biến-nó-thành-đối-tượng-c-theo-kiểu-đã-khai-báo-ở-datacontractjsonserializer)
+      - [.GetResponseStream() (Mở luồng dữ liệu (stream) từ phản hồi HTTP trả về của Web API để truyền thẳng cho ReadObject(...) đọc.)](#getresponsestream-mở-luồng-dữ-liệu-stream-từ-phản-hồi-http-trả-về-của-web-api-để-truyền-thẳng-cho-readobject-đọc)
 ---
 # System Introduction (là thư viện chứa các chức năng cơ bản có sẵn trong C sharp giúp lập trình viên không phải tự viết lại từ đầu)
 **Ex** 
@@ -235,3 +243,103 @@ NV02	Tran	Binh	Da Nang
 
 
 Lưu ý: Ví dụ trên giả sử XML có đầy đủ các thẻ và thuộc tính cần thiết. Nếu dữ liệu có thể thiếu, cần kiểm tra null trước khi gọi .InnerText hoặc .Value.
+
+## DataSource, DisplayMember, ValueMember (ComboBox & DataGridView)
+Cú pháp:
+
+C#
+dataGridView1.DataSource = mảng_hoặc_list;
+cboDanhMuc.DataSource = mảng_hoặc_list;
+cboDanhMuc.DisplayMember = "TênCộtHiểnThị";
+cboDanhMuc.ValueMember = "TênCộtGiáTrị";
+Cách dùng: Đổ dữ liệu đã nhận từ API lên lưới DataGridView hoặc danh sách thả xuống ComboBox (hiển thị tên cho người dùng nhìn, nhưng lấy mã qua SelectedValue để gửi API).
+
+Ví dụ:
+
+C#
+cboDanhMuc.DataSource = arr1;
+cboDanhMuc.DisplayMember = "TenDanhMuc";
+cboDanhMuc.ValueMember = "MaDanhMuc";
+Kết quả giả định: cboDanhMuc hiện "Điện tử", "Gia dụng"; khi chọn "Gia dụng" thì cboDanhMuc.SelectedValue trả về
+
+## cboDanhMuc.SelectedValue
+Cú pháp:
+
+C#
+cboDanhMuc.SelectedValue
+Cách dùng: Lấy giá trị mã (đã khai báo ở ValueMember) của mục đang được chọn trong ComboBox để ghép tham số gọi API Thêm/Sửa.
+
+Ví dụ:
+
+C#
+string postString = string.Format("?ma={0}&ten={1}&gia={2}&madm={3}",
+    txtMaSP.Text, txtTenSP.Text, txtDonGia.Text, cboDanhMuc.SelectedValue);
+Kết quả giả định: Nếu trên ComboBox đang chọn "Gia dụng" (có MaDanhMuc = 2), cboDanhMuc.SelectedValue trả về 2, tạo chuỗi "...&madm=2".
+## dataGridView1_CellClick & Rows[d].Cells[i].ValueCú pháp:C#private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+{
+    int d = e.RowIndex;
+    txtMaSP.Text = dataGridView1.Rows[d].Cells[0].Value.ToString();
+}
+Cách dùng: Đổ dữ liệu của dòng người dùng vừa bấm trên lưới DataGridView ngược lên các ô nhập (TextBox, ComboBox) để tiện Sửa hoặc Xóa (nhớ kiểm tra e.RowIndex >= 0 khi đi thi để tránh bấm nhầm tiêu đề cột bị lỗi).Ví dụ:C#int d = e.RowIndex;
+txtMaSP.Text = dataGridView1.Rows[d].Cells[0].Value.ToString();
+txtTenSP.Text = dataGridView1.Rows[d].Cells[1].Value.ToString();
+txtDonGia.Text = dataGridView1.Rows[d].Cells[2].Value.ToString();
+cboDanhMuc.SelectedValue = dataGridView1.Rows[d].Cells[3].Value;
+Kết quả giả định: Bấm vào dòng Quạt trần nhật (Ma = 1, DonGia = 2000000, MaDanhMuc = 1) thì txtMaSP hiện "1", txtTenSP hiện "Quạt trần nhật", txtDonGia hiện "2000000", cboDanhMuc chọn đúng danh mục 1.   
+MessageBox.Show(...) & gọi lại hàm nạp dữ liệu (ví dụ HienThi())
+Cú pháp:
+
+C#
+MessageBox.Show("Nội dung thông báo");
+TenHamLoadLaiDuLieu();
+Cách dùng: Báo kết quả Thêm / Sửa / Xóa cho người dùng trên WinForms, rồi gọi lại hàm lấy dữ liệu (GET) để lưới DataGridView cập nhật ngay dòng mới.
+
+Ví dụ:
+
+C#
+if (kq == true)
+{
+    MessageBox.Show("Thêm thành công!");
+    HienThiSanPham();
+}
+else
+{
+    MessageBox.Show("Thêm thất bại!");
+}
+Kết quả giả định: Hiện hộp thoại "Thêm thành công!"; sau khi bấm OK, DataGridView tự hiển thị thêm sản phẩm vừa tạo.
+# Runtime
+## Serialization
+### DataContractJsonSerializer (Tạo bộ đọc/chuyển dữ liệu JSON trả về từ Web API thành đối tượng, mảng hoặc kiểu bool trong C# WinForms)
+**Syn**
+```bash
+DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(KiểuDữLiệu));
+```
+**Ex**
+```c#
+DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(SanPham[]));
+// Kết quả giả định: js sẵn sàng đọc chuỗi JSON [{"Ma":1,"Ten":"Quạt trần nhật"}] thành mảng SanPham[] (hoặc đọc true thành bool).
+```
+#### .ReadObject(...) (Đọc luồng dữ liệu trả về từ API (thông qua GetResponseStream()) và biến nó thành đối tượng C# theo kiểu đã khai báo ở DataContractJsonSerializer.)
+**Syn**
+```bash
+object data = js.ReadObject(stream);
+
+```
+**Ex**
+```python
+object data = js.ReadObject(response.GetResponseStream());
+SanPham[] arr = data as SanPham[];
+# Kết quả giả định: data chứa mảng 2 sản phẩm và ép kiểu as SanPham[] thành arr có arr.Length == 2 (với bool thì ép (bool)data ra true).
+```
+#### .GetResponseStream() (Mở luồng dữ liệu (stream) từ phản hồi HTTP trả về của Web API để truyền thẳng cho ReadObject(...) đọc.)
+**Syn**
+```bash
+Stream stream = response.GetResponseStream();
+```
+**Ex**
+```C#
+WebResponse response = request.GetResponse();
+DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(SanPham[]));
+SanPham[] arr = js.ReadObject(response.GetResponseStream()) as SanPham[];
+// Kết quả giả định: arr nhận được mảng sản phẩm từ API, ví dụ arr[0].Ten là "Quạt trần nhật" (hoặc khi gọi POST/PUT/DELETE trả về bool thì ép (bool) ra true).
+```

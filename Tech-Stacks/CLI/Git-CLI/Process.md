@@ -14,15 +14,17 @@
 - [git config pull (đây là cách pull cũ)](#git-config-pull-đây-là-cách-pull-cũ)
 - [git push](#git-push)
   - [-u | --set-upstream (push lên github đồng thời git nhớ url để lần sau pull push)](#-u----set-upstream-push-lên-github-đồng-thời-git-nhớ-url-để-lần-sau-pull-push)
-  - [-f | --force](#-f----force)
+  - [-f | --force (push đè nhánh)](#-f----force-push-đè-nhánh)
   - [--delete (xóa nhánh trên github)](#--delete-xóa-nhánh-trên-github)
+  - [--force-with-lease](#--force-with-lease)
 - [git reset](#git-reset)
 - [git remote (Dùng để kết nối môt repository git cục bộ (trên máy tính của bạn) với một repository từ xa (trên gitHub))](#git-remote-dùng-để-kết-nối-môt-repository-git-cục-bộ-trên-máy-tính-của-bạn-với-một-repository-từ-xa-trên-github)
   - [-v (Xem remote hiện tại là gì)](#-v-xem-remote-hiện-tại-là-gì)
   - [add](#add)
   - [set-url (Khi bạn muốn dùng remote origin nhưng trỏ tới repo mới)](#set-url-khi-bạn-muốn-dùng-remote-origin-nhưng-trỏ-tới-repo-mới)
-- [git add](#git-add)
-- [git commit](#git-commit)
+- [git add (Đưa vào khu vực tổ chức staging area nói với git những thay đổi nào muốn lưu lại)](#git-add-đưa-vào-khu-vực-tổ-chức-staging-area-nói-với-git-những-thay-đổi-nào-muốn-lưu-lại)
+  - [-A](#-a)
+- [git commit (đưa vào kho lưu trữ repository)](#git-commit-đưa-vào-kho-lưu-trữ-repository)
 - [Display (Nhóm cung cấp thông tin)](#display-nhóm-cung-cấp-thông-tin)
   - [git status (Dùng để xem trạng thái repo hiện tại)](#git-status-dùng-để-xem-trạng-thái-repo-hiện-tại)
   - [git log (Hiển thị lịch sử các commit)](#git-log-hiển-thị-lịch-sử-các-commit)
@@ -247,7 +249,7 @@ git push -u origin feature/login # rõ ràng nhất.
 # Tư duy Lần đầu: git push -u origin feature/login = "Đẩy branch này lên GitHub và nhớ đây là branch remote của tôi."
 # Sau đó: git pushgit pull là đủ.
 ```
-## -f | --force
+## -f | --force (push đè nhánh)
 **Ex**
 ```bash
 git push -f origin main # force push đè GitHub
@@ -256,7 +258,7 @@ git push -f origin main # force push đè GitHub
 ```bash
 git push origin --delete feature/login # xóa branch trên gitHub
 ```
-
+## --force-with-lease
 # git reset 
 ```bash
 - dùng để đưa HEAD / branch / staging area quay về commit cũ hoặc trạng thái khác.
@@ -319,20 +321,17 @@ git remote add origin https://github.com/thang1707/an_toan_bao_mat_tt.git
 ```bash
 git remote set-url origin https://github.com/thang170725/elgamal.git
 ```
-# git add
+# git add (Đưa vào khu vực tổ chức staging area nói với git những thay đổi nào muốn lưu lại)
 ```bash
-- Đưa vào khu vực tổ chức staging area. Hiểu đơn giản là nói với git những thay đổi nào muốn lưu lại.
-- git add chỉ lưu vào vùng nhớ tạm thời không đưa vào lịch sử dự án nên cần phải commit để làm điều này.
+git add chỉ lưu vào vùng nhớ tạm thời không đưa vào lịch sử dự án nên cần phải commit để làm điều này.
 ```
 **Ex**
 ```bash
 git add ReadMe.txt # Lưu lại những thay đổi trong file ReadMe.txt
 git add . # Lưu lại tất cả
 ```
-# git commit
-```bash
-Một đơn vị làm việc, đưa vào kho lưu trữ repository với nội dung gợi nhớ là them file.
-```
+## -A
+# git commit (đưa vào kho lưu trữ repository)
 **Ex**
 ```bash
 git commit –m “them file”
@@ -348,15 +347,11 @@ git commit –m “them file”
 ```
 **Ex**
 ```bash
-Sau:
-  git add app.py
-  git status
-ra:
-  Changes to be committed:
-    modified: app.py
-Nghĩa:
-  - file đã vào staging area
-  - sẵn sàng commit
+git add app.py
+git status
+# Changes to be committed:
+#   modified: app.py
+# Nghĩa: file đã vào staging area -> sẵn sàng commit
 ```
 ## git log (Hiển thị lịch sử các commit)
 **Syn**

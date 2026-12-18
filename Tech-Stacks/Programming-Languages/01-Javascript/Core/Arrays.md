@@ -11,11 +11,11 @@
 - [Filter (lọc)](#filter-lọc)
   - [.find() (Tìm phần tử trong mảng)](#find-tìm-phần-tử-trong-mảng)
   - [.filter() (Tìm phần tử trong mảng thỏa mãn điều kiện. trả về nhiều giá trị nếu thỏa mãn)](#filter-tìm-phần-tử-trong-mảng-thỏa-mãn-điều-kiện-trả-về-nhiều-giá-trị-nếu-thỏa-mãn)
-- [Shape (xử lý hình dạng)](#shape-xử-lý-hình-dạng)
+- [Shape (xử lý hình dạng mảng)](#shape-xử-lý-hình-dạng-mảng)
   - [.push() (thêm phần tử vào cuối mảng)](#push-thêm-phần-tử-vào-cuối-mảng)
   - [.pop()](#pop)
-  - [shift()](#shift)
-  - [unshift()](#unshift)
+  - [shift() (Hàm xóa phần tử đầu tiên của mảng, sau đó dồn các phần tử phía sau xuống một bậc)](#shift-hàm-xóa-phần-tử-đầu-tiên-của-mảng-sau-đó-dồn-các-phần-tử-phía-sau-xuống-một-bậc)
+  - [unshift() (Thêm một phần tử vào vị trí đầu tiên của mảng, đồng thời đẩy các phẩn từ phía sau lên một bậc)](#unshift-thêm-một-phần-tử-vào-vị-trí-đầu-tiên-của-mảng-đồng-thời-đẩy-các-phẩn-từ-phía-sau-lên-một-bậc)
   - [splice()](#splice)
   - [.sort() (Dùng để sắp xếp. nếu là số thì sắp xếp tăng dần, nếu là chữ thì sắp xếp theo bảng chữ cái)](#sort-dùng-để-sắp-xếp-nếu-là-số-thì-sắp-xếp-tăng-dần-nếu-là-chữ-thì-sắp-xếp-theo-bảng-chữ-cái)
   - [.reverse()](#reverse)
@@ -209,7 +209,7 @@ console.log(result);
 ]
 */
 ```
-# Shape (xử lý hình dạng)
+# Shape (xử lý hình dạng mảng)
 ## .push() (thêm phần tử vào cuối mảng)
 **Ex**
 ```js
@@ -227,35 +227,23 @@ let a = [1,2,3,4,5,6,7];
 a.pop();
 console.log(a.valueOf());
 ```
-## shift()
-```bash
-Hàm xóa phần tử đầu tiên của mảng, sau đó dồn các phần tử phía sau xuống một bậc.
-Không có tham số truyền vào.
-```
+## shift() (Hàm xóa phần tử đầu tiên của mảng, sau đó dồn các phần tử phía sau xuống một bậc)
 **Ex**
 ```js
 let a = [1,2,3,4,5,6,7];
-console.log(a[1]);
+
+console.log(a[1]); // 2
 a.shift();
-
-console.log(a[1]);
-
-// 2
-// 3
+console.log(a[1]); // 3
 ```
-## unshift()
-```bash
-Thêm một phần tử vào vị trí đầu tiên của mảng, đồng thời đẩy các phẩn từ phía sau lên một bậc. có tham số truyền vào.
-```
+## unshift() (Thêm một phần tử vào vị trí đầu tiên của mảng, đồng thời đẩy các phẩn từ phía sau lên một bậc)
 **Ex**
 ```js
 let a = [1,2,3,4,5,6,7];
-console.log(a[1]);
-a.unshift(0);
-console.log(a[1]);
 
-// 2
-// 1
+console.log(a[1]); // 2
+a.unshift(0);
+console.log(a[1]); // 1
 ```
 ## splice()
 ```bash

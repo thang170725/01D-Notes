@@ -2,7 +2,7 @@
 - [Directory Structure](#directory-structure)
 ---
 # Directory Structure
-Css/                                        ```mình dùng thư mục này để xem kiến thức về Css```  
+Css/                                        
 ├── [Color](Color.md)                       ```mình dùng file này để định màu sắc```  
 ├── [Interaction](Interaction.md)           ```mình dùng file này để tương tác với box cho nó động``` 
 ├── [Layout_Spacing](Layout_Spacing.md)     ```mình dùng file này để định vị trí, kích thước Box``` 

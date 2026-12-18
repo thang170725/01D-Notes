@@ -6,6 +6,10 @@
     - [.readFile()](#readfile)
     - [.end()](#end)
   - [listen()](#listen)
+- [EventEmitter (Tạo đối tượng quản lý sự kiện)](#eventemitter-tạo-đối-tượng-quản-lý-sự-kiện)
+  - [.on() (Đăng ký lắng nghe sự kiện)](#on-đăng-ký-lắng-nghe-sự-kiện)
+  - [.emit() (Phát sự kiện)](#emit-phát-sự-kiện)
+  - [.off() (Hủy đăng ký lắng nghe)](#off-hủy-đăng-ký-lắng-nghe)
 ---
 # require()
 ```bash
@@ -186,3 +190,102 @@ Kết thúc response
 ## listen()
 ```bash
 dùng để  tạo cổng chạy server 
+```
+# EventEmitter (Tạo đối tượng quản lý sự kiện)
+## .on() (Đăng ký lắng nghe sự kiện)
+Bạn có thể sử dụng EventEmitter độc lập, không cần Zalo Client, không cần cài thư viện bên ngoài. Node.js đã tích hợp sẵn.
+
+Mình hướng dẫn bạn tạo một file JS và chạy trực tiếp bằng Terminal.
+**Ex**
+```js
+import { EventEmitter } from "node:events";
+
+const client = new EventEmitter();
+
+client.on("message", (msg) => {
+    console.log("Có tin nhắn mới!");
+    console.log("Nội dung:", msg);
+});
+
+client.on("status", (status) => {
+    console.log("Trạng thái:", status);
+});
+
+client.emit("message", "Xin chào mọi người");
+client.emit("status", "Đã đăng nhập");
+client.emit("message", "Tôi đang học Node.js");
+// Thành công
+// Có tin nhắn mới!
+// Nội dung: Xin chào mọi người
+
+// Trạng thái: Đã đăng nhập
+
+// Có tin nhắn mới!
+// Nội dung: Tôi đang học Node.js
+```
+## .emit() (Phát sự kiện)
+## .off() (Hủy đăng ký lắng nghe)
+Ví dụ cú pháp tổng quát:
+const { EventEmitter } = require("node:events");
+
+const myEvent = new EventEmitter();
+
+// Đăng ký
+myEvent.on("ten_su_kien", (data) => {
+    console.log(data);
+});
+
+// Phát sự kiện
+myEvent.emit("ten_su_kien", "Hello");
+1. Thử nghiệm nâng cao: Chờ sự kiện từ Terminal
+Ở ví dụ trước, chúng ta tự phát sự kiện bằng emit(). Bây giờ thử làm một chương trình chờ bạn nhập dữ liệu thật từ bàn phím.
+
+Tạo file test_event.js:
+
+const { EventEmitter } = require("node:events");
+const readline = require("node:readline");
+
+const client = new EventEmitter();
+
+// Đăng ký lắng nghe
+client.on("message", (msg) => {
+    console.log("BOT NHẬN:", msg);
+});
+
+// Nhận dữ liệu từ Terminal
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+console.log("Nhập tin nhắn (gõ exit để thoát):");
+
+rl.on("line", (input) => {
+    if (input === "exit") {
+        rl.close();
+        return;
+    }
+
+    // Phát sự kiện
+    client.emit("message", input);
+});
+
+rl.on("close", () => {
+    console.log("Đã thoát chương trình");
+});
+
+Chạy:
+node test_event.js
+Kết quả giả định:
+Nhập tin nhắn (gõ exit để thoát):
+Xin chào
+BOT NHẬN: Xin chào
+Hôm nay thế nào?
+BOT NHẬN: Hôm nay thế nào?
+Hello Zalo
+BOT NHẬN: Hello Zalo
+exit
+Đã thoát chương trình
+Ở ví dụ này, bạn nhập dữ liệu từ bàn phím, readline phát sự kiện line, chương trình lấy dữ liệu đó rồi phát sự kiện message cho client.
+
+Điều cần nhớ: EventEmitter là bộ máy quản lý sự kiện. .on() đăng ký người nghe, .emit() thông báo sự kiện xảy ra. Đây chính là cơ chế mà ZaloClient extends EventEmitter sử dụng trong dự án của bạn.

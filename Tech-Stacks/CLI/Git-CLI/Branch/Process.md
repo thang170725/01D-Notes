@@ -14,9 +14,10 @@
     - [-M (đổi tên nhánh và force)](#-m-đổi-tên-nhánh-và-force)
   - [Remove (Nhóm xóa)](#remove-nhóm-xóa)
     - [-D (xóa branch)](#-d-xóa-branch)
-    - [-d (xóa nhanh trên máy local)](#-d-xóa-nhanh-trên-máy-local)
+    - [-d (xóa nhánh trên máy local)](#-d-xóa-nhánh-trên-máy-local)
 - [git switch (vừa tạo branch vừa checkout sáng branch đó đây là cách mới)](#git-switch-vừa-tạo-branch-vừa-checkout-sáng-branch-đó-đây-là-cách-mới)
   - [-c (tạo nhánh mới đồng thời chuyển qua nhánh mới)](#-c-tạo-nhánh-mới-đồng-thời-chuyển-qua-nhánh-mới)
+  - [--orphan](#--orphan)
 - [git rebase (Tái cơ sở cho một nhánh)](#git-rebase-tái-cơ-sở-cho-một-nhánh)
   - [--abort](#--abort)
   - [-i](#-i)
@@ -124,7 +125,7 @@ tức là -M = -m + force
 ```bash
 git branch -D main
 ```
-### -d (xóa nhanh trên máy local)
+### -d (xóa nhánh trên máy local)
 **Syn**
 ```bash
 git branch -d <branch_name>
@@ -134,6 +135,7 @@ git branch -d <branch_name>
 ```bash
 git switch -c dev2 # -c = create
 ```
+## --orphan
 # git rebase (Tái cơ sở cho một nhánh)
 **Ex**
 ```bash
