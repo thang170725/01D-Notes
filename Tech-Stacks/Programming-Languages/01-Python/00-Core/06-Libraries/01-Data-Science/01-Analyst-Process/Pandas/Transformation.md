@@ -11,12 +11,14 @@
   - [.set\_index() (Đặt cột làm index)](#set_index-đặt-cột-làm-index)
   - [.reset\_index() (đưa index hiện tại trở lại thành cột bình thường)](#reset_index-đưa-index-hiện-tại-trở-lại-thành-cột-bình-thường)
   - [.pivot() (xoay dữ liệu từ dạng "dài" -\> "rộng")](#pivot-xoay-dữ-liệu-từ-dạng-dài---rộng)
-  - [melt() (chuyển dữ liệu từ wide format sang long format)](#melt-chuyển-dữ-liệu-từ-wide-format-sang-long-format)
+- [.melt() (chuyển dữ liệu từ wide format sang long format)](#melt-chuyển-dữ-liệu-từ-wide-format-sang-long-format)
   - [.sort\_index() (Sắp xếp theo index)](#sort_index-sắp-xếp-theo-index)
   - [.get\_dummies() (One-hot encoding)](#get_dummies-one-hot-encoding)
   - [.merge()](#merge)
   - [.join() (Join theo index)](#join-join-theo-index)
   - [.query() (Lọc bằng biểu thức)](#query-lọc-bằng-biểu-thức)
+- [.drop() (Xóa hàng hoặc cột khỏi DataFrame)](#drop-xóa-hàng-hoặc-cột-khỏi-dataframe)
+- [.dropna()](#dropna)
 ---
 # .name (đặt tên cho DataFrame trong Pandas)
 **Ex**
@@ -201,7 +203,6 @@ df = pd.DataFrame({
 df_sorted = df.sort_values(by='sum_salary', ascending=False)
 
 print(df_sorted)
-
 #   name  sum_salary
 # 1    B    20000000
 # 3    D    20000000
@@ -214,7 +215,6 @@ df.sort_values(
     by=['sum_salary', 'name'],
     ascending=[False, True]
 )
-
 # Sắp theo sum_salary giảm dần
 # Nếu trùng lương → sắp theo name tăng dần
 ```
@@ -437,7 +437,7 @@ print(pivot_df)
 # An          9      8
 # Bình       10      7
 ```
-## melt() (chuyển dữ liệu từ wide format sang long format)
+# .melt() (chuyển dữ liệu từ wide format sang long format)
 ```bash
 - Rất hay dùng trong:
     + Data cleaning
@@ -527,4 +527,64 @@ pd.merge(df1, df2,
 **Ex**
 ```python
 df.query("age > 30 and salary > 5000")
+```
+# .drop() (Xóa hàng hoặc cột khỏi DataFrame)
+**Syn: drop**
+```bash 
+DataFrame.drop(
+    labels=None, axis=0, inplace=False,
+    columns=
+)
+
+- Input:
+    + labels: Tên hàng hoặc cột cần xóa.
+    + axis: Xác định loại đối tượng cần xóa. 0 hoặc index – xóa theo hàng, 1 hoặc columns – xóa theo cột.
+    + inplace: False (mặc định) trả về một bản sao mới của dataframe. True là thay đổi trực tiếp trên DataFrame gốc.
+```
+**Ex1**
+```python
+import pandas as pd
+
+# dữ liệu gốc dạng chuỗi
+df = pd.DataFrame({
+    'name': ['Lan', 'Mai', 'Huy'],
+    'age': [19, 20, 21]}
+)
+print("DataFrame ban đầu\n", df)
+# DataFrame ban đầu
+# name  age
+# 0  Lan   19
+# 1  Mai   20
+# 2  Huy   21
+
+newDf = df.drop('age', axis=1) # xóa cột age
+print(newDf)
+#  name
+# 0  Lan
+# 1  Mai
+# 2  Huy
+
+newDf1 = df.drop(0, axis=0) # xóa hàng đầu tiên
+print(newDf1)
+# name  age
+# 1  Mai   20
+# 2  Huy   21
+```
+# .dropna()
+```bash
+- drop              :
+- dropna            : xóa dòng có giá trị thiếu.
+```
+
+**Syn: dropna**
+```bash
+df = df.dropna(
+    subset=['Age'],
+    how='all',
+    thresh=3
+)
+
+- subset    : chỉ cần cột Age thiếu là bỏ dòng đó
+- how       : xóa dòng nếu thiếu tất cả các cột
+- thresh    : xóa dòng nếu thiếu >= N cột
 ```

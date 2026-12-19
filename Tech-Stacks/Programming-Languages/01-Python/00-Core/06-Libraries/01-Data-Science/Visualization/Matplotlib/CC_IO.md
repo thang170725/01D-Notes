@@ -10,7 +10,7 @@
 - [Axis()](#axis)
 - [subplots() (Để cấu hình vùng hiển thị khi cần vẽ nhiều biểu đồ trong cùng 1 page)](#subplots-để-cấu-hình-vùng-hiển-thị-khi-cần-vẽ-nhiều-biểu-đồ-trong-cùng-1-page)
   - [subplot()](#subplot)
-    - [flatten()](#flatten)
+    - [flatten() (Dùng khi tạo nhiều subplot bằng subplots và muốn biến mảng các Axes từ 2 chiều thành 1 chiều để dễ lặp)](#flatten-dùng-khi-tạo-nhiều-subplot-bằng-subplots-và-muốn-biến-mảng-các-axes-từ-2-chiều-thành-1-chiều-để-dễ-lặp)
   - [.subplots\_adjust() (dùng để điều chỉnh khoảng cách giữa các subplot (các biểu đồ con) trong cùng một figure)](#subplots_adjust-dùng-để-điều-chỉnh-khoảng-cách-giữa-các-subplot-các-biểu-đồ-con-trong-cùng-một-figure)
 - [figure() (Cài đặt kích thước của một khung hình)](#figure-cài-đặt-kích-thước-của-một-khung-hình)
 - [tight\_layout() (Để các biểu đồ không bị chồng lên nhau nếu một giao diện có nhiều biểu đồ)](#tight_layout-để-các-biểu-đồ-không-bị-chồng-lên-nhau-nếu-một-giao-diện-có-nhiều-biểu-đồ)
@@ -214,11 +214,7 @@ ax[1].set_xlabel("Loại học vị")
 # Hiển thị biểu đồ
 plt.show()
 ```
-### flatten() 
-```bash
-- Dùng khi bạn tạo nhiều subplot bằng plt.subplots() và muốn biến mảng các Axes từ 2 chiều thành 1 chiều để dễ lặp.
-- Vì sao cần flatten()
-```
+### flatten() (Dùng khi tạo nhiều subplot bằng subplots và muốn biến mảng các Axes từ 2 chiều thành 1 chiều để dễ lặp)
 **Ex1: không dùng flatten()**
 ```python
 import matplotlib.pyplot as plt
@@ -226,13 +222,11 @@ import matplotlib.pyplot as plt
 fig, axes = plt.subplots(2, 3)
 
 print(axes)
-
 # axes lúc này là mảng 2 chiều:
 # [
 #  [ax1 ax2 ax3]
 #  [ax4 ax5 ax6]
 # ]
-
 # Muốn truy cập từng subplot: axes[0,1].plot(...) -> Khá bất tiện nếu lặp.
 ```
 **Ex2: Dùng flatten()**
@@ -241,7 +235,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 fig, axes = plt.subplots(2,3)
-
 axes = axes.flatten()
 
 for i, ax in enumerate(axes):
@@ -252,7 +245,6 @@ for i, ax in enumerate(axes):
 
 plt.tight_layout()
 plt.show()
-
 # Sau: axes = axes.flatten()
 # thì: [ax1, ax2, ax3, ax4, ax5, ax6]
 # -> thành mảng 1 chiều. Giờ dùng: axes[4].plot(...) dễ hơn nhiều.

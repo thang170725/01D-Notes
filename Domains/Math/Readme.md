@@ -1,4 +1,5 @@
 + [<<Back](../Base.md)
+- [Mean (giá trị trung bình cộng)](#mean-giá-trị-trung-bình-cộng)
 - [Recursion (Đệ quy)](#recursion-đệ-quy)
   - [Practices](#practices)
     - [Tìm phần tử thứ n trong dãy fibonaci](#tìm-phần-tử-thứ-n-trong-dãy-fibonaci)
@@ -16,6 +17,14 @@
   - [Practices](#practices-2)
     - [Sinh dãy nhị phân có n phần tử](#sinh-dãy-nhị-phân-có-n-phần-tử)
 ---
+# Mean (giá trị trung bình cộng)
+```bash
+Mean được tính bằng cách lấy tổng tất cả các giá trị chia cho số lượng giá trị.
+```
+**Công thức**
+```bash
+mean = (x1 + x2 + ...) / n
+```
 # Recursion (Đệ quy)
 ## Practices
 ### Tìm phần tử thứ n trong dãy fibonaci

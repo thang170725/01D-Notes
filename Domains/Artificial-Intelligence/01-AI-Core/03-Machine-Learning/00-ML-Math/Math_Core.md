@@ -4,7 +4,7 @@
 - [Phương sai (cho biết mức độ phân tán của các giá trị trong tập dữ liệu so với giá trị trung bình của tập dữ liệu đó)](#phương-sai-cho-biết-mức-độ-phân-tán-của-các-giá-trị-trong-tập-dữ-liệu-so-với-giá-trị-trung-bình-của-tập-dữ-liệu-đó)
   - [Ask](#ask)
     - [Tại sao phải bình phương rồi lấy căn?](#tại-sao-phải-bình-phương-rồi-lấy-căn)
-- [Độ lệch chuẩn (cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)](#độ-lệch-chuẩn-cho-chúng-ta-biết-các-giá-trị-trong-một-tập-dữ-liệu-phân-tán-xa-hay-gần-giá-trị-trung-bình)
+- [Độ lệch chuẩn (std cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)](#độ-lệch-chuẩn-std-cho-chúng-ta-biết-các-giá-trị-trong-một-tập-dữ-liệu-phân-tán-xa-hay-gần-giá-trị-trung-bình)
   - [độ lệch chuẩn mẫu](#độ-lệch-chuẩn-mẫu)
   - [độ lệch chuẩn tổng thể](#độ-lệch-chuẩn-tổng-thể)
   - [Ask](#ask-1)
@@ -14,7 +14,7 @@
 - [Cấp số cộng](#cấp-số-cộng)
 - [Cấp số nhân](#cấp-số-nhân)
 - [Preprocessor (Toán học trong tiền xử lý)](#preprocessor-toán-học-trong-tiền-xử-lý)
-  - [Q1 \& Q2 (cách chia dữ liệu thành các phần)](#q1--q2-cách-chia-dữ-liệu-thành-các-phần)
+  - [Quantile (phân vị Q)](#quantile-phân-vị-q)
 - [clustering (gom cụm)](#clustering-gom-cụm)
   - [DBSCAN (Density-Based Spatial Clustering) (thuật toán clustering (phân cụm))](#dbscan-density-based-spatial-clustering-thuật-toán-clustering-phân-cụm)
   - [Gaussian Mixture Model (GMM)](#gaussian-mixture-model-gmm)
@@ -167,7 +167,7 @@ Nói ngắn gọn:
 - Bình phương giúp các khoảng cách âm và dương không triệt tiêu lẫn nhau.
 - Lấy căn bậc hai giúp đưa kết quả về cùng đơn vị với dữ liệu ban đầu.
 ```
-# Độ lệch chuẩn (cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)
+# Độ lệch chuẩn (std cho chúng ta biết các giá trị trong một tập dữ liệu phân tán xa hay gần giá trị trung bình)
 ```bash
 - Độ lệch chuẩn nhỏ: Các giá trị thường nằm gần giá trị trung bình.
 - Độ lệch chuẩn lớn: Các giá trị phân tán rộng, có nhiều giá trị cách xa trung bình.
@@ -200,12 +200,8 @@ Hãy tưởng tượng bạn có hai nhóm dữ liệu về mức tiêu thụ đ
 **Ex: 5 số 12,34,45,70,86**
 ```bash
 1. Tính trung bình cộng: (12 + 34 + 45 + 70 + 86) / 5 = 49.4 
-2. 
-    Tính phương sai mẫu: ((12-49.4)**2 + (34-49.4)**2 + (45-49.4)**2 + …) / (5-1) = 854.8 
-    Tính phương sai tổng thể: ((12-49.4)**2 + (34-49.4)**2 + (45-49.4)**2 + …) / 5 = 683.84  
-3. 
-    Tính độ lệch chuẩn của phương sai mẫu: np.sqrt(854.8)= 29.23696291
-    Tính độ lệch chuẩn của phương sai tổng thể: np.sqrt(683.84) = 26.15
+2. Tính phương sai tổng thể: ((12-49.4)**2 + (34-49.4)**2 + (45-49.4)**2 + …) / 5 = 683.84  
+3. Tính độ lệch chuẩn của phương sai tổng thể: np.sqrt(683.84) = 26.15
 ```
 ## Ask 
 ### Tại sao chúng ta cần biết độ lệch chuẩn?
@@ -220,9 +216,7 @@ Có 5 ứng dụng rất quan trọng.
 # Bias (mô hình lệch có hệ thống khỏi đáp án đúng)
 ```bash
 Bias = mô hình quá ngu vì quá đơn giản
-    Không học đủ
-    ↓
-    Underfitting
+    Không học đủ -> Underfitting
 ```
 **Ex**
 ```bash
@@ -233,198 +227,76 @@ Hãy tưởng tượng tâm bia là đáp án đúng.
 
 O = đáp án đúng
 X = dự đoán của mô hình
+```
+```bash
+X X X
+X X X
+X X X
+        O
 
-1. Bias là gì?
-    Ví dụ:
-        X X X
-        X X X
-        X X X
-                  O
+=> Tất cả mũi tên đều tập trung một chỗ. Nhưng lệch xa tâm.
+=> Điều này có nghĩa:
+    - Mô hình học chưa đủ
+    - Nó đang đơn giản hóa vấn đề quá mức.
+```
+**Ex2: Ví dụ dự đoán giá nhà**
+```bash
+Giá thực tế:
+    Diện tích	Giá
+    50	        2 tỷ
+    100	        6 tỷ
+    150	        15 tỷ
+Quan hệ thực:    
+          *
+              *
+    *
+    (Cong mạnh)
 
-        Tất cả mũi tên đều tập trung một chỗ. Nhưng lệch xa tâm.
-            Điều này có nghĩa:
-                - Mô hình học chưa đủ
-                - Nó đang đơn giản hóa vấn đề quá mức.
-
-    Ví dụ dự đoán giá nhà
-        Giá thực tế:
-            Diện tích	Giá
-            50	        2 tỷ
-            100	        6 tỷ
-            150	        15 tỷ
-        Quan hệ thực:    
-                  *
-                      *
-            *
-            (Cong mạnh)
-
-        Nhưng bạn dùng Linear Regression: (chỉ là đường thẳng)
-            Nó không thể mô tả được dữ liệu. => Sai ở mọi nơi.
-        Đây là: High Bias
-        
-        Dấu hiệu
-            - Train: Sai
-            - Test: Cũng sai
-
-        Ta gọi là:
-            Underfitting
+Nhưng bạn dùng Linear Regression: (chỉ là đường thẳng)
+    Nó không thể mô tả được dữ liệu. => Sai ở mọi nơi.
+Đây là: High Bias
+    
+Dấu hiệu
+    - Train: Sai
+    - Test: Cũng sai
+Ta gọi là:
+    Underfitting
 ```
 # Variance (mô hình quá nhạy với dữ liệu train)
 ```bash
 Variance = mô hình quá thông minh đến mức học thuộc
-    Học quá kỹ
-    ↓
-    Overfitting
+    Học quá kỹ -> Overfitting
     
-    Vì thế người ta thường nói:
-        - Machine Learning là bài toán cân bằng giữa Bias và Variance.
-        - Tăng độ phức tạp mô hình → Bias giảm nhưng Variance tăng.
-        - Giảm độ phức tạp mô hình → Variance giảm nhưng Bias tăng.
-    => Mục tiêu là tìm điểm cân bằng sao cho mô hình vừa học đủ quy luật của dữ liệu, vừa không học thuộc dữ liệu train.
+Vì thế người ta thường nói:
+    - Machine Learning là bài toán cân bằng giữa Bias và Variance.
+    - Tăng độ phức tạp mô hình → Bias giảm nhưng Variance tăng.
+    - Giảm độ phức tạp mô hình → Variance giảm nhưng Bias tăng.
+=> Mục tiêu là tìm điểm cân bằng sao cho mô hình vừa học đủ quy luật của dữ liệu, vừa không học thuộc dữ liệu train.
 ```
-**Ex: bắn cung**
+**Ex**
 ```bash
-Hãy tưởng tượng tâm bia là đáp án đúng.
-      X
-   X  O  X
-      X
+Dataset A:     
+    50m² -> 2 tỷ
+    60m² -> 2.5 tỷ
+=> Train ra cây: Nếu diện tích > 55
 
-O = đáp án đúng
-X = dự đoán của mô hình
+Dataset B: Chỉ thay đổi một vài dòng:
+    50m² -> 2 tỷ
+    61m² -> 2.5 tỷ
+=> Lại ra cây: Nếu diện tích > 58
 
-2. Variance là gì?
-    Ví dụ:
-        Dataset A:     
-        50m² -> 2 tỷ
-        60m² -> 2.5 tỷ
-
-    Train ra cây:
-        Nếu diện tích > 55
-        Dataset B:
-            Chỉ thay đổi một vài dòng:
-            50m² -> 2 tỷ
-            61m² -> 2.5 tỷ
-
-    Lại ra cây:
-        Nếu diện tích > 58
-        Mô hình thay đổi rất mạnh chỉ vì dữ liệu thay đổi chút ít.
-        Đó là: High Variance
-
-    Ví dụ bắn cung
-        X        X
-
-             O
-
-                  X
-
-         X
-
-        Các mũi tên bay lung tung. Không ổn định.
-        => Overfitting chính là High Variance
-
-Ví dụ có dữ liệu:
-
-*
- *
-  *
-   *
-    *
-
-Decision Tree rất sâu:
-
-Nếu tuổi = 31
-Nếu tuổi = 32
-Nếu tuổi = 33
-Nếu tuổi = 34
-...
-
-Nó học thuộc dữ liệu.
-
-Train:
-
-99%
-
-Test:
-
-70%
-
-Đây là:
-
-High Variance
-Bias vs Variance
-High Bias
-Train error  = cao
-Test error   = cao
-
-Mô hình quá đơn giản.
-
-Ví dụ:
-
-Linear Regression cho dữ liệu phức tạp
-Tree quá nông
-High Variance
-Train error = thấp
-Test error  = cao
-
-Mô hình quá phức tạp.
-
-Ví dụ:
-
-Decision Tree cực sâu
-Neural Network quá lớn
-Minh họa 4 trường hợp
-1. Bias thấp, Variance thấp
-
-Lý tưởng
-
-      X
-    X O X
-      X
-
-Vừa đúng vừa ổn định.
-
-2. Bias cao, Variance thấp
-X X X
-X X X
-X X X
-
-
-         O
-
-Mọi dự đoán đều giống nhau.
-
-Nhưng sai.
-
-3. Bias thấp, Variance cao
-X       X
-
-     O
-
-          X
-
- X
-
-Trung bình gần đúng.
-
-Nhưng mỗi lần dự đoán lại khác nhau.
-
-4. Bias cao, Variance cao
-X
-
-
-X
-
-
-      X
-
-
-                O
-
-Vừa sai vừa không ổn định.
-
-Tệ nhất.
+=> Mô hình thay đổi rất mạnh chỉ vì dữ liệu thay đổi chút ít. Đó là: High Variance
 ```
-**Ex: Dự đoán giá nhà**
+**Ex2**
+```bash
+    X        X
+         O
+              X
+     X
+
+=> Các mũi tên bay lung tung. Không ổn định. Overfitting chính là High Variance
+```
+**Ex3: Dự đoán giá nhà**
 ```bash
 Giả sử bạn có dataset dự đoán giá nhà:
     Diện tích   Giá
@@ -482,7 +354,104 @@ b) Neural Network
         - Exploding gradient (gradient tăng theo cấp số nhân).
 ```
 # Preprocessor (Toán học trong tiền xử lý)
-## Q1 & Q2 (cách chia dữ liệu thành các phần)
+## Quantile (phân vị Q)
+Công thức Quantile trong Pandas
+Với pandas.Series.quantile(), phương pháp mặc định là:
+s.quantile(q, interpolation='linear')
+Trong đó:
+- q: Phân vị cần tìm, nằm trong khoảng từ 0 đến 1.
+- interpolation='linear': Nội suy tuyến tính giữa hai giá trị khi vị trí phân vị không phải số nguyên.
+Công thức xác định vị trí:
+\[
+h=(n-1)q
+\]
+Trong đó:
+- \(n\): Số lượng phần tử.
+- \(q\): Phân vị cần tính.
+- \(h\): Vị trí cần tìm (đánh số từ 0).
+Tiếp theo:
+\[
+i=\lfloor h\rfloor
+\]
+\[
+j=\lceil h\rceil
+\]
+Giá trị Quantile được tính:
+\[
+\boxed{Q(q)=x_i+(h-i)(x_j-x_i)}
+\]
+Trong đó dữ liệu \(x\) đã được sắp xếp tăng dần.
+2. Ví dụ với chính dữ liệu của bạn
+Dữ liệu:
+data = [10, 11, 12, 13, 15, 16, 17, 100]
+Ta tính Q1, Q2, Q3 bằng Pandas.
+
+Tính Q1 (25%)
+\[
+h=(8-1)\times0.25=1.75
+\]
+Vị trí 1.75 nằm giữa:
+- \(x_1=11\)
+- \(x_2=12\)
+Nội suy:
+\[
+Q1=11+0.75(12-11)
+\]
+\[
+\boxed{Q1=11.75}
+\]
+Tính Q2 (50% - Median)
+\[
+h=(8-1)\times0.5=3.5
+\]
+\[
+Q2=13+0.5(15-13)
+\]
+\[
+\boxed{Q2=14}
+\]
+Tính Q3 (75%)
+\[
+h=(8-1)\times0.75=5.25
+\]
+\[
+Q3=16+0.25(17-16)
+\]
+\[
+\boxed{Q3=16.25}
+\]
+3. So sánh hai cách tính
+Phân vị	Cách Median of Halves	Pandas mặc định
+Q1 (25%)	11.5	11.75
+Q2 (50%)	14	14
+Q3 (75%)	16.5	16.25
+Bạn thấy rằng Q2 giống nhau, nhưng Q1 và Q3 khác nhau.
+4. Kiểm chứng bằng Python Pandas
+import pandas as pddata = pd.Series([10, 11, 12, 13, 15, 16, 17, 100])print(data.quantile([0.25, 0.5, 0.75]))
+Kết quả:
+0.25    11.75
+0.50    14.00
+0.75    16.25
+dtype: float64
+5. Pandas có những phương pháp nội suy nào?
+Tham số interpolation có 5 lựa chọn:
+Phương pháp	Ý nghĩa
+linear	Nội suy tuyến tính (mặc định)
+lower	Lấy giá trị phía dưới
+higher	Lấy giá trị phía trên
+nearest	Lấy giá trị gần nhất
+midpoint	Lấy trung bình hai giá trị hai bên
+Ví dụ:
+data.quantile(0.25, interpolation='linear')data.quantile(0.25, interpolation='lower')data.quantile(0.25, interpolation='higher')data.quantile(0.25, interpolation='nearest')data.quantile(0.25, interpolation='midpoint')
+Điều quan trọng cần nhớ khi học Data Analysis:
+- Mean: Cộng tất cả giá trị rồi chia số lượng.
+- Median: Tìm giá trị ở giữa.
+- Quantile: Xác định vị trí phân vị trong dữ liệu đã sắp xếp, sau đó xác định giá trị tương ứng bằng phương pháp tính được lựa chọn.
+- Pandas mặc định dùng linear, tức là có thể phải nội suy giữa hai giá trị chứ không đơn giản lấy một phần tử có sẵn.
+Đây chính là lý do bạn nhớ công thức Quantile phức tạp hơn Mean!
+Ad
+Ad options
+Learn more
 ```bash
 Hình dung trực quan:
     Nếu dữ liệu là 100 người xếp hàng từ thấp đến cao:

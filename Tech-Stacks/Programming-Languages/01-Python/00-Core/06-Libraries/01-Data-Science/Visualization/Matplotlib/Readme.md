@@ -1,20 +1,14 @@
 - [Directory Structure](#directory-structure)
-- [Introduce](#introduce)
+- [Matplotlib Introduction (Là một thư viện vẽ đồ thị cấp thấp)](#matplotlib-introduction-là-một-thư-viện-vẽ-đồ-thị-cấp-thấp)
 - [Installation](#installation)
 - [__version__](#version)
 ---
 # Directory Structure
-```bash
-Matplotlib/         # mình dùng thư mục này để vẽ trực quan 2d
-├── Base.md         # mình dùng file này để xem lý thuyết cột lõi và tiện ích
-├── CC_IO.md        # mình dùng file này để tạo, cấu hình, nhập, xuất (Create, Config, Input, Output)
-├── Practices.md            # mình dùng file này để xem code mẫu, bài tập
-└── Draw_Chart.md           # mình dùng file này để thực hiện các thao tác với biểu đồ, vẽ biểu đồ
-```
-# Introduce
-```bash
-Là một thư viện vẽ đồ thị cấp thấp
-```
+Matplotlib/        
+├── [CC_IO](CC_IO.md)           ```mình dùng file này để tạo, cấu hình, nhập, xuất (Create, Config, Input, Output)```  
+└── [Draw_Chart](Draw_Chart.md) ```mình dùng file này để thực hiện các thao tác với biểu đồ, vẽ biểu đồ```
+ 
+# Matplotlib Introduction (Là một thư viện vẽ đồ thị cấp thấp)
 # Installation
 ```bash
 pip install matplotlib
