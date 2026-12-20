@@ -450,7 +450,9 @@ print(pivot_df)
 ```
 **Syn**
 ```bash
-pd.melt(df, id_vars=?, 
+pd.melt(
+    df, 
+    id_vars=?, 
     value_vars=["Math", "English"], # nếu chỉ có một giá trị có thể viết dạng chuỗi
     var_name=?, # tên cột mới
     value_name=?, # tên cột mới chứa giá trị

@@ -19,7 +19,8 @@
       - [ReplaceChild() (Thay nút cũ bằng nút mới)](#replacechild-thay-nút-cũ-bằng-nút-mới)
       - [SelectSingleNode() (Tìm một nút theo XPath)](#selectsinglenode-tìm-một-nút-theo-xpath)
       - [SelectNodes() (Tìm nhiều nút theo XPath)](#selectnodes-tìm-nhiều-nút-theo-xpath)
-  - [DataSource, DisplayMember, ValueMember (ComboBox \& DataGridView)](#datasource-displaymember-valuemember-combobox--datagridview)
+  - [DataSource, DisplayMember,](#datasource-displaymember)
+  - [ValueMember (ComboBox \& DataGridView)](#valuemember-combobox--datagridview)
   - [cboDanhMuc.SelectedValue](#cbodanhmucselectedvalue)
   - [dataGridView1\_CellClick \& Rows\[d\].Cells\[i\].ValueCú pháp:C#private void dataGridView1\_CellClick(object sender, DataGridViewCellEventArgs e)](#datagridview1_cellclick--rowsdcellsivaluecú-phápcprivate-void-datagridview1_cellclickobject-sender-datagridviewcelleventargs-e)
 - [Runtime](#runtime)
@@ -244,7 +245,8 @@ NV02	Tran	Binh	Da Nang
 
 Lưu ý: Ví dụ trên giả sử XML có đầy đủ các thẻ và thuộc tính cần thiết. Nếu dữ liệu có thể thiếu, cần kiểm tra null trước khi gọi .InnerText hoặc .Value.
 
-## DataSource, DisplayMember, ValueMember (ComboBox & DataGridView)
+## DataSource, DisplayMember, 
+## ValueMember (ComboBox & DataGridView)
 Cú pháp:
 
 C#
@@ -261,7 +263,40 @@ cboDanhMuc.DataSource = arr1;
 cboDanhMuc.DisplayMember = "TenDanhMuc";
 cboDanhMuc.ValueMember = "MaDanhMuc";
 Kết quả giả định: cboDanhMuc hiện "Điện tử", "Gia dụng"; khi chọn "Gia dụng" thì cboDanhMuc.SelectedValue trả về
+valueMember, displayMenber dùng như thế nào, không hiểu
+Hãy tưởng tượng ComboBox giống như một cuốn danh bạ / menu có 2 mặt:
 
+Mặt trước (người dùng nhìn thấy): chữ dễ đọc → DisplayMember
+
+Mặt sau (code dùng để lưu/gửi API): mã số định danh → ValueMember
+
+Khi thêm sản phẩm, SQL Server / Web API thường cần MaDanhMuc (ví dụ 1, 2), chứ không lưu chuỗi "Gia dụng". Hai thuộc tính này giúp tách biệt 2 việc đó.
+
+Ví dụ dữ liệu từ API
+Giả sử API trả về mảng DanhMuc[]:
+
+MaDanhMuc	TenDanhMuc
+1	Điện tử
+2	Gia dụng
+Cách gán trong WinForms
+C#
+cboDanhMuc.DataSource = arr;               // 1. Nạp nguồn dữ liệu
+cboDanhMuc.DisplayMember = "TenDanhMuc"; // 2. Hiện cột này lên danh sách
+cboDanhMuc.ValueMember = "MaDanhMuc";     // 3. Lấy cột này làm giá trị ngầm
+Lúc chọn "Gia dụng" trên giao diện:
+
+cboDanhMuc.Text → "Gia dụng"
+
+cboDanhMuc.SelectedValue → 2 (đây là thứ đem ghép vào ?madm=...)
+
+3 lỗi khiến hay bị nhầm / không ra giá trị
+Gõ sai tên cột (phân biệt chữ hoa/thường trong chuỗi): Nếu model có MaDanhMuc mà gõ "maDanhMuc" hoặc "MaDM" thì SelectedValue dễ bị null hoặc lỗi.
+
+Gán DisplayMember / ValueMember trước khi DataSource (hoặc gán lại DataSource nhiều lần): Luôn đặt DataSource xong rồi mới gán 2 thuộc tính kia cho ổn định.
+
+Nhầm SelectedItem với SelectedValue: SelectedValue trả về giá trị cột khóa (2), còn SelectedItem trả về cả object DanhMuc.
+
+Lưu ý nhỏ: khi đi thi, nếu DataSource vừa đổ xong ở Form_Load, SelectedValue có lúc chưa kịp ép kiểu ngay lúc đầu; lúc bấm nút Thêm/Sửa thì thường đã ổn định.
 ## cboDanhMuc.SelectedValue
 Cú pháp:
 

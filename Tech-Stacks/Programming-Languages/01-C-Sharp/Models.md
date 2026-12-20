@@ -1,26 +1,35 @@
-- [CSDLTestEntites() (Mở một "cửa kết nối" đại diện cho CSDL qua Entity Framework, sau đó dùng db.TenBang để đọc/thêm/sửa/xóa mà không cần viết SQL tay)](#csdltestentites-mở-một-cửa-kết-nối-đại-diện-cho-csdl-qua-entity-framework-sau-đó-dùng-dbtenbang-để-đọcthêmsửaxóa-mà-không-cần-viết-sql-tay)
-  - [.ToList() (Chuyển dữ liệu truy vấn từ bảng trong Entity Framework thành danh sách List để trả về hoặc duyệt từng phần tử (nhớ using System.Linq; nếu cần))](#tolist-chuyển-dữ-liệu-truy-vấn-từ-bảng-trong-entity-framework-thành-danh-sách-list-để-trả-về-hoặc-duyệt-từng-phần-tử-nhớ-using-systemlinq-nếu-cần)
-  - [.Where() (Lọc lấy nhiều dòng trong bảng thỏa mãn điều kiện (thường ghép thêm .ToList() ở cuối))](#where-lọc-lấy-nhiều-dòng-trong-bảng-thỏa-mãn-điều-kiện-thường-ghép-thêm-tolist-ở-cuối)
-  - [.FirstOrDefault() (Tìm và trả về 1 dòng đầu tiên khớp điều kiện; nếu không tìm thấy dòng nào thì trả về null)](#firstordefault-tìm-và-trả-về-1-dòng-đầu-tiên-khớp-điều-kiện-nếu-không-tìm-thấy-dòng-nào-thì-trả-về-null)
+- [CSDLTestEntites() (Mở một cửa kết nối CSDL qua Entity Framework)](#csdltestentites-mở-một-cửa-kết-nối-csdl-qua-entity-framework)
+  - [.ToList() (Chuyển thành danh sách)](#tolist-chuyển-thành-danh-sách)
+  - [.Where() (Lọc lấy nhiều dòng trong bảng theo điều kiện)](#where-lọc-lấy-nhiều-dòng-trong-bảng-theo-điều-kiện)
+  - [.FirstOrDefault() (Tìm và trả về 1 dòng đầu tiên khớp điều kiện)](#firstordefault-tìm-và-trả-về-1-dòng-đầu-tiên-khớp-điều-kiện)
   - [.Add() (Đưa một bản ghi mới tạo vào bộ nhớ theo dõi của Entity Framework)](#add-đưa-một-bản-ghi-mới-tạo-vào-bộ-nhớ-theo-dõi-của-entity-framework)
-  - [.SaveChanges() (Chốt và lưu thật sự mọi thay đổi đang chờ trong bộ nhớ Entity Framework (Thêm, Sửa, Xóa) xuống SQL Server. Không gọi lệnh này thì dữ liệu trong bảng không đổi.)](#savechanges-chốt-và-lưu-thật-sự-mọi-thay-đổi-đang-chờ-trong-bộ-nhớ-entity-framework-thêm-sửa-xóa-xuống-sql-server-không-gọi-lệnh-này-thì-dữ-liệu-trong-bảng-không-đổi)
+  - [.SaveChanges() (lưu xuống cơ sở dữ liệu)](#savechanges-lưu-xuống-cơ-sở-dữ-liệu)
   - [.Remove() (Đánh dấu một bản ghi đã tìm được để xóa khỏi bảng trong Entity Framework)](#remove-đánh-dấu-một-bản-ghi-đã-tìm-được-để-xóa-khỏi-bảng-trong-entity-framework)
 - [HttpGet (Đánh dấu hàm API chỉ nhận yêu cầu đọc / lấy dữ liệu qua HTTP GET)](#httpget-đánh-dấu-hàm-api-chỉ-nhận-yêu-cầu-đọc--lấy-dữ-liệu-qua-http-get)
 - [HttpPost (Đánh dấu hàm API nhận yêu cầu thêm dữ liệu mới qua HTTP POST)](#httppost-đánh-dấu-hàm-api-nhận-yêu-cầu-thêm-dữ-liệu-mới-qua-http-post)
 - [HttpPut (Đánh dấu hàm API nhận yêu cầu cập nhật / sửa dữ liệu qua HTTP PUT)](#httpput-đánh-dấu-hàm-api-nhận-yêu-cầu-cập-nhật--sửa-dữ-liệu-qua-http-put)
 - [HttpDelete (Đánh dấu hàm API nhận yêu cầu xóa dữ liệu qua HTTP DELETE)](#httpdelete-đánh-dấu-hàm-api-nhận-yêu-cầu-xóa-dữ-liệu-qua-http-delete)
-# CSDLTestEntites() (Mở một "cửa kết nối" đại diện cho CSDL qua Entity Framework, sau đó dùng db.TenBang để đọc/thêm/sửa/xóa mà không cần viết SQL tay)
+# CSDLTestEntites() (Mở một cửa kết nối CSDL qua Entity Framework)
+```bash
+Sau đó dùng db.TenBang để đọc/thêm/sửa/xóa mà không cần viết SQL tay
+```
 **Ex**
 ```c#
 CSDLTestEntities db = new CSDLTestEntities();
 var ds = db.SanPhams.ToList(); // [ { Ma: 1, Ten: "Quạt trần nhật", DonGia: 2000000, MaDanhMuc: 1 } ]
 ```
-## .ToList() (Chuyển dữ liệu truy vấn từ bảng trong Entity Framework thành danh sách List<T> để trả về hoặc duyệt từng phần tử (nhớ using System.Linq; nếu cần))
+## .ToList() (Chuyển thành danh sách)
+```bash
+cần using System.Linq
+```
 **Ex**
 ```c#
 List<DanhMuc> ds = db.DanhMucs.ToList(); // [{ MaDanhMuc: 1, TenDanhMuc: "Điện tử" }, { MaDanhMuc: 2, TenDanhMuc: "Gia dụng" }]
 ```
-## .Where() (Lọc lấy nhiều dòng trong bảng thỏa mãn điều kiện (thường ghép thêm .ToList() ở cuối))
+## .Where() (Lọc lấy nhiều dòng trong bảng theo điều kiện) 
+```bash
+Thường ghép thêm .ToList() ở cuối
+```
 **Syn**
 ```bash
 db.TênBảng.Where(x => điều_kiện).ToList()
@@ -30,7 +39,10 @@ db.TênBảng.Where(x => điều_kiện).ToList()
 List<SanPham> ds = db.SanPhams.Where(x => x.MaDanhMuc == 2).ToList();
 // [{"Ma":3,"Ten":"Chảo chiên","DonGia":120000,"MaDanhMuc":2},{"Ma":4,"Ten":"Thùng đựng rác","DonGia":200000,"MaDanhMuc":2}].   
 ```
-## .FirstOrDefault() (Tìm và trả về 1 dòng đầu tiên khớp điều kiện; nếu không tìm thấy dòng nào thì trả về null)
+## .FirstOrDefault() (Tìm và trả về 1 dòng đầu tiên khớp điều kiện)
+```bash
+Nếu không tìm thấy dòng nào thì trả về null
+```
 **Syn**:
 ```bash
 db.TênBảng.FirstOrDefault(x => điều_kiện)
@@ -55,7 +67,10 @@ sp1.MaDanhMuc = 1;
 db.SanPhams.Add(sp1);
 // Kết quả giả định: sp1 nằm trong hàng chờ thêm của db.SanPhams; sau khi gọi db.SaveChanges() thì bảng SanPham có thêm 1 dòng Ma = 111.
 ```
-## .SaveChanges() (Chốt và lưu thật sự mọi thay đổi đang chờ trong bộ nhớ Entity Framework (Thêm, Sửa, Xóa) xuống SQL Server. Không gọi lệnh này thì dữ liệu trong bảng không đổi.)
+## .SaveChanges() (lưu xuống cơ sở dữ liệu)
+```bash
+Không gọi lệnh này thì dữ liệu trong bảng không đổi.
+```
 **Syn**
 ```bash
 db.SaveChanges();
