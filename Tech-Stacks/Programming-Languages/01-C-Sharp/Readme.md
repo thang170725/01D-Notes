@@ -2,6 +2,7 @@
 - [Console.WriteLine()](#consolewriteline)
 - [Data type (kiểu dữ liệu)](#data-type-kiểu-dữ-liệu)
   - [int (số nguyên)](#int-số-nguyên)
+    - [int.Parse() (Khi chắc chắn chuỗi chứa số hợp lệ)](#intparse-khi-chắc-chắn-chuỗi-chứa-số-hợp-lệ)
   - [double (số thực)](#double-số-thực)
   - [float (số thực)](#float-số-thực)
   - [decimal](#decimal)
@@ -95,6 +96,42 @@ Console.WriteLine("Hello World"); // Hello World
 ```csharp
 int age = 20;
 ```
+### int.Parse() (Khi chắc chắn chuỗi chứa số hợp lệ)
+**Ex**
+```c#
+string str = "123";
+
+int number = int.Parse(str);
+
+Console.WriteLine(number); // 123. Nếu chuỗi không hợp lệ, chương trình sẽ phát sinh exception.
+```
+
+2. Dùng int.TryParse() – khuyên dùng
+Khi không chắc dữ liệu đầu vào có hợp lệ hay không:
+string str = "123";
+
+if (int.TryParse(str, out int number))
+{
+    Console.WriteLine(number);
+}
+else
+{
+    Console.WriteLine("Chuỗi không hợp lệ");
+}
+Ưu điểm: Không phát sinh exception khi chuyển đổi thất bại.
+3. Dùng Convert.ToInt32()
+string str = "123";
+
+int number = Convert.ToInt32(str);
+
+Console.WriteLine(number);
+Lưu ý: Nếu str = null, kết quả là 0; nếu chuỗi không hợp lệ thì phát sinh exception.
+So sánh nhanh
+Phương thức	Chuỗi hợp lệ	Chuỗi không hợp lệ	null
+int.Parse()	Thành công	Exception	Exception
+int.TryParse()	Thành công	Trả về false	Trả về false
+Convert.ToInt32()	Thành công	Exception	Trả về 0
+Kết luận: Thông thường nên dùng int.TryParse() để tránh lỗi khi người dùng nhập dữ liệu không đúng định dạng.
 ## double (số thực)
 **Ex**
 ```csharp

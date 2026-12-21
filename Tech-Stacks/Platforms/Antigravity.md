@@ -11,11 +11,9 @@ Không nên nhầm tất cả những thứ trên là plugin. Cú pháp và danh
 Đây là những lệnh tôi khuyên bạn nên học trước, đặc biệt khi dùng Antigravity để lập trình, sửa lỗi và phát triển dự án.
 A. Lập kế hoạch và phân tích yêu cầu
 Lệnh	Chức năng	Khi nào dùng
-/plan	Phân tích dự án và lập kế hoạch trước khi sửa code	Công việc lớn, thêm chức năng
-/grill-me	Hỏi bạn từng câu để làm rõ yêu cầu	Khi yêu cầu chưa rõ
-/btw	Hỏi câu phụ mà không làm gián đoạn công việc chính	Khi Agent đang chạy
-/antigravity-guide	Hỏi hướng dẫn sử dụng Antigravity	Khi chưa biết cách dùng
-Ví dụ 1: /plan
+# /plan (Phân tích dự án và lập kế hoạch trước khi sửa code	Công việc lớn)
+**Ex**
+```bash
 /plan Phân tích dự án hiện tại và đề xuất
 cách xây dựng chức năng đăng nhập bằng JWT.
 Chưa sửa code, chỉ lập kế hoạch.
@@ -25,7 +23,17 @@ Kết quả mong đợi:
 - Đề xuất phương án triển khai.
 - Đưa ra các bước thực hiện.
 - Chờ bạn xem xét kế hoạch trước khi triển khai.
-Ví dụ 2: /grill-me
+```
+**Ex2**
+```bash
+Ví dụ 3: Kết hợp hai lệnh
+/plan /grill-me
+Xây dựng hệ thống quản lý kho hàng.
+Đây là cách rất hữu ích: làm rõ yêu cầu trước, sau đó mới lập kế hoạch triển khai. Google Antigravity Docs+1
+```
+# /grill-me (Hỏi bạn từng câu để làm rõ yêu cầu	Khi yêu cầu chưa rõ)
+**Ex**
+```bash
 /grill-me Tôi muốn xây dựng chức năng
 quản lý nhân viên, bao gồm thêm, sửa, xóa,
 tìm kiếm và phân quyền.
@@ -34,14 +42,14 @@ Agent sẽ hỏi lần lượt các câu như:
 - Nhân viên có những trường dữ liệu gì?
 - Ai được phép xóa nhân viên?
 - Có cần lưu lịch sử thay đổi không?
-Ví dụ 3: Kết hợp hai lệnh
-/plan /grill-me
-Xây dựng hệ thống quản lý kho hàng.
-Đây là cách rất hữu ích: làm rõ yêu cầu trước, sau đó mới lập kế hoạch triển khai. Google Antigravity Docs+1
+```
+# /btw (Hỏi câu phụ mà không làm gián đoạn công việc chính	Khi Agent đang chạy)
+/antigravity-guide	Hỏi hướng dẫn sử dụng Antigravity	Khi chưa biết cách dùng
+
 
 B. Thực thi công việc và tự động hóa
 Lệnh	Chức năng	Khi nào dùng
-/goal	Tự thực hiện cho đến khi đạt mục tiêu và kiểm chứng kết quả	Muốn Agent làm trọn một nhiệm vụ
+# /goal (Tự thực hiện cho đến khi đạt mục tiêu và kiểm chứng kết quả	Muốn Agent làm trọn một nhiệm vụ)
 /swarm	Chia công việc cho nhiều Agent song song	Dự án lớn, nhiều phần độc lập
 /boost	Tăng cường suy luận bằng nhiều Agent	Bug khó, thuật toán phức tạp
 /teamwork	Tổ chức nhóm Agent cho công việc dài hạn	Migration, dự án nhiều giai đoạn
@@ -108,10 +116,9 @@ Dùng để chuyển đổi custom agent hoặc theo dõi các subagent đang ch
 Google Antigravity Docs+1
 D. Quản lý phiên làm việc và bộ nhớ ngữ cảnh
 Lệnh	Chức năng	Khi nào dùng
-/compact	Tóm tắt cuộc hội thoại để giải phóng context	Chat quá dài
-/context	Xem mức sử dụng context	Muốn kiểm tra dung lượng ngữ cảnh
-/resume	Mở lại phiên làm việc cũ	Tiếp tục công việc trước đó
-Ví dụ 11: /compact
+# /compact (Tóm tắt cuộc hội thoại để giải phóng context	Chat quá dài)
+**Ex**
+```bash
 /compact Giữ lại:
 - Kiến trúc dự án.
 - Các file đã thay đổi.
@@ -121,6 +128,10 @@ Ví dụ 11: /compact
 
 Sau đó tiếp tục phát triển chức năng quản lý nhân viên.
 Đặc biệt hữu ích khi bạn làm một dự án trong nhiều ngày và cuộc hội thoại đã quá dài.
+```
+# /context (Xem mức sử dụng dung lượng ngữ cảnh)
+/resume	Mở lại phiên làm việc cũ	Tiếp tục công việc trước đó
+
 
 Ví dụ 12: /resume
 /resume

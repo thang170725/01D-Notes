@@ -1,3 +1,5 @@
+- [df](#df)
+  - [-h (Dung lượng ổ đĩa)](#-h-dung-lượng-ổ-đĩa)
 - [tree (Hiển thị cấu trúc thư mục)](#tree-hiển-thị-cấu-trúc-thư-mục)
   - [Installation](#installation)
   - [-L ... (Hiển thị tối đa n cấp)](#-l--hiển-thị-tối-đa-n-cấp)
@@ -62,7 +64,8 @@ Lệnh	Chức năng
 find . -type d	Tìm thư mục
 du -sh .	Tổng dung lượng thư mục
 du -sh *	Dung lượng từng mục
-df -h	Dung lượng ổ đĩa
+# df 
+## -h (Dung lượng ổ đĩa)
 file filename	Xác định loại file
 # tree (Hiển thị cấu trúc thư mục)
 ## Installation
@@ -339,3 +342,5 @@ Mình khuyên bạn lưu bộ lệnh này thành một tài liệu CLI Cheat She
 - Local LLM / 9Router: port, curl, process, API.
 - Ubuntu server: SSH, Docker, systemd, log.
 Một nguyên tắc đáng nhớ: Terminal không chỉ là nơi chạy lệnh, mà là công cụ để kiểm tra, quan sát, điều khiển và chẩn đoán toàn bộ hệ thống.
+
+sudo powermetrics --samplers gpu_power -i 1000

@@ -204,3 +204,123 @@ Tham số nhận null / 0	Sai tên query (?id= vs ?ma=)	Đổi tên tham số �
 InvalidCastException ở CellClick	Bấm vào header (e.RowIndex == -1) hoặc ô null	Giữ if (e.RowIndex < 0) return; và dùng ?.ToString()
 Không lưu vào SQL Server	Quên db.SaveChanges() hoặc gọi Add/Remove sai DbSet	Kiểm tra lại cuối hàm CRUD có db.SaveChanges()
 Kết quả giả định: Giảm tối đa lỗi vặt khi làm bài thực hành giới hạn thời gian.
+
+# Kiểm tra cuối kỳ
+**Tạo web API**
+```c#
+using TaoWebAPI.Models
+namespace TaoWebAPI.Controllers
+{
+    public class SanPhamController : ApiController
+    {
+        CSDLTestEntrites db = new CSDLTestEntries();
+
+        [HttpGet]
+        public List<SanPham> LaySP(){
+            return db.SanPhams.ToList();
+        }
+
+        [HttpGet]
+        public List<SanPham> TimSanPhamTheoDanhMuc(int madm){
+            return db.SanPhams.Where(x => x.MaDanhMuc == madm).ToList();
+        }
+
+        [HttpGet]
+        public SanPham TimSanPhamTheoMa(int ma){
+            return db.SanPhams.FirstOrDefault(x => x.Ma == ma);
+        }
+
+        [HttpPost]
+        public bool ThemMoi(int ma, string ten, int donGia, int madm) {
+            SanPham sp = db.SanPhams.FirstOrDefault(x => x.Ma == ma);
+            if(sp == null){
+                SanPham sp1 = new SanPham();
+                sp1.Ma = ma;
+                sp1.Ten = ten;
+                sp1.DonGia = donGia;
+                sp1.MaDanhMuc = madm;
+                db.SanPhams.Add(sp1)
+                db.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+
+        [HttpPut]
+        public bool CapNhat(int ma, string ten, int donGia, int madm) {
+            SanPham sp = db.SanPhams.FirstOrDefault(x => x.Ma == ma);
+            if(sp != null){
+                sp.Ma = ma;
+                sp.Ten = ten;
+                sp.DonGia = donGia;
+                sp.MaDanhMuc = madm;
+                db.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+
+        [HttpDelete]
+        public bool CapNhat(int ma) {
+            SanPham sp = db.SanPhams.FirstOrDefault(x => x.Ma == ma);
+            if(sp != null){
+                sp.SanPhams.Remove(sp)
+                db.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+    }
+}
+```
+**Sử dụng WebAPI**
+```c#
+namespace SuDungWebAPI
+{
+    public partial class Form1 : Form
+    {
+        public Form1(){
+            InitializeComponent();
+        }
+
+        public void LoadDataGridView(){
+            string link = "https://localhost:44337/api/sanpham";
+            HttpWebRequest request = WebRequest.CreateHttp(link);
+            DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(SanPham[]));
+            object data = js.ReadObject(request.GetResponese().GetResponseStream());
+
+            SanPham[] arr = data as SanPham[];
+            dataGridView1.DataSource = arr;
+        }
+
+        public void LoadComboBox(){
+            string link = "https://localhost:44337/api/danhmuc";
+            HttpWebRequest request = WebRequest.CreateHttp(link);
+            DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(DanhMuc[]));
+            object data = js.ReadObject(request.GetReponse().GetResponseStream());
+
+            DanhMuc[] arr = data as DanhMuc[];
+            cbodanhMuc.DataSource = arr;
+            cboDanhMuc.ValueMember = "MaDanhMuc";
+            cboDanhMuc.DisplayMemer = "TenDanhMuc" 
+        }
+
+        public void Form1_Load(object sender, EventArgs e){
+            LoadDataGridView();
+            LoadCombobox();
+        }
+
+        public void btn_TimCkick(object sender, EventArgs e){
+            string link = "https://localhost:44337/api/sanpham?madm=" + txtMaDM.Text;
+            HttpWebRequest request = WebRequest.CreateHttp(link);
+            DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(SanPham[]));
+            object data = js.ReadObject(request.GetResponse().GetResponseStream());
+
+            SanPham[] arr = data as SanPham[];
+            dataGridView1.DataSource = arr;
+        }
+
+        
+    }
+}
+```

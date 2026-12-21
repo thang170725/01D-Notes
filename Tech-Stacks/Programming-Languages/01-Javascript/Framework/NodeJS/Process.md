@@ -225,7 +225,8 @@ client.emit("message", "Tôi đang học Node.js");
 ```
 ## .emit() (Phát sự kiện)
 ## .off() (Hủy đăng ký lắng nghe)
-Ví dụ cú pháp tổng quát:
+**Ex**
+```js
 const { EventEmitter } = require("node:events");
 
 const myEvent = new EventEmitter();
@@ -237,6 +238,7 @@ myEvent.on("ten_su_kien", (data) => {
 
 // Phát sự kiện
 myEvent.emit("ten_su_kien", "Hello");
+```
 1. Thử nghiệm nâng cao: Chờ sự kiện từ Terminal
 Ở ví dụ trước, chúng ta tự phát sự kiện bằng emit(). Bây giờ thử làm một chương trình chờ bạn nhập dữ liệu thật từ bàn phím.
 
