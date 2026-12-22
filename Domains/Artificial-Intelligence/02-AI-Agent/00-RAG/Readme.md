@@ -54,30 +54,32 @@ Thay vì:
             - Ít linh hoạt hơn LangChain
             - Nếu mới học RAG: LlamaIndex thường dễ tiếp cận hơn.
 ```
-1. Embedding Model: RAG luôn cần embedding model.
-    - BAAI/bge-small-en
-    - BAAI/bge-large-en # Chất lượng cao hơn.
-    - multilingual-e5-large # Rất tốt cho tiếng Việt.
-    - intfloat/multilingual-e5-large
-    - OpenAI Embedding
-    - text-embedding-3-small # Nếu chấp nhận trả phí.
-
-2. Vector Database: Nơi lưu embedding.
-    - FAISS # Thường dùng nhất khi học. Facebook phát triển.
-        Ưu điểm:
-            - Nhanh
-            - Chạy local
-            - Không cần server
-    - ChromaDB: Rất phổ biến trong các project nhỏ.
-        Ưu điểm:
-            - Dễ dùng hơn FAISS
-            - Có metadata
-    - Qdrant: Khi triển khai thực tế. Phù hợp hệ thống lớn.
-        Ưu điểm:
-            - Hiệu năng cao
-            - API đẹp
-            - Hỗ trợ hybrid search
-            - Milvus
+**Embedding Model: RAG luôn cần embedding model**
+```bash
+- BAAI/bge-small-en
+- BAAI/bge-large-en # Chất lượng cao hơn.
+- multilingual-e5-large # Rất tốt cho tiếng Việt.
+- intfloat/multilingual-e5-large
+- OpenAI Embedding
+- text-embedding-3-small # Nếu chấp nhận trả phí.
+```
+**Vector Database: Nơi lưu embedding**
+```bash
+- FAISS # Thường dùng nhất khi học. Facebook phát triển.
+    Ưu điểm:
+        - Nhanh
+        - Chạy local
+        - Không cần server
+- ChromaDB: Rất phổ biến trong các project nhỏ.
+    Ưu điểm:
+        - Dễ dùng hơn FAISS
+        - Có metadata
+- Qdrant: Khi triển khai thực tế. Phù hợp hệ thống lớn.
+    Ưu điểm:
+        - Hiệu năng cao
+        - API đẹp
+        - Hỗ trợ hybrid search
+        - Milvus
 ```
 **Stack mà nhiều người đang dùng hiện nay**
 ```bash

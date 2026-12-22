@@ -14,6 +14,7 @@
 - [ADK](#adk)
   - [LLM API    $5,000](#llm-api----5000)
 - [giải thích cho tôi mấy cái này là gì "awq, gptq, gguf, ggml, exllama, google adk, quality inspection  "](#giải-thích-cho-tôi-mấy-cái-này-là-gì-awq-gptq-gguf-ggml-exllama-google-adk-quality-inspection--)
+  - [Các xây dựng một multi-Agent AI](#các-xây-dựng-một-multi-agent-ai)
 ---
 # Fine-tune LLM (lấy một LLM huấn luyện tiếp trên tập dữ liệu riêng)
 ## Ask
@@ -3191,3 +3192,166 @@ Hãy hình dung:
 Đây là cách phân biệt về tư duy thiết kế, không phải giới hạn cứng của framework.
 
 Lời khuyên: Nếu bạn đang học LangGraph thì chưa cần chuyển sang CrewAI. Hãy học cách xây dựng Supervisor Agent, Worker Agent, Subgraph và Conditional Edge trước. Khi đó bạn sẽ hiểu Multi-Agent rất sâu, kể cả khi chuyển sang framework khác.
+## Các xây dựng một multi-Agent AI
+Multi-Agent AI là kiến trúc trong đó nhiều AI Agent (tác nhân AI) phối hợp với nhau để giải quyết một nhiệm vụ lớn. Mỗi Agent đảm nhận một vai trò chuyên biệt, có thể sử dụng công cụ riêng, có bộ nhớ riêng và trao đổi kết quả với các Agent khác.
+
+Thay vì xây dựng một AI làm tất cả mọi việc, chúng ta chia công việc thành nhiều chuyên môn để hệ thống xử lý hiệu quả hơn.
+1. Hiểu kiến trúc Multi-Agent
+Ví dụ: Bạn muốn xây dựng một hệ thống AI hỗ trợ xử lý văn bản hành chính Việt Nam.
+
+Có thể chia thành 5 Agent:
+Supervisor Agent
+
+Điều phối, phân công và kiểm soát kết quả
+Research Agent
+Tra cứu quy định, tài liệu
+Writer Agent
+Soạn thảo văn bản
+Legal Agent
+Kiểm tra căn cứ pháp lý
+Reviewer Agent
+Kiểm tra thể thức, nội dung
+Final Output
+
+Văn bản hoàn chỉnh gửi người dùng
+Vai trò của từng Agent
+Agent	Nhiệm vụ
+Supervisor	Nhận yêu cầu, chia việc, điều phối
+Research	Tìm kiếm thông tin, dữ liệu
+Writer	Tạo nội dung văn bản
+Legal	Kiểm tra căn cứ pháp lý
+Reviewer	Kiểm tra lỗi và đánh giá chất lượng
+Các Agent không nhất thiết phải sử dụng những mô hình AI khác nhau. Bạn có thể dùng cùng một LLM nhưng thiết lập System Prompt, công cụ và quyền hạn khác nhau.
+2. Các thành phần cần xây dựng
+Một hệ thống Multi-Agent cơ bản thường gồm:
+1. LLM (Large Language Model)
+Bộ não của Agent. Ví dụ: GPT, Claude, Gemini hoặc mô hình chạy local.2. Agent
+Mỗi Agent có vai trò, prompt, công cụ và nhiệm vụ riêng.3. Orchestrator
+Điều phối các Agent, xác định thứ tự thực hiện và xử lý kết quả.4. Memory / Knowledge Base
+Lưu trữ lịch sử, tài liệu, kiến thức chuyên môn, có thể kết hợp RAG và Vector Database.5. Tools
+Công cụ để Agent thực hiện hành động: tìm kiếm web, đọc PDF, truy vấn SQL, tạo Word, gọi API...
+3. Chọn framework để xây dựng
+Một số framework phổ biến:
+Framework	Điểm mạnh	Phù hợp
+LangGraph	Kiểm soát luồng, trạng thái, vòng lặp, phân nhánh	Hệ thống phức tạp, cần kiểm soát
+Microsoft Agent Framework	Điều phối nhiều Agent, workflow, tích hợp hệ sinh thái Microsoft	Ứng dụng doanh nghiệp
+CrewAI	Khai báo Agent, nhiệm vụ và nhóm cộng tác tương đối trực quan	Người mới bắt đầu
+Tài liệu chính thức:
+- LangGraph Documentation
+- Microsoft Agent Framework
+- CrewAI Documentation
+Lưu ý: AutoGen trước đây rất phổ biến, nhưng dự án AutoGen của Microsoft hiện đã được lưu trữ (archived), không còn được duy trì. Dự án mới nên cân nhắc Microsoft Agent Framework thay thế. GitHub+1
+
+
+Đề xuất: Nếu bạn xây dựng bằng Python và FastAPI, tôi nghiêng về LangGraph. Nó cho phép kết hợp các bước xử lý bằng Python thông thường với các Agent sử dụng LLM, đồng thời kiểm soát luồng chạy khá rõ ràng. Docs by LangChain+1
+
+4. Quy trình xây dựng Multi-Agent từ đầu
+Tôi khuyên bạn triển khai theo 7 bước:
+1. Xác định bài toán
+   
+   Ví dụ: Xây dựng AI tự động tiếp nhận yêu cầu và soạn thảo báo cáo.
+2. Phân rã nhiệm vụ
+   
+   Xác định nhiệm vụ nào cần chuyên môn riêng, nhiệm vụ nào có thể dùng Python xử lý thông thường.
+3. Thiết kế Agent
+   
+   Viết System Prompt, quy định đầu vào, đầu ra, công cụ và giới hạn của từng Agent.
+4. Xây dựng giao tiếp
+   
+   Quy định cấu trúc dữ liệu trao đổi giữa các Agent. Nên dùng JSON hoặc Pydantic Schema.
+5. Xây dựng bộ điều phối
+   
+   Dùng LangGraph hoặc framework tương ứng để điều khiển luồng.
+6. Kết nối công cụ và dữ liệu
+   
+   Ví dụ: PostgreSQL, SQL Server, tài liệu PDF, Word, API, RAG.
+7. Kiểm thử và giám sát
+   
+   Kiểm tra độ chính xác, chi phí token, thời gian chạy, lỗi và khả năng phục hồi.
+5. Ba mô hình phối hợp Agent phổ biến
+Đây là phần rất quan trọng vì không phải cứ tạo nhiều Agent rồi cho chúng trò chuyện với nhau là thành một hệ thống tốt.
+Mô hình 1: Sequential – Tuần tự
+Dễ triển khai
+Agent 1: Thu thập dữ liệu
+Agent 2: Phân tích
+Agent 3: Soạn thảo
+Agent 4: Kiểm tra
+Phù hợp khi nhiệm vụ có trình tự rõ ràng.
+Mô hình 2: Parallel – Song song
+Tăng tốc xử lý
+Supervisor
+Agent A
+Agent B
+Agent C
+Tổng hợp kết quả
+Phù hợp khi nhiều nhiệm vụ độc lập có thể chạy cùng lúc.
+Mô hình 3: Supervisor – Worker
+Linh hoạt
+Supervisor quyết định nhiệm vụ
+Worker A
+Chuyên môn A
+Worker B
+Chuyên môn B
+Supervisor đánh giá và quyết định bước tiếp theo
+Phù hợp với nhiệm vụ phức tạp, cần quyết định linh hoạt.
+LangGraph và Microsoft Agent Framework đều hỗ trợ những cách tổ chức workflow này. Microsoft Learn+1
+
+6. Ví dụ cấu trúc source code Python
+Nếu triển khai một dự án thực tế, bạn có thể tổ chức như sau:
+multi_agent_project/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── agents/
+│   │   ├── supervisor.py
+│   │   ├── research_agent.py
+│   │   ├── writer_agent.py
+│   │   └── reviewer_agent.py
+│   │
+│   ├── workflows/
+│   │   └── document_workflow.py
+│   │
+│   ├── tools/
+│   │   ├── search_tool.py
+│   │   ├── database_tool.py
+│   │   └── document_tool.py
+│   │
+│   ├── schemas/
+│   │   └── agent_state.py
+│   │
+│   ├── memory/
+│   │   └── storage.py
+│   │
+│   └── prompts/
+│       ├── supervisor.txt
+│       ├── research.txt
+│       ├── writer.txt
+│       └── reviewer.txt
+│
+├── requirements.txt
+└── .env
+Một nguyên tắc thiết kế quan trọng:
+- Agent không nên tự ý truy cập mọi tài nguyên.
+- Mỗi Agent chỉ được cấp những công cụ cần thiết.
+- Giao tiếp qua dữ liệu có cấu trúc, không phụ thuộc hoàn toàn vào hội thoại tự do.
+- Có giới hạn số vòng lặp, thời gian chạy và chi phí.
+- Những hành động quan trọng phải có bước phê duyệt của con người.
+7. Tôi muốn xác định hướng xây dựng bạn đang nhắm đến
+Có một điểm cần phân biệt: Bạn muốn xây dựng Multi-Agent để nghiên cứu, học tập hay đưa vào một sản phẩm thực tế? Kiến trúc và cách triển khai sẽ khác nhau.
+1. Mục đích xây dựng
+Học cách xây dựng Multi-Agent từ cơ bản
+Xây dựng một ứng dụng AI có nhiều Agent
+Tự động hóa công việc bằng nhiều Agent
+Xây dựng hệ thống Multi-Agent quy mô lớn
+2. Công nghệ mong muốn
+Python + LangGraph
+Python + CrewAI
+Microsoft Agent Framework
+Chưa biết, muốn được tư vấn
+3. Mức độ hướng dẫn
+Cơ bản, giải thích từng khái niệm
+Thực hành, có source code chạy được
+Chuyên sâu, kiến trúc và triển khai production
+Xác nhận hướng triển khai
+Tôi có thể hướng dẫn bạn xây dựng từ con số 0 đến một hệ thống Multi-Agent chạy thực tế, bao gồm kiến trúc, source code Python, kết nối LLM, giao tiếp giữa các Agent, quản lý bộ nhớ và giao diện sử dụng.
