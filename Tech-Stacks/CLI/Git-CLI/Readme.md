@@ -5,7 +5,7 @@
 - [Installation](#installation)
 ---
 # Directory Structure (cấu trúc cây thư mục)
-Git-CLI/                                ```mình dùng thư mục này để xem kiến thức cơ bản về git```  
+Git-CLI/                                  
 ├── [Process](Process.md)               ```mình dùng file này để học tất cả các lệnh cơ bản trong git```  
 ├── [File Directory](File_Directory.md) ```mình dùng file này để thao tác với file, thư mục```
 ├── [Branch](Branch/Process.md)         ```mình dùng file này để thao tác với nhánh```  
