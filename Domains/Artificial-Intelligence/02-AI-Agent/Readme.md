@@ -15,6 +15,7 @@
   - [LLM API    $5,000](#llm-api----5000)
 - [giải thích cho tôi mấy cái này là gì "awq, gptq, gguf, ggml, exllama, google adk, quality inspection  "](#giải-thích-cho-tôi-mấy-cái-này-là-gì-awq-gptq-gguf-ggml-exllama-google-adk-quality-inspection--)
   - [Các xây dựng một multi-Agent AI](#các-xây-dựng-một-multi-agent-ai)
+- [azure, RLHF là gì](#azure-rlhf-là-gì)
 ---
 # Fine-tune LLM (lấy một LLM huấn luyện tiếp trên tập dữ liệu riêng)
 ## Ask
@@ -3355,3 +3356,108 @@ Thực hành, có source code chạy được
 Chuyên sâu, kiến trúc và triển khai production
 Xác nhận hướng triển khai
 Tôi có thể hướng dẫn bạn xây dựng từ con số 0 đến một hệ thống Multi-Agent chạy thực tế, bao gồm kiến trúc, source code Python, kết nối LLM, giao tiếp giữa các Agent, quản lý bộ nhớ và giao diện sử dụng.
+
+# azure, RLHF là gì
+Hai khái niệm Azure và RLHF thuộc hai lĩnh vực khác nhau trong hệ sinh thái AI:
+- Azure: Nền tảng điện toán đám mây của Microsoft, cung cấp hạ tầng để xây dựng và vận hành ứng dụng AI.
+- RLHF: Một phương pháp huấn luyện AI bằng phản hồi và đánh giá của con người.
+Mình giải thích từng khái niệm và mối liên hệ với Multi-Agent nhé.
+1. Azure là gì?
+Microsoft Azure
+
+Nền tảng Cloud Computing của Microsoft.
+
+Website: azure.microsoft.com
+Hãy tưởng tượng bạn xây dựng một hệ thống Multi-Agent gồm 10 Agent. Bạn cần:
+- Máy chủ để chạy các Agent.
+- Mô hình AI để xử lý ngôn ngữ.
+- Cơ sở dữ liệu để lưu thông tin.
+- Dịch vụ lưu trữ tài liệu.
+- Hệ thống bảo mật và giám sát.
+Thay vì phải mua máy chủ vật lý và tự quản lý tất cả, bạn có thể sử dụng Azure để cung cấp những tài nguyên này trên Internet.
+Một số dịch vụ Azure liên quan đến AI
+Dịch vụ	Chức năng
+Azure AI Foundry	Xây dựng, triển khai và quản lý ứng dụng AI
+Azure OpenAI	Sử dụng các mô hình OpenAI qua Azure
+Azure Machine Learning	Huấn luyện, triển khai và quản lý mô hình ML
+Azure AI Search	Tìm kiếm dữ liệu, hỗ trợ RAG
+Azure App Service	Triển khai ứng dụng web/API
+Azure Kubernetes Service	Vận hành ứng dụng container quy mô lớn
+Azure Cosmos DB	Cơ sở dữ liệu phân tán
+Ví dụ trong hệ thống Multi-Agent của bạn:
+- Azure OpenAI / Foundry Models cung cấp mô hình AI.
+- Foundry Agent Service có thể hỗ trợ xây dựng và vận hành Agent.
+- Foundry IQ (trước đây là Azure AI Search) giúp Agent tra cứu tài liệu và dữ liệu doanh nghiệp. 
+  Microsoft Learn+1
+2. RLHF là gì?
+RLHF – Reinforcement Learning from Human Feedback
+
+Học tăng cường từ phản hồi của con người.
+RLHF là phương pháp giúp AI học cách đưa ra câu trả lời phù hợp hơn thông qua đánh giá và phản hồi của con người.
+
+Hãy lấy ví dụ:
+
+Bạn yêu cầu AI soạn một công văn.
+
+AI tạo ra hai câu trả lời:
+- Câu A: Đúng nội dung nhưng sai thể thức văn bản hành chính.
+- Câu B: Đúng nội dung, đúng thể thức, ngôn ngữ chuẩn mực.
+Bạn đánh giá câu B tốt hơn câu A.
+
+Thông qua nhiều lượt đánh giá như vậy, hệ thống có thể học được kiểu câu trả lời mà con người mong muốn.
+RLHF hoạt động như thế nào?
+Bước 1: Thu thập dữ liệu
+Con người cung cấp câu trả lời mẫu tốt
+Bước 2: Đánh giá câu trả lời
+Con người so sánh và lựa chọn câu trả lời tốt hơn
+Bước 3: Huấn luyện Reward Model
+Mô hình học cách dự đoán câu trả lời nào được đánh giá cao
+Bước 4: Reinforcement Learning
+Dùng phần thưởng để tối ưu mô hình AI
+AI được điều chỉnh tốt hơn
+Phù hợp hơn với đánh giá và mong muốn của con người
+Đây là quy trình RLHF kinh điển được trình bày trong nghiên cứu InstructGPT của OpenAI. OpenAI+1
+
+Ví dụ đơn giản về RLHF
+Giả sử AI có nhiệm vụ viết báo cáo:
+Tiêu chí	Câu trả lời A	Câu trả lời B
+Đúng nội dung	8/10	9/10
+Đúng thể thức	5/10	10/10
+Ngôn ngữ	7/10	9/10
+Đánh giá tổng thể	6/10	9/10
+Con người ưu tiên B. Nhiều dữ liệu đánh giá như vậy sẽ được sử dụng trong quá trình huấn luyện.
+
+Lưu ý: RLHF không đơn giản là cộng điểm cho từng câu trả lời. Quá trình thực tế cần dữ liệu ưu tiên, mô hình phần thưởng và thuật toán tối ưu.
+3. Azure và RLHF khác nhau như thế nào?
+Tiêu chí	Azure	RLHF
+Bản chất	Nền tảng Cloud	Phương pháp huấn luyện AI
+Mục đích	Xây dựng, lưu trữ, triển khai hệ thống	Cải thiện hành vi mô hình
+Đối tượng	Nhà phát triển, doanh nghiệp	Nhà nghiên cứu, kỹ sư AI
+Có bắt buộc dùng Multi-Agent?	Không	Không
+4. Hai khái niệm này liên quan thế nào đến Multi-Agent?
+Giả sử bạn muốn xây dựng một hệ thống AI cho nhà máy điện:
+Hệ thống Multi-Agent
+Ứng dụng nghiệp vụ nhà máy điện
+Agent
+Phân tích, dự báo, báo cáo
+Orchestrator
+Điều phối các Agent
+Hạ tầng Azure
+- Máy chủ chạy ứng dụng.
+- Dịch vụ mô hình AI.
+- Cơ sở dữ liệu.
+- Kho tài liệu và tìm kiếm.
+RLHF / đánh giá phản hồi
+Ở giai đoạn phát triển mô hình: sử dụng phản hồi chuyên gia để cải thiện chất lượng AI.
+Một điểm cần phân biệt: RLHF thường dùng để huấn luyện hoặc tinh chỉnh mô hình nền tảng, không phải điều kiện bắt buộc để xây dựng Multi-Agent. Bạn hoàn toàn có thể xây dựng Multi-Agent với LLM có sẵn mà không cần tự huấn luyện RLHF.
+5. Nên học theo thứ tự nào?
+Nếu mục tiêu của bạn là tự xây dựng hệ thống Multi-Agent bằng Python, tôi đề xuất:
+1. Python và API.
+2. LLM, Prompt Engineering.
+3. Embedding và RAG.
+4. AI Agent và Tool Calling.
+5. Orchestrator và LangGraph.
+6. Multi-Agent Architecture.
+7. Azure và triển khai hệ thống.
+8. Fine-tuning, RLHF và đánh giá mô hình.
+Lời khuyên: Bạn chưa cần học RLHF ngay. Hãy nắm vững Agent, Orchestrator, RAG và cách kết nối LLM trước. RLHF là kiến thức chuyên sâu hơn về huấn luyện và tối ưu mô hình AI.

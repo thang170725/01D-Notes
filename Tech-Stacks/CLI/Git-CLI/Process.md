@@ -428,3 +428,4 @@ def hello():
 git rm --cached secret.json
 git rm --cached local_data.json
 ```
+rm -rf .git
