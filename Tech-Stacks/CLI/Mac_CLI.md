@@ -1,3 +1,6 @@
+- [du](#du)
+  - [-sh . (Tổng dung lượng thư mục)](#-sh--tổng-dung-lượng-thư-mục)
+  - [-sh \* (Dung lượng từng mục)](#-sh--dung-lượng-từng-mục)
 - [df](#df)
   - [-h (Dung lượng ổ đĩa)](#-h-dung-lượng-ổ-đĩa)
 - [tree (Hiển thị cấu trúc thư mục)](#tree-hiển-thị-cấu-trúc-thư-mục)
@@ -62,8 +65,13 @@ Lệnh	Chức năng
 "find . -name ""*.py"""	Tìm file Python
 "find . -name ""*.json"""	Tìm file JSON
 find . -type d	Tìm thư mục
-du -sh .	Tổng dung lượng thư mục
-du -sh *	Dung lượng từng mục
+# du 
+## -sh . (Tổng dung lượng thư mục)
+## -sh * (Dung lượng từng mục)
+**Ex**
+```bash
+du -sh *	
+```
 # df 
 ## -h (Dung lượng ổ đĩa)
 file filename	Xác định loại file

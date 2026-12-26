@@ -52,6 +52,7 @@
     - [Các bước kiểm tra microphone có hoạt động không](#các-bước-kiểm-tra-microphone-có-hoạt-động-không)
     - [Mic bị gain quá cao (bị khuếch đại quá mức)](#mic-bị-gain-quá-cao-bị-khuếch-đại-quá-mức)
 - [id và namei — tìm nguyên nhân Permission denied](#id-và-namei--tìm-nguyên-nhân-permission-denied)
+- [echo là lệnh dùng để in nội dung ra màn hình Terminal hoặc ghi nội dung vào file khi kết hợp với toán tử chuyển hướng.](#echo-là-lệnh-dùng-để-in-nội-dung-ra-màn-hình-terminal-hoặc-ghi-nội-dung-vào-file-khi-kết-hợp-với-toán-tử-chuyển-hướng)
 ---
 # uptime (Xem thời gian bắt đầu mở máy tính)
 **Ex**
@@ -942,3 +943,80 @@ Giai đoạn 6 sẽ đi sâu hơn vào cách process hoạt động, system call
 
 Một nguyên tắc rất đáng nhớ: đừng học Linux chỉ bằng cách ghi nhớ cú pháp. Hãy học cách đặt câu hỏi cho hệ thống: process nào đang chạy, port nào đang lắng nghe, user nào đang thực thi, tài nguyên nào đang cạn, và log nào chứng minh nguyên nhân? Khi làm được điều đó, bạn sẽ xử lý sự cố nhanh hơn rất nhiều.
 
+# echo là lệnh dùng để in nội dung ra màn hình Terminal hoặc ghi nội dung vào file khi kết hợp với toán tử chuyển hướng.
+
+Nó là một trong những lệnh cơ bản nhất khi học Shell/Bash.
+1. Cú pháp
+echo [tùy_chọn] [nội_dung]
+2. Các cách sử dụng phổ biến
+Ví dụ 1: In văn bản
+echo "Hello World"
+Kết quả:
+Hello World
+Ví dụ 2: In giá trị biến
+NAME="Thang"
+echo "$NAME"
+Kết quả:
+Thang
+Ví dụ 3: In nhiều nội dung
+echo "Xin chào" "Ubuntu" "Linux"
+Kết quả:
+Xin chào Ubuntu Linux
+Ví dụ 4: In nội dung có xuống dòng
+echo -e "Dong 1\nDong 2\nDong 3"
+Kết quả:
+Dong 1
+Dong 2
+Dong 3
+Trong đó:
+- -e: cho phép diễn giải các ký tự đặc biệt.
+- \n: xuống dòng.
+- \t: tab.
+- \\: in dấu \.
+3. Ghi nội dung vào file
+Đây là cách dùng rất thường xuyên trong Shell Script.
+
+Ghi đè nội dung:
+echo "Hello Ubuntu" > hello.txt
+File hello.txt sẽ có:
+Hello Ubuntu
+Ghi nối nội dung:
+echo "Dong moi" >> hello.txt
+File lúc này:
+Hello Ubuntu
+Dong moi
+Phân biệt:
+Ký hiệu	Ý nghĩa
+>	Ghi đè nội dung cũ
+>>	Ghi nối vào cuối file
+4. Kết hợp echo với các lệnh khác
+Ví dụ:
+NAME="Thang"
+AGE=25
+
+echo "Tên: $NAME, Tuổi: $AGE"
+Kết quả:
+Tên: Thang, Tuổi: 25
+In ngày giờ hiện tại:
+echo "Hôm nay là: $(date)"
+Kết quả giả định:
+Hôm nay là: Sat Dec 26 10:00:00 +07 2026
+In thư mục hiện tại:
+echo "Bạn đang ở: $(pwd)"
+5. Một số lệnh tương tự cần biết
+Lệnh	Công dụng
+echo	In nội dung
+printf	In nội dung có định dạng chính xác hơn
+cat	Đọc nội dung file
+tee	Vừa in ra màn hình vừa ghi file
+read	Nhận dữ liệu người dùng nhập
+Ví dụ printf:
+NAME="Thang"
+printf "Xin chào %s!\n" "$NAME"
+Kết quả:
+Xin chào Thang!
+Mẹo khi học Bash: Hãy nhớ 3 lệnh nền tảng:
+- echo: xuất dữ liệu.
+- read: nhận dữ liệu.
+- export: đưa biến vào môi trường của tiến trình con.
+Ba lệnh này xuất hiện rất nhiều trong các file .sh mà bạn sẽ gặp khi làm Vibe Coding.

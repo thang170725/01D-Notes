@@ -1,10 +1,13 @@
-- [.sh (shell script - một file chứa nhiều lệnh terminal được viết sẵn để chạy tự động)](#sh-shell-script---một-file-chứa-nhiều-lệnh-terminal-được-viết-sẵn-để-chạy-tự-động)
-  - [Practices](#practices)
+- [SH Introduction (shell script một file chứa nhiều lệnh terminal được viết sẵn để chạy tự động)](#sh-introduction-shell-script-một-file-chứa-nhiều-lệnh-terminal-được-viết-sẵn-để-chạy-tự-động)
+- [#!/usr/bin/env bash (Shebang báo cho hệ điều hành biết file này cần được thực thi bằng chương trình Bash)](#usrbinenv-bash-shebang-báo-cho-hệ-điều-hành-biết-file-này-cần-được-thực-thi-bằng-chương-trình-bash)
+- [set -e (nếu một lệnh thất bại Bash thường sẽ dừng script ngay)](#set--e-nếu-một-lệnh-thất-bại-bash-thường-sẽ-dừng-script-ngay)
+- [$ (Lấy giá trị biến)](#-lấy-giá-trị-biến)
+- [Practices](#practices)
   - [Dúngh để setup chạy frontend và bacekend trên cùng một terminal](#dúngh-để-setup-chạy-frontend-và-bacekend-trên-cùng-một-terminal)
   - [Dấu \& trong shell là gì](#dấu--trong-shell-là-gì)
 - [wait (Đợi tất cả các tiến trình chạy nền kết thúc rồi mới kết thúc script)](#wait-đợi-tất-cả-các-tiến-trình-chạy-nền-kết-thúc-rồi-mới-kết-thúc-script)
 ---
-# .sh (shell script - một file chứa nhiều lệnh terminal được viết sẵn để chạy tự động)
+# SH Introduction (shell script một file chứa nhiều lệnh terminal được viết sẵn để chạy tự động)
 **Ex: Chạy một file python ở test.sh**
 ```sh
 # (.venv) thang@PhatToNhuLai:~/workspace/test/python-test$ chmod +x test.sh (bước 1 cấp quyền để chạy)
@@ -13,7 +16,47 @@ python test.py
 # (.venv) thang@PhatToNhuLai:~/workspace/test/python-test$ ./test.sh
 # Run...
 ```
-## Practices
+# #!/usr/bin/env bash (Shebang báo cho hệ điều hành biết file này cần được thực thi bằng chương trình Bash)
+**Ex1**
+```bash
+#!/bin/bash # gọi Bash ở vị trí cố định.
+
+# Khi chạy: ./run.sh
+# Hệ điều hành đọc dòng đầu tiên để biết phải dùng Bash.
+```
+**Ex2**
+```bash
+#!/usr/bin/env bash # tìm Bash trong biến môi trường PATH.
+```
+# set -e (nếu một lệnh thất bại Bash thường sẽ dừng script ngay)
+```bash
+Lưu ý: set -e có ngoại lệ trong các điều kiện if, while, &&, || và một số ngữ cảnh khác. Không nên hiểu nó là mọi lỗi ở mọi vị trí đều khiến script dừng tuyệt đối.
+```
+**Syn**
+```bash
+set -e
+``
+**Ex**
+```bash
+#!/usr/bin/env bash
+set -e
+
+echo "Bắt đầu"
+cd /khong-ton-tai
+echo "Hoàn thành"
+
+# Kết quả giả định:
+# Bắt đầu
+# ./test.sh: line 5: cd: /khong-ton-tai: No such file or directory
+# Dòng Hoàn thành không được chạy.
+```
+# $ (Lấy giá trị biến)
+**Ex**
+```bash
+echo "$NAME"
+echo "${NAME}"
+```
+# Practices
 ## Dúngh để setup chạy frontend và bacekend trên cùng một terminal
 **Ví dụ cấu trúc dự án**
 ```bash

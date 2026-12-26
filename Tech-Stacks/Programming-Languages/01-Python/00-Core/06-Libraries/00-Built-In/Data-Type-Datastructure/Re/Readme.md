@@ -5,7 +5,7 @@
   - [\\s (đại diện cho space, tab, newline)](#s-đại-diện-cho-space-tab-newline)
 - [.search() (Tìm vị trí đầu tiên khớp pattern)](#search-tìm-vị-trí-đầu-tiên-khớp-pattern)
 - [.sub() (Thay thế chuỗi)](#sub-thay-thế-chuỗi)
-- [.findall()](#findall)
+- [.findall() (Lấy tất cả các chuỗi khớp)](#findall-lấy-tất-cả-các-chuỗi-khớp)
 - [.finditer() (dùng để tìm tất cả các kết quả khớp (match) trong chuỗi và trả về từng kết quả dưới dạng một đối tượng Match)](#finditer-dùng-để-tìm-tất-cả-các-kết-quả-khớp-match-trong-chuỗi-và-trả-về-từng-kết-quả-dưới-dạng-một-đối-tượng-match)
   - [.start()](#start)
   - [.end()](#end)
@@ -92,9 +92,10 @@ text = "Số điện thoại: 0987-654-321"
 clean = re.sub(r"\D", "", text)
 print(clean)   # 0987654321
 ``` 
-# .findall()
+# .findall() (Lấy tất cả các chuỗi khớp)
+**Dùng để làm gì**
 ```bash
-Lấy tất cả các chuỗi khớp. Rất hay dùng để: Crawl dữ liệu, Parse log. Trích số / email / URL.
+Crawl dữ liệu, Parse log. Trích số / email / URL.
 ```
 **Ex**
 ```python

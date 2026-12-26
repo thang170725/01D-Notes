@@ -2,7 +2,7 @@
   - [mkdir \& touch](#mkdir--touch)
 - [Display (Cung cấp thông tin)](#display-cung-cấp-thông-tin)
   - [ls](#ls)
-  - [pwd](#pwd)
+  - [pwd (Xem đường dẫn thư mục làm việc hiện tại)](#pwd-xem-đường-dẫn-thư-mục-làm-việc-hiện-tại)
   - [cat](#cat)
 - [Remove (Xóa)](#remove-xóa)
   - [rmdir](#rmdir)
@@ -32,10 +32,7 @@ touch index.html (Tao một file tên là index.html)
 5. ls -A | wc -l    : Đếm tất cả kể cả file ẩn
 6. `ls -lah`        # Liệt kê file chi tiết (Size, Hidden):** 
 ```
-## pwd
-```bash
-Xem đường dẫn thư mục làm việc hiện tại.
-```
+## pwd (Xem đường dẫn thư mục làm việc hiện tại)
 ## cat 
 **Ex**
 ```bash
