@@ -1,4 +1,4 @@
-- [C](#c)
+- [Directory Structure](#directory-structure)
 ---
 # Directory Structure
 ```bash

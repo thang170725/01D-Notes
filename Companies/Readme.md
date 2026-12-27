@@ -1,4 +1,4 @@
-+ [<<Back](../Base.md)
++ [<<Back](../README.md)
 - [Directory Structure](#directory-structure)
 - [Companies Introduction (thư mục này chuyên nghiên cứu về các công ty công nghệ trên thế giới)](#companies-introduction-thư-mục-này-chuyên-nghiên-cứu-về-các-công-ty-công-nghệ-trên-thế-giới)
 - [Ask](#ask)

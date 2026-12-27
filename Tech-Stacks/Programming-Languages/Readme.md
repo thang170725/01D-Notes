@@ -22,13 +22,13 @@
   - [Có phải ai cũng cần học lập trình?](#có-phải-ai-cũng-cần-học-lập-trình)
 ---
 # Directory Structure
-Programming-Languages/                  ```mình dùng thư mục này để xem kiến thức về ngôn ngữ lập trình```  
-├── Javascript  # mình dùng thư mục này để xem kiến thức về Javascript  
+Programming-Languages/                   
+├── [00-General-Programming](00-General-Programming/Readme.md)  ```mình dùng thư mục này để xem kiến thức chung của các ngôn ngữ lập trình```
 ├── Html        # mình dùng thư mục này để xem kiến thức về Html       
 ├── Css         # mình dùng thư mục này để xem kiến thức về Css  
 ├── Java        # mình dùng thư mục này để xem kiến thức về Java  
 ├── Java        # mình dùng thư mục này để xem kiến thức về Java  
-└── [Python](Python/Base.md)            ```mình dùng thư mục này để xem kiến thức về Python```  
+└── [Python](01-Python/Readme.md)            ```mình dùng thư mục này để xem kiến thức về Python```  
 └── [Typescript](TypeScript/Base.md)    ```mình dùng thư mục này để xem kiến thức về Python``` 
 
 # Clean Code (Code không chỉ cần chạy đúng mà phải dễ đọc, dễ hiểu, dễ thay đổi và khó làm hỏng)

@@ -1,4 +1,4 @@
-+ [<<Back](../Base.md)
++ [<<Back](../README.md)
 - [Directory Structure](#directory-structure)
 - [Ask](#ask)
   - [Nên thiết quy tắc cho hệ thông như thế nào?](#nên-thiết-quy-tắc-cho-hệ-thông-như-thế-nào)
