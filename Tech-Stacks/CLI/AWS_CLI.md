@@ -4,6 +4,7 @@
 - [aws s3](#aws-s3)
   - [aws s3 ls (các đơn giản để liệt kê bucket)](#aws-s3-ls-các-đơn-giản-để-liệt-kê-bucket)
   - [aws s3 rm (Xóa file trên S3)](#aws-s3-rm-xóa-file-trên-s3)
+  - [--endpoint-url](#--endpoint-url)
 - [aws s3api (nhóm lệnh AWS CLI dùng để gọi trực tiếp các API của Amazon S3)](#aws-s3api-nhóm-lệnh-aws-cli-dùng-để-gọi-trực-tiếp-các-api-của-amazon-s3)
   - [Ask](#ask)
     - [s3 và s3api khác nhau thế nào?](#s3-và-s3api-khác-nhau-thế-nào)
@@ -14,7 +15,6 @@
   - [head-bucket (Kiểm tra bucket)](#head-bucket-kiểm-tra-bucket)
   - [get-bucket-location (Xem region của bucket)](#get-bucket-location-xem-region-của-bucket)
   - [put-object (Upload object)](#put-object-upload-object)
-  - [get-object (Download object)](#get-object-download-object)
   - [delete-object (Xóa object)](#delete-object-xóa-object)
   - [list-objects-v2 (Liệt kê object)](#list-objects-v2-liệt-kê-object)
   - [head-object (Xem metadata của object)](#head-object-xem-metadata-của-object)
@@ -55,9 +55,12 @@ Default output format: json
 aws --endpoint-url=http://localhost:4566 s3 ls
 ```
 ## aws s3 rm (Xóa file trên S3)
-aws --endpoint-url=http://localhost:4566 \
-    s3 rm s3://my-first-bucket/hello.txt
-
+## --endpoint-url
+**Ex**
+```bash
+aws --endpoint-url=http://localhost:4566 s3 rm s3://my-first-bucket/hello.txt
+```
+```bash
 Kiểm tra:
 
 aws --endpoint-url=http://localhost:4566 \
@@ -101,6 +104,7 @@ Hello LocalStack S3
 👉 Đây chính là thao tác tương đương khi làm việc với S3 thật.
 
 Làm xong nói next step.
+```
 # aws s3api (nhóm lệnh AWS CLI dùng để gọi trực tiếp các API của Amazon S3)
 **Kiến thức cần học trước**
 [Bucket trong AWS](../../Domains/Cloud/AWS.md#bucket-thùng-chứa-để-lưu-trữ-dữ-liệu)
@@ -113,7 +117,7 @@ aws [options] s3api [API-command] [parameters]
 ```
 ## Ask
 ### s3 và s3api khác nhau thế nào?
-
+```bash
 Ví dụ bạn muốn liệt kê bucket.
 
 Cách 1: s3
@@ -150,10 +154,12 @@ Kết quả:
 }
 
 S3 API trả về JSON chứa nhiều thông tin chi tiết hơn.
+```
 ## aws s3api list-buckets (Liệt kê tất cả bucket hiện đang tồn tại)
 ```bash
 Nó gọi trực tiếp API ListBuckets của S3
 ```
+```bash
 Kiểm tra bucket đã bị xóa chưa
 
 Đây chính là lệnh bạn đưa:
@@ -202,8 +208,10 @@ api-bucket       ❌
 my-first-bucket  ✅
 
 → api-bucket đã được xóa.
+```
 ## aws s3api delete-buckets (xóa bucket khỏi S3)
 ## create-bucket (Tạo bucket)
+```bash
 Sửa lệnh
 
 Chạy:
@@ -225,10 +233,12 @@ aws --endpoint-url=http://localhost:4566 \
     s3api list-buckets
 
 Gửi kết quả list-buckets.
+```
 ## list-buckets (Liệt kê bucket)
 ## head-bucket (Kiểm tra bucket)
 ## get-bucket-location (Xem region của bucket)
 ## put-object (Upload object)
+```bash
 S3 Object bằng s3api
 
 Tạo lại file:
@@ -264,6 +274,7 @@ Kết quả:
 Hello S3 API
 
 👉 Đây là tương đương low-level API của thao tác s3 cp mà ta đã làm trước đó.
+```
 ## delete-object (Xóa object)
 ## list-objects-v2 (Liệt kê object)
 ## head-object (Xem metadata của object)

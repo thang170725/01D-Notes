@@ -17,7 +17,9 @@
   - [-f | --force (push đè nhánh)](#-f----force-push-đè-nhánh)
   - [--delete (xóa nhánh trên github)](#--delete-xóa-nhánh-trên-github)
   - [--force-with-lease](#--force-with-lease)
-- [git reset](#git-reset)
+- [git reset (dùng để đưa HEAD branch staging area quay về commit cũ hoặc trạng thái khác)](#git-reset-dùng-để-đưa-head-branch-staging-area-quay-về-commit-cũ-hoặc-trạng-thái-khác)
+  - [–soft](#soft)
+  - [–hard (Di chuyển con trỏ head về vị trí commit reset và loại bỏ tất cả sử thay đổi của file)](#hard-di-chuyển-con-trỏ-head-về-vị-trí-commit-reset-và-loại-bỏ-tất-cả-sử-thay-đổi-của-file)
 - [git remote (Dùng để kết nối môt repository git cục bộ (trên máy tính của bạn) với một repository từ xa (trên gitHub))](#git-remote-dùng-để-kết-nối-môt-repository-git-cục-bộ-trên-máy-tính-của-bạn-với-một-repository-từ-xa-trên-github)
   - [-v (Xem remote hiện tại là gì)](#-v-xem-remote-hiện-tại-là-gì)
   - [add](#add)
@@ -34,9 +36,6 @@
   - [git diff (dùng để so sánh commit cuối cùng giữa nội dung cũ và mới)](#git-diff-dùng-để-so-sánh-commit-cuối-cùng-giữa-nội-dung-cũ-và-mới)
     - [git diff --check (dùng để kiểm tra các lỗi khoảng trắng trong những thay đổi Git)](#git-diff---check-dùng-để-kiểm-tra-các-lỗi-khoảng-trắng-trong-những-thay-đổi-git)
     - [git diff --staged	Hiển thị những thay đổi đã đưa vào staging](#git-diff---stagedhiển-thị-những-thay-đổi-đã-đưa-vào-staging)
-- [git reset](#git-reset-1)
-  - [–soft](#soft)
-  - [–hard (Di chuyển con trỏ head về vị trí commit reset và loại bỏ tất cả sử thay đổi của file)](#hard-di-chuyển-con-trỏ-head-về-vị-trí-commit-reset-và-loại-bỏ-tất-cả-sử-thay-đổi-của-file)
 - [Git revert (Quay lại commit trước đây)](#git-revert-quay-lại-commit-trước-đây)
 - [Remove (nhóm xóa)](#remove-nhóm-xóa)
   - [git rm](#git-rm)
@@ -259,20 +258,15 @@ git push -f origin main # force push đè GitHub
 git push origin --delete feature/login # xóa branch trên gitHub
 ```
 ## --force-with-lease
-# git reset 
-```bash
-- dùng để đưa HEAD / branch / staging area quay về commit cũ hoặc trạng thái khác.
-```
+# git reset (dùng để đưa HEAD branch staging area quay về commit cũ hoặc trạng thái khác)
+## –soft 
+## –hard (Di chuyển con trỏ head về vị trí commit reset và loại bỏ tất cả sử thay đổi của file)
 **Ex**
 ```bash
-Bạn có 3 commit:
-A --- B --- C   (main)
-Hiện tại đang ở commit C.
-Nếu chạy:
-git reset --hard B
-thì branch main sẽ quay lại:
-A --- B   (main)
-Commit C coi như bị bỏ khỏi branch hiện tại.
+A --- B --- C   (main) # Hiện tại đang ở commit C.
+```
+```bash
+git reset --hard B # A --- B   (main) Commit C coi như bị bỏ khỏi branch hiện tại.
 ```
 **Ex2**
 ```bash
@@ -416,9 +410,6 @@ def hello():
 # Điều này cho biết dòng số 2 có khoảng trắng ở cuối dòng. Dấu + cho biết đây là dòng mới được thêm hoặc thay đổi.
 # Ngoài trailing whitespace, lệnh này còn có thể phát hiện một số vấn đề như dấu cách trước tab trong phần thay đổi.
 ```
-# git reset 
-## –soft 
-## –hard (Di chuyển con trỏ head về vị trí commit reset và loại bỏ tất cả sử thay đổi của file)
 # Git revert (Quay lại commit trước đây)
 # Remove (nhóm xóa)
 ## git rm

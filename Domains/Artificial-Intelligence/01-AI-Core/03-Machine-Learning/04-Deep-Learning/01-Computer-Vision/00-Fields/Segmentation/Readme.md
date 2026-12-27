@@ -1,29 +1,18 @@
 - [Introduction](#introduction)
 - [7](#7)
 ---
-# Introduction
+# Segmentation Introduction (Không những detect nó sẽ tô màu lên vùng vật thể được detection)
 ```bash
-- Không những detect nó sẽ tô màu lên vùng vật thể được detection.
+- 
 ```
-U-Net là gì?
-
-U-Net là một kiến trúc mạng neural dùng chủ yếu cho:
-
-🎯 Image Segmentation (phân vùng ảnh)
-(tức là gán nhãn từng pixel trong ảnh)
-
-Ví dụ:
-
-Tách tế bào trong ảnh y tế
-Tách người khỏi background
-Nhận diện đường đi, vật thể trong ảnh tự lái xe
-🧱 Ý tưởng cốt lõi
-
-U-Net giống chữ “U”
-
-Input → Encoder ↓↓↓ → Bottleneck → ↑↑↑ Decoder → Output
-
-👉 Nó gồm 2 phần chính:
+# U-Net (là một kiến trúc mạng neural dùng chủ yếu cho image segmentation)
+**Ứng dụng**
+```bash
+- Tách tế bào trong ảnh y tế
+- Tách người khỏi background
+- Nhận diện đường đi, vật thể trong ảnh tự lái xe
+```
+**Kiến trúc**
 
 🟦 1. Encoder (co lại - hiểu ảnh)
 Ảnh → CNN → giảm kích thước → tăng feature

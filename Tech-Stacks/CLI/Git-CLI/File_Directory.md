@@ -4,7 +4,7 @@
 - [mkdir (Tạo thư mục)](#mkdir-tạo-thư-mục)
 - [rm](#rm)
   - [–d (xóa một thư mục rỗng)](#d-xóa-một-thư-mục-rỗng)
-  - [–r](#r)
+  - [–r (Để xóa thư mục có dữ liệu)](#r-để-xóa-thư-mục-có-dữ-liệu)
 - [echo (ghi dữ liệu vào file)](#echo-ghi-dữ-liệu-vào-file)
 - [touch (tạo file)](#touch-tạo-file)
 - [cat (hiển thị nội dung file)](#cat-hiển-thị-nội-dung-file)
@@ -35,10 +35,7 @@ rm name.txt # File name.txt sẽ bị xóa
 ```bash
 rm –d EX1 # Thư mục rỗng EX1 bị xóa
 ```
-## –r
-```bash
-Để xóa thư mục có dữ liệu.
-```
+## –r (Để xóa thư mục có dữ liệu)
 **Ex**
 ```bash 
 rm –r EX1 # Thư mục EX1 sẽ bị xóa

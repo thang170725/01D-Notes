@@ -352,3 +352,14 @@ Mình khuyên bạn lưu bộ lệnh này thành một tài liệu CLI Cheat She
 Một nguyên tắc đáng nhớ: Terminal không chỉ là nơi chạy lệnh, mà là công cụ để kiểm tra, quan sát, điều khiển và chẩn đoán toàn bộ hệ thống.
 
 sudo powermetrics --samplers gpu_power -i 1000
+((.venv) ) bao@Dos-Mac-Studio thang_agent % sudo du -sh /Users/*
+Password:
+900K    /Users/bang
+ 24G    /Users/bao
+626G    /Users/do
+904K    /Users/do1
+105G    /Users/hiep
+ 12G    /Users/phong
+  0B    /Users/Shared
+904K    /Users/tien
+((.venv) ) bao@Dos-Mac-Studio thang_agent % 

@@ -7,6 +7,7 @@
 - [cloc (đếm số lượng dòng trong các file)](#cloc-đếm-số-lượng-dòng-trong-các-file)
   - [Installation](#installation)
   - [--version (Kiểm tra đã cài thành công)](#--version-kiểm-tra-đã-cài-thành-công)
+  - [Command (lệnh)](#command-lệnh)
 ---
 # Install & run .deb
 ```bash
@@ -75,6 +76,7 @@ sudo dnf install cloc
 sudo pacman -S cloc
 ```
 ## --version (Kiểm tra đã cài thành công)
+## Command (lệnh)
 **Ex: Đếm toàn bộ project**
 ```bash
 cloc .
@@ -87,6 +89,3 @@ cloc . --include-lang=Python
 ```bash
 cloc . --exclude-dir=.venv,__pycache__,node_modules,.git
 ```
-Lưu ý: cloc là công cụ độc lập, không cần cài vào virtual environment Python (.venv).
-
-cloc . --vcs=git

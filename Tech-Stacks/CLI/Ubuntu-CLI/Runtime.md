@@ -1,6 +1,6 @@
 - [curl (dùng để gửi request và nhận dữ liệu qua mạng)](#curl-dùng-để-gửi-request-và-nhận-dữ-liệu-qua-mạng)
-  - [curl -i ... (chỉ xem HTTP status và header)](#curl--i--chỉ-xem-http-status-và-header)
-  - [curl -X ... -H ... -d (gủi post request)](#curl--x---h---d-gủi-post-request)
+  - [-i ... (chỉ xem HTTP status và header)](#-i--chỉ-xem-http-status-và-header)
+  - [-X ... -H ... -d (gủi post request)](#-x---h---d-gủi-post-request)
 ---
 # curl (dùng để gửi request và nhận dữ liệu qua mạng)
 **Ex: Gửi GET request**
@@ -8,7 +8,7 @@
 curl http://127.0.0.1:8000/health
 # {"status":"ok"}
 ```
-## curl -i ... (chỉ xem HTTP status và header)
+## -i ... (chỉ xem HTTP status và header)
 **Ex**
 ```bash
 curl -i http://127.0.0.1:8000/health
@@ -17,7 +17,7 @@ curl -i http://127.0.0.1:8000/health
 
 # {"status":"ok"}
 ```
-## curl -X ... -H ... -d (gủi post request)
+## -X ... -H ... -d (gủi post request)
 **Ex**
 ```bash
 curl -X POST http://localhost:8000/login \ 
