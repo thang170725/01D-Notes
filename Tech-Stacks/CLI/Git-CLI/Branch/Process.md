@@ -15,7 +15,7 @@
   - [Remove (Nhóm xóa)](#remove-nhóm-xóa)
     - [-D (xóa branch)](#-d-xóa-branch)
     - [-d (xóa nhánh trên máy local)](#-d-xóa-nhánh-trên-máy-local)
-- [git switch (vừa tạo branch vừa checkout sáng branch đó đây là cách mới)](#git-switch-vừa-tạo-branch-vừa-checkout-sáng-branch-đó-đây-là-cách-mới)
+- [git switch (vừa tạo nhánh mới từ nhánh hiện tại và checkout sang nhánh mới)](#git-switch-vừa-tạo-nhánh-mới-từ-nhánh-hiện-tại-và-checkout-sang-nhánh-mới)
   - [-c (tạo nhánh mới đồng thời chuyển qua nhánh mới)](#-c-tạo-nhánh-mới-đồng-thời-chuyển-qua-nhánh-mới)
   - [--orphan](#--orphan)
 - [git rebase (Tái cơ sở cho một nhánh)](#git-rebase-tái-cơ-sở-cho-một-nhánh)
@@ -131,10 +131,15 @@ git branch -D main
 ```bash
 git branch -d <branch_name>
 ```
-# git switch (vừa tạo branch vừa checkout sáng branch đó đây là cách mới)
+# git switch (vừa tạo nhánh mới từ nhánh hiện tại và checkout sang nhánh mới)
 ## -c (tạo nhánh mới đồng thời chuyển qua nhánh mới)
 ```bash
 git switch -c dev2 # -c = create
+```
+**Ex: tạo nhánh mới và tải code từ gitlab về nhánh đó**
+```bash
+1. git fetch origin
+2. git switch -c v0_0_1 origin/v0_0_1
 ```
 ## --orphan
 # git rebase (Tái cơ sở cho một nhánh)
