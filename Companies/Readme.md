@@ -6,10 +6,11 @@
 ---
 # Directory Structure
 Companies/                                 
-├── [CloudFlare](CloudFlare.md)         ```mình dùng thư mục này để xem giới thiệu về Hugging Face```  
+├── [CloudFlare](CloudFlare.md)         ```mình dùng thư mục này để xem giới thiệu về  CloudFlare```  
 ├── [Hugging_Face](Hugging_Face.md)     ```mình dùng thư mục này để xem giới thiệu về Hugging Face```    
-├── [Jina_AI](Jina_AI.md)               ```mình dùng thư mục này để xem tất cả kiến thức về lĩnh vục trong CNTT```   
-└── [OpenAI](OpenAI.md)                 ```mình dùng thư mục này để xem tất cả thuật ngữ chuyên ngành IT```   
+├── [Jina_AI](Jina_AI.md)               ```mình dùng thư mục này để xem giới thiệu về Jina_AI```   
+├── [OpenAI](OpenAI.md)                 ```mình dùng thư mục này để xem giới thiệu về OpenAI```   
+└── [VNPT](VNPT.md)                     ```mình dùng thư mục này để xem giới thiệu về VNPT```   
 
 # Companies Introduction (thư mục này chuyên nghiên cứu về các công ty công nghệ trên thế giới)
 # Ask

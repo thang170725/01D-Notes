@@ -15,6 +15,7 @@
 - [Cấp số nhân](#cấp-số-nhân)
 - [Preprocessor (Toán học trong tiền xử lý)](#preprocessor-toán-học-trong-tiền-xử-lý)
   - [Quantile (phân vị Q)](#quantile-phân-vị-q)
+    - [Nội suy tuyến tính](#nội-suy-tuyến-tính)
 - [clustering (gom cụm)](#clustering-gom-cụm)
   - [DBSCAN (Density-Based Spatial Clustering) (thuật toán clustering (phân cụm))](#dbscan-density-based-spatial-clustering-thuật-toán-clustering-phân-cụm)
   - [Gaussian Mixture Model (GMM)](#gaussian-mixture-model-gmm)
@@ -29,12 +30,11 @@
   - [Thuật toán ID3 (Iterative Dichotomiser 3)](#thuật-toán-id3-iterative-dichotomiser-3)
 - [Kiểm định giả thuyết (Hypothesis Testing)](#kiểm-định-giả-thuyết-hypothesis-testing)
 - [Evaluation (đánh giá)](#evaluation-đánh-giá)
-  - [K-Fold Cross Validation](#k-fold-cross-validation)
-  - [Stratified K-Fold](#stratified-k-fold)
+  - [K-Fold Cross Validation (Chia dữ liệu thành K phần)](#k-fold-cross-validation-chia-dữ-liệu-thành-k-phần)
+  - [Stratified K-Fold (Giống K-Fold nhưng giữ tỷ lệ lớp giống nhau)](#stratified-k-fold-giống-k-fold-nhưng-giữ-tỷ-lệ-lớp-giống-nhau)
   - [TimeSeriesSplit](#timeseriessplit)
 - [Ask](#ask-2)
-  - [thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau](#thế-phương-sai-cũng-dùng-để-xem-mức-độ-phân-tán-độ-lệch-chuẩn-cũng-thế-thì-2-cái-này-khác-gì-nhau)
-- [Tính phương sai mẫuvariance = raw.var()# Tính độ lệch chuẩn mẫustd = raw.std()# Kiểm tra mối quan hệprint("Variance:")print(variance.head())print("\\nStandard Deviation:")print(std.head())# Kiểm tra SD = sqrt(Variance)import numpy as npprint(    np.allclose(        std,        np.sqrt(variance)    ))](#tính-phương-sai-mẫuvariance--rawvar-tính-độ-lệch-chuẩn-mẫustd--rawstd-kiểm-tra-mối-quan-hệprintvarianceprintvarianceheadprintnstandard-deviationprintstdhead-kiểm-tra-sd--sqrtvarianceimport-numpy-as-npprint----npallclose--------std--------npsqrtvariance----)
+  - [thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau?](#thế-phương-sai-cũng-dùng-để-xem-mức-độ-phân-tán-độ-lệch-chuẩn-cũng-thế-thì-2-cái-này-khác-gì-nhau)
 ---
 # Parameter (tham số mô hình)
 ```bash
@@ -355,160 +355,33 @@ b) Neural Network
 ```
 # Preprocessor (Toán học trong tiền xử lý)
 ## Quantile (phân vị Q)
-Công thức Quantile trong Pandas
-Với pandas.Series.quantile(), phương pháp mặc định là:
-s.quantile(q, interpolation='linear')
-Trong đó:
-- q: Phân vị cần tìm, nằm trong khoảng từ 0 đến 1.
-- interpolation='linear': Nội suy tuyến tính giữa hai giá trị khi vị trí phân vị không phải số nguyên.
-Công thức xác định vị trí:
-\[
-h=(n-1)q
-\]
-Trong đó:
-- \(n\): Số lượng phần tử.
-- \(q\): Phân vị cần tính.
-- \(h\): Vị trí cần tìm (đánh số từ 0).
-Tiếp theo:
-\[
-i=\lfloor h\rfloor
-\]
-\[
-j=\lceil h\rceil
-\]
-Giá trị Quantile được tính:
-\[
-\boxed{Q(q)=x_i+(h-i)(x_j-x_i)}
-\]
-Trong đó dữ liệu \(x\) đã được sắp xếp tăng dần.
-2. Ví dụ với chính dữ liệu của bạn
-Dữ liệu:
-data = [10, 11, 12, 13, 15, 16, 17, 100]
-Ta tính Q1, Q2, Q3 bằng Pandas.
-
-Tính Q1 (25%)
-\[
-h=(8-1)\times0.25=1.75
-\]
-Vị trí 1.75 nằm giữa:
-- \(x_1=11\)
-- \(x_2=12\)
-Nội suy:
-\[
-Q1=11+0.75(12-11)
-\]
-\[
-\boxed{Q1=11.75}
-\]
-Tính Q2 (50% - Median)
-\[
-h=(8-1)\times0.5=3.5
-\]
-\[
-Q2=13+0.5(15-13)
-\]
-\[
-\boxed{Q2=14}
-\]
-Tính Q3 (75%)
-\[
-h=(8-1)\times0.75=5.25
-\]
-\[
-Q3=16+0.25(17-16)
-\]
-\[
-\boxed{Q3=16.25}
-\]
-3. So sánh hai cách tính
-Phân vị	Cách Median of Halves	Pandas mặc định
-Q1 (25%)	11.5	11.75
-Q2 (50%)	14	14
-Q3 (75%)	16.5	16.25
-Bạn thấy rằng Q2 giống nhau, nhưng Q1 và Q3 khác nhau.
-4. Kiểm chứng bằng Python Pandas
-import pandas as pddata = pd.Series([10, 11, 12, 13, 15, 16, 17, 100])print(data.quantile([0.25, 0.5, 0.75]))
-Kết quả:
-0.25    11.75
-0.50    14.00
-0.75    16.25
-dtype: float64
-5. Pandas có những phương pháp nội suy nào?
-Tham số interpolation có 5 lựa chọn:
-Phương pháp	Ý nghĩa
-linear	Nội suy tuyến tính (mặc định)
-lower	Lấy giá trị phía dưới
-higher	Lấy giá trị phía trên
-nearest	Lấy giá trị gần nhất
-midpoint	Lấy trung bình hai giá trị hai bên
-Ví dụ:
-data.quantile(0.25, interpolation='linear')data.quantile(0.25, interpolation='lower')data.quantile(0.25, interpolation='higher')data.quantile(0.25, interpolation='nearest')data.quantile(0.25, interpolation='midpoint')
-Điều quan trọng cần nhớ khi học Data Analysis:
-- Mean: Cộng tất cả giá trị rồi chia số lượng.
-- Median: Tìm giá trị ở giữa.
-- Quantile: Xác định vị trí phân vị trong dữ liệu đã sắp xếp, sau đó xác định giá trị tương ứng bằng phương pháp tính được lựa chọn.
-- Pandas mặc định dùng linear, tức là có thể phải nội suy giữa hai giá trị chứ không đơn giản lấy một phần tử có sẵn.
-Đây chính là lý do bạn nhớ công thức Quantile phức tạp hơn Mean!
-Ad
-Ad options
-Learn more
+### Nội suy tuyến tính
+**Công thức**
 ```bash
-Hình dung trực quan:
-    Nếu dữ liệu là 100 người xếp hàng từ thấp đến cao:
-    |---------|---------|---------|---------|
-    0%        25%       50%       75%      100%
-              Q1      Median       Q3
-        - Q1: người đứng ở vị trí khoảng thứ 25.
-        - Median: người đứng ở vị trí khoảng thứ 50.
-        - Q3: người đứng ở vị trí khoảng thứ 75.
-    Chúng chỉ là các mốc vị trí trong dữ liệu.
+h=(n-1)q
 
-Vậy dùng Q1 và Q3 để làm gì?
-    Chúng giúp trả lời câu hỏi: "Phần lớn dữ liệu nằm ở đâu?"
-    
-    Khoảng từ Q1 đến Q3 chứa 50% dữ liệu ở giữa.
-        Ví dụ trên:
-            - Q1 = 11.5
-            - Q3 = 16.5
-            
-            Khoảng: 11.5 ---------------- 16.5 => là nơi tập trung của đa số điểm số "bình thường".
-
-Có thể hiểu cực kỳ đơn giản như thế này:
-    - Median: "Người ở giữa đám đông."
-    - Q1: "Người ở giữa nửa dưới."
-    - Q3: "Người ở giữa nửa trên."
-Ba mốc này giúp bạn biết đám đông phân bố như thế nào mà không bị vài giá trị cực lớn hoặc cực nhỏ làm méo mó. Vì thế chúng rất hữu ích trong thống kê và phân tích dữ liệu.
+- n: Số lượng phần tử.
+- q: Phân vị cần tính.
+- h: Vị trí cần tìm (đánh số từ 0).
 ```
 **Ex**
 ```bash
-Giả sử lớp bạn có 8 bạn và điểm kiểm tra là: 10, 11, 12, 13, 15, 16, 17, 100 
-    Ta xếp từ thấp đến cao (ở đây đã xếp sẵn rồi).
+data = [10, 11, 12, 13, 15, 16, 17, 100]
+```
+*Q1 (25%)*
+```bash
+h=(8-1)\0.25=1.75
+=> Vị trí 1.75 nằm giữa: 11, 12
 
-Bước 1: Tìm điểm giữa (median)
-    Có 8 số nên điểm giữa nằm giữa số thứ 4 và thứ 5:
-    10 11 12 13 | 15 16 17 100
-             ↑
-
-    Median = (13 + 15) / 2 = 14
-        Median chia dữ liệu thành hai nửa:
-            - Nửa thấp: 10, 11, 12, 13
-            - Nửa cao: 15, 16, 17, 100
-        
-        Q1 là điểm giữa của nửa thấp. Nửa thấp:
-            10 11 12 13
-                ↑  ↑
-            
-            Q1 = (11 + 12) / 2 = 11.5
-                - Khoảng 25% dữ liệu nhỏ hơn Q1.
-                - Nói cách khác, Q1 là mốc "1/4 quãng đường" của dữ liệu.
-        
-        Q3 là điểm giữa của nửa cao. Nửa cao:
-            15 16 17 100
-               ↑  ↑
-
-            Q3 = (16 + 17) / 2 = 16.5
-                - Khoảng 75% dữ liệu nhỏ hơn Q3.
-                - Hay nói cách khác, Q3 là mốc "3/4 quãng đường".
+Nội suy: Q1=11+0.75(12-11)
+```
+*Q2 (50% - Median)*
+```bash
+h=(8-1)\0.5=3.5 => Q2=13+0.5(15-13)
+```
+*Q3 (75%)*
+```bash
+h=(8-1)\times0.75=5.25 => Q3=16+0.25(17-16)
 ```
 # clustering (gom cụm)
 **Gom cụm cứng và gom cụm mềm**
@@ -1005,191 +878,56 @@ Sau đó:
     - Nếu không đủ mạnh → giữ H0
 ```
 # Evaluation (đánh giá)
-## K-Fold Cross Validation
-📌 Ý tưởng:
-
-Chia dữ liệu thành K phần (folds)
-
-Ví dụ K = 5:
-
+## K-Fold Cross Validation (Chia dữ liệu thành K phần)
+**Hiểu dễ**
+```bash
+Không test 1 lần mà test nhiều lần cho chắc”
+```
+**Ex: Ví dụ K = 5**
+```bash
 Lần 1: train 1-4, test 5
 Lần 2: train 1-3,5 test 4
 …
 
 👉 Lặp lại 5 lần → lấy trung bình kết quả
-
-💡 Hiểu dễ:
-
-“Không test 1 lần mà test nhiều lần cho chắc”
-
-## Stratified K-Fold
-
-👉 Giống K-Fold nhưng giữ tỷ lệ lớp giống nhau
-
-📌 Ví dụ:
-
+```
+## Stratified K-Fold (Giống K-Fold nhưng giữ tỷ lệ lớp giống nhau)
+**Hiểu dễ**
+```bash
+Chia đều để không bị lệch dữ liệu
+```
+**Ex**
+```bash
 Dữ liệu:
+    - 90% class A
+    - 10% class B
+=> Stratified K-Fold đảm bảo: mỗi fold vẫn ~90/10
 
-90% class A
-10% class B
-
-Stratified K-Fold đảm bảo:
-
-mỗi fold vẫn ~90/10
-💡 Hiểu dễ:
-
-“Chia đều để không bị lệch dữ liệu”
-
+```
 ## TimeSeriesSplit
-
-👉 Dùng cho dữ liệu theo thời gian
-
-📌 Nguyên tắc:
-
-❌ Không được dùng tương lai để dự đoán quá khứ
-
-Ví dụ:
+**Hiểu dễ**
+```bash
+Học quá khứ → đoán tương lai (không được nhìn trước)
+```
+**Ex**
+```bash
 Train: tháng 1–3
 Test: tháng 4
 
 Sau đó:
-
 Train: 1–4
 Test: 5
-💡 Hiểu dễ:
-
-“Học quá khứ → đoán tương lai (không được nhìn trước)”
-
-⚖️ So sánh nhanh:
-Cách	Dùng cho	Ý tưởng
-K-Fold	dữ liệu thường	chia đều nhiều lần
-Stratified K-Fold	classification lệch lớp	giữ tỷ lệ class
-TimeSeriesSplit	dữ liệu thời gian	không dùng tương lai
-❓ Có phải hàm không?
-
-👉 Trong thư viện (scikit-learn):
-✔ đúng, chúng là class / function hỗ trợ
-
-Ví dụ:
-
-KFold()
-StratifiedKFold()
-TimeSeriesSplit()
+```
 # Ask
-## thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau
-Đúng rồi! Bạn đã nhận ra một điểm rất quan trọng: Phương sai (Variance) và độ lệch chuẩn (Standard Deviation) đều đo lường mức độ phân tán của dữ liệu quanh giá trị trung bình.
-
-Vậy tại sao chúng ta cần cả hai? Tại sao không dùng một cái là đủ?
-
-Câu trả lời nằm ở cách biểu diễn mức độ phân tán và đơn vị đo lường của chúng.
-1. Phương sai và độ lệch chuẩn khác nhau thế nào?
-Về bản chất, độ lệch chuẩn chính là căn bậc hai của phương sai.
-\[
-\boxed{SD = \sqrt{Variance}}
-\]
-Và ngược lại:
-\[
-\boxed{Variance = SD^2}
-\]
-Cả hai đều được tính dựa trên khoảng cách giữa từng giá trị và giá trị trung bình.
-
-Ví dụ, có tập dữ liệu:
-\[
-X = [10,20,30,40,50]
-\]
-Mean = 30.
-Giá trị	Khoảng cách đến Mean	Bình phương khoảng cách
-10	-20	400
-20	-10	100
-30	0	0
-40	10	100
-50	20	400
-Phương sai mẫu:
-\[
-s^2 = \frac{400+100+0+100+400}{5-1}=250
-\]
-Độ lệch chuẩn mẫu:
-\[
-s = \sqrt{250} \approx 15.81
-\]
-Variance
-250
-Đơn vị bình phương
-Standard Deviation
-15.81
-Cùng đơn vị với dữ liệu
-Mối quan hệ giữa hai đại lượng
-√250 = 15.81
-2. Điểm khác biệt quan trọng nhất: Đơn vị đo lường
-Đây chính là lý do chúng ta cần phân biệt hai đại lượng này.
-
-Giả sử bạn đang đo mức tiêu thụ điện với đơn vị kWh.
+## thế phương sai cũng dùng để xem mức độ phân tán, độ lệch chuẩn cũng thế thì 2 cái này khác gì nhau?
+```bash
+Phương sai (Variance) và độ lệch chuẩn (Standard Deviation) đều đo lường mức độ phân tán của dữ liệu quanh giá trị trung bình. Vậy tại sao chúng ta cần cả hai? Tại sao không dùng một cái là đủ? => Câu trả lời nằm ở cách biểu diễn mức độ phân tán và đơn vị đo lường của chúng.
+    - Về bản chất, độ lệch chuẩn chính là căn bậc hai của phương sai.
+    - Điểm khác biệt quan trọng nhất: Đơn vị đo lường
+```
+**Ex: Giả sử bạn đang đo mức tiêu thụ điện với đơn vị kWh**
+```bash
 - Mean có đơn vị: kWh.
 - Standard Deviation có đơn vị: kWh.
 - Variance có đơn vị: kWh².
-Ví dụ:
-
-Bạn có một hệ thống đo nhiệt độ:
-- Variance = 100 °C².
-- Standard Deviation = 10 °C.
-Nếu nói nhiệt độ có độ lệch chuẩn 10°C, chúng ta dễ dàng hình dung mức độ biến động.
-
-Nhưng nếu nói phương sai là 100°C² thì khó diễn giải hơn rất nhiều.
-
-Vì vậy, độ lệch chuẩn thường trực quan và dễ giải thích hơn khi phân tích dữ liệu thực tế.
-3. Vậy tại sao vẫn cần phương sai?
-Nếu độ lệch chuẩn dễ hiểu hơn thì tại sao trong thống kê và Machine Learning vẫn sử dụng phương sai rất nhiều?
-
-Có 3 lý do chính.
-
-Lý do 1: Phương sai là nền tảng của nhiều phương pháp thống kê
-
-Ví dụ:
-- ANOVA (Analysis of Variance).
-- PCA (Principal Component Analysis).
-- Covariance (Hiệp phương sai).
-- Gaussian Distribution (Phân phối chuẩn).
-Đặc biệt trong PCA, chúng ta quan tâm đến phương sai để xác định những hướng dữ liệu có mức biến thiên lớn nhất.
-
-Lý do 2: Bình phương giúp nhấn mạnh những sai lệch lớn
-
-Giả sử có hai sai lệch:
-- Sai lệch 2 → bình phương = 4.
-- Sai lệch 10 → bình phương = 100.
-Sai lệch 10 lớn gấp 5 lần sai lệch 2, nhưng bình phương của nó lớn gấp 25 lần.
-
-Điều này khiến phương sai nhạy cảm với những giá trị nằm xa trung bình.
-
-Lý do 3: Phương sai có tính chất toán học thuận tiện
-
-Ví dụ, nếu hai biến ngẫu nhiên độc lập:
-\[
-Var(X+Y)=Var(X)+Var(Y)
-\]
-Trong khi đó, độ lệch chuẩn không thể cộng trực tiếp theo cách này:
-\[
-SD(X+Y) \neq SD(X)+SD(Y)
-\]
-Tính chất này khiến phương sai rất hữu ích trong việc xây dựng các mô hình xác suất và thống kê.
-4. Khi nào nên sử dụng cái nào?
-Mục đích	Nên sử dụng
-Mô tả mức độ biến động dữ liệu	Std
-Giải thích dữ liệu cho người khác	Std
-So sánh độ phân tán giữa các nhóm cùng đơn vị	Std hoặc Variance
-PCA	Variance
-ANOVA	Variance
-Phân tích xác suất, thống kê	Cả hai
-Standardization	Std
-5. Thử nghiệm trực tiếp bằng Pandas
-Bạn có thể tự tính cả hai trên dataset Electricity Load Diagrams:
-# Tính phương sai mẫuvariance = raw.var()# Tính độ lệch chuẩn mẫustd = raw.std()# Kiểm tra mối quan hệprint("Variance:")print(variance.head())print("\nStandard Deviation:")print(std.head())# Kiểm tra SD = sqrt(Variance)import numpy as npprint(    np.allclose(        std,        np.sqrt(variance)    ))
-Kết quả cuối cùng sẽ là:
-True
-Vì mặc định cả var() và std() của Pandas đều sử dụng ddof=1.
-6. Điều cần ghi nhớ
-Hãy hình dung như thế này:
-- Variance: Đo mức độ phân tán bằng bình phương khoảng cách đến trung bình. Rất hữu ích trong toán học và các thuật toán thống kê.
-- Standard Deviation: Lấy căn bậc hai của phương sai để đưa kết quả về đơn vị ban đầu, giúp con người dễ hiểu và diễn giải.
-Hai đại lượng không cạnh tranh với nhau mà bổ trợ cho nhau.
-
-Một kiến thức tiếp theo rất đáng tìm hiểu là Covariance và Correlation. Chúng giúp bạn trả lời một câu hỏi khác: Không chỉ biết từng biến phân tán như thế nào, mà còn biết hai biến có xu hướng thay đổi cùng nhau hay ngược chiều nhau hay không. Đây là kiến thức đặc biệt hữu ích khi phân tích nhiều công tơ điện trong dataset của bạn.
+```

@@ -3,17 +3,16 @@
 ---
 # Cloudflare Introduction (là một công ty cung cấp các dịch vụ hạ tầng mạng và bảo mật)
 ```bash
-Nó đứng giữa người dùng và server: User -> Cloudflare -> Server
-
-Cloudflare có rất nhiều chức năng.
-  - CDN
-  - Cache ảnh, CSS, JS ở nhiều quốc gia.
-
-Ví dụ:
-  Người dùng Việt Nam truy cập.
-    Không cần lấy ảnh từ Mỹ.
-    
-    Cloudflare sẽ trả ảnh từ server gần Việt Nam hơn.
+Cloudflare đứng giữa người dùng và server: User -> Cloudflare -> Server
+```
+**Chức năng**
+```bash
+- CDN
+- Cache ảnh, CSS, JS ở nhiều quốc gia.
+```
+**Ex**
+```bash
+Người dùng Việt Nam truy cập. Không cần lấy ảnh từ Mỹ. Cloudflare sẽ trả ảnh từ server gần Việt Nam hơn.
 => Website nhanh hơn.
 ```
 **Ứng dụng**
