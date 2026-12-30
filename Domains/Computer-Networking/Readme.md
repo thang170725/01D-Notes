@@ -1155,3 +1155,172 @@ Một điều quan trọng mình muốn bạn phân biệt:
 - Tools: Thực hiện các hành động thực tế như đọc Gmail, tìm file Drive.
 - ToolContext: Cung cấp thông tin và tài nguyên để Agent sử dụng.
 Bạn có thể gửi tiếp file src/agent/core.py. Mình sẽ giải thích cách AI Agent hoạt động, đặc biệt là dòng self._agent.handle(ctx, text) – tức phần quan trọng nhất mà file Telegram này đang gọi.
+
+startlink, nas, unifi, fortigatem cisco, nat là gì
+Đây là những thuật ngữ thường gặp trong lĩnh vực mạng máy tính, hạ tầng CNTT và quản trị hệ thống. Mình giải thích theo cách dễ hiểu, kèm ví dụ thực tế nhé.
+
+1. Startlink (có thể bạn muốn nói Starlink)
+Elite Telecommunications Services LLC
+
+Starlink là dịch vụ Internet vệ tinh của SpaceX.
+
+Sử dụng vệ tinh để cung cấp Internet.
+
+Không phụ thuộc hoàn toàn vào cáp quang truyền thống.
+
+Phù hợp với vùng sâu, vùng xa, biển đảo, nơi khó kéo cáp Internet.
+
+Ví dụ: Một trạm làm việc ở vùng núi không có Internet cáp quang có thể sử dụng Starlink.
+
+2. NAS (Network Attached Storage)
+Welcome EE Store Customers | EE
+
+NAS là thiết bị lưu trữ dữ liệu qua mạng nội bộ.
+
+Hiểu đơn giản: NAS giống như một ổ cứng dùng chung cho cả cơ quan hoặc công ty.
+
+Ví dụ:
+
+Nhân viên lưu tài liệu lên NAS.
+
+Các phòng ban truy cập tài liệu dùng chung.
+
+Sao lưu dữ liệu máy tính.
+
+Phân quyền ai được xem, sửa hoặc xóa dữ liệu.
+
+Một số thương hiệu: Synology, QNAP, Asustor.
+
+3. UniFi
+| Techbuy Australia
+
+UniFi là hệ sinh thái thiết bị mạng của hãng Ubiquiti.
+
+Bao gồm:
+
+Wi-Fi Access Point (thiết bị phát Wi-Fi).
+
+Switch (thiết bị chuyển mạch mạng).
+
+Router/Gateway (thiết bị định tuyến).
+
+Camera giám sát.
+
+Phần mềm quản lý tập trung.
+
+Ví dụ: Một tòa nhà có 20 bộ phát Wi-Fi UniFi, quản trị viên có thể quản lý chúng tập trung trên một giao diện.
+
+4. FortiGate
+Nice installation from Contrac IT over at Shazan foods.
+Fortinet Partner Ruckus Networks 
+HA FortiGate 100F
+Switch Stack ICX 7650 | Jordan stephenson
+
+FortiGate là thiết bị tường lửa (Firewall) của hãng Fortinet.
+
+Nhiệm vụ chính:
+
+Kiểm soát lưu lượng mạng.
+
+Ngăn chặn truy cập trái phép.
+
+Phân chia mạng nội bộ.
+
+VPN kết nối từ xa.
+
+Phát hiện và ngăn chặn một số mối đe dọa mạng.
+
+Ví dụ: Cơ quan có mạng nội bộ và Internet. FortiGate đứng giữa để kiểm soát lưu lượng ra vào.
+
+5. Cisco
+シスコ、データセンター向けスイッチ群の発表とCatalyst 6500シリーズの強化 | RBB TODAY
+
+Cisco là một tập đoàn công nghệ mạng lớn của Mỹ.
+
+Cisco cung cấp:
+
+Router: định tuyến mạng.
+
+Switch: kết nối các thiết bị trong mạng LAN.
+
+Firewall: bảo vệ hệ thống mạng.
+
+Thiết bị Wi-Fi.
+
+Giải pháp quản trị và bảo mật mạng.
+
+Ví dụ: Trong một trung tâm dữ liệu, Cisco Switch có thể kết nối hàng trăm máy chủ với nhau.
+
+6. NAT (Network Address Translation)
+NAT là kỹ thuật chuyển đổi địa chỉ IP.
+
+Hiểu đơn giản: NAT giúp nhiều máy tính trong mạng nội bộ sử dụng chung một địa chỉ IP Internet công cộng.
+
+Linux NAT Explained Like You’ve Already Used It (Even If You Don’t Know It) | by DevOpsIsRil | Dec, 2025 | Medium
+
+Ví dụ:
+
+Thiết bị
+
+Địa chỉ IP
+
+Máy tính 1
+
+192.168.1.10
+
+Máy tính 2
+
+192.168.1.11
+
+Máy tính 3
+
+192.168.1.12
+
+Router Internet
+
+203.0.113.10
+
+Khi ba máy tính truy cập Internet, router sử dụng NAT để chuyển đổi địa chỉ mạng nội bộ sang địa chỉ IP công cộng.
+
+7. Tổng hợp: Chúng liên quan với nhau như thế nào?
+Giả sử bạn quản lý hệ thống mạng của một cơ quan:
+
+Internet (VNPT / Viettel / Starlink)
+
+FortiGate Firewall
+
+Kiểm soát và bảo vệ mạng
+Cisco / UniFi Switch
+
+Kết nối và phân phối mạng
+Máy tính
+
+Nhân viên
+NAS
+
+Lưu trữ dữ liệu
+UniFi AP
+
+Wi-Fi
+Server
+
+Ứng dụng, cơ sở dữ liệu
+Sơ đồ minh họa một mô hình mạng cơ quan đơn giản, không phải cấu hình bắt buộc.
+8. Nếu muốn học quản trị mạng, nên học theo thứ tự nào?
+Mình đề xuất:
+
+IP, Subnet Mask, Gateway, DNS.
+
+LAN, WAN, VLAN.
+
+Switch, Router, Access Point.
+
+NAT, DHCP, Routing.
+
+Firewall, VPN, FortiGate.
+
+NAS, Server, Backup.
+
+Cisco và UniFi – cấu hình, quản trị thiết bị thực tế.
+
+Lời khuyên: Hãy nắm chắc IP, LAN, WAN, Switch, Router và NAT trước. Đây là nền tảng để hiểu gần như toàn bộ hệ thống mạng doanh nghiệp.

@@ -184,3 +184,163 @@ Camera nhìn rất chéo, chỉ thấy một phần cửa hoặc khung cửa.
 Bạn đang gặp trường hợp A hay B?
 
 Điều này quyết định nên dùng Grounding DINO + SAM 2, SAM 3 hay huấn luyện YOLO Segmentation riêng.
+
+                   SAM 2 - SEGMENT ANYTHING MODEL 2
+              IMAGE SEGMENTATION + VIDEO SEGMENTATION
+================================================================================
+
+
+       INPUT IMAGE / VIDEO                         USER PROMPT
+       ===================                         ===========
+
+       Image: I (H x W x 3)                       Point Prompt
+              |                                   (x, y, label)
+              |                                          |
+              |                                   Bounding Box
+              |                                   (x1,y1,x2,y2)
+              |                                          |
+              |                                   Mask Prompt
+              |                                          |
+              |                                          v
+              |                              +-----------------------+
+              |                              |     PROMPT ENCODER    |
+              |                              |-----------------------|
+              |                              | - Point Embedding     |
+              |                              | - Box Embedding       |
+              |                              | - Mask Embedding      |
+              |                              | - Positional Encoding |
+              |                              +-----------+-----------+
+              |                                          |
+              v                                          |
+   +----------------------------+                         |
+   |       IMAGE ENCODER        |                         |
+   |----------------------------|                         |
+   |                            |                         |
+   |       HIERA BACKBONE       |                         |
+   |                            |                         |
+   |  Stage 1                   |                         |
+   |  Stage 2                   |                         |
+   |  Stage 3                   |                         |
+   |  Stage 4                   |                         |
+   |                            |                         |
+   |  Hierarchical Features     |                         |
+   +-------------+--------------+                         |
+                 |                                        |
+                 v                                        |
+   +----------------------------+                         |
+   |       IMAGE NECK / FPN     |                         |
+   |----------------------------|                         |
+   |                            |                         |
+   |  Multi-scale Feature       |                         |
+   |  Fusion                    |                         |
+   |                            |                         |
+   |  High-level Features       |                         |
+   |  Low-level Features        |                         |
+   +-------------+--------------+                         |
+                 |                                        |
+                 v                                        |
+   +----------------------------+                         |
+   |      MEMORY ATTENTION      |<------------------------+
+   |----------------------------|
+   |                            |
+   |  Current Frame Features    |
+   |           +                |
+   |  Previous Memory Features  |
+   |                            |
+   |  Cross Attention           |
+   |  Temporal Information      |
+   |  Object Information        |
+   +-------------+--------------+
+                 |
+                 v
+   +----------------------------+
+   |       MASK DECODER         |
+   |----------------------------|
+   |                            |
+   |  Image Features            |
+   |  Prompt Features           |
+   |  Object Queries            |
+   |                            |
+   |  Transformer Decoder       |
+   |                            |
+   |  Mask Prediction           |
+   |  IoU Prediction            |
+   +-------------+--------------+
+                 |
+                 v
+   +----------------------------+
+   |      MASK OUTPUT           |
+   |----------------------------|
+   |                            |
+   |  Mask Logits               |
+   |  Predicted IoU             |
+   |  Object Presence Score     |
+   |                            |
+   +-------------+--------------+
+                 |
+                 |
+          +------+------+
+          |             |
+          v             v
+   +-------------+  +----------------------+
+   | FINAL MASK  |  |   MEMORY ENCODER     |
+   |             |  |----------------------|
+   | Binary Mask |  |                      |
+   | / Segmentation| | Frame Features      |
+   |             |  |       +              |
+   +-------------+  | Predicted Mask       |
+                    |                      |
+                    | Mask Feature Fusion  |
+                    | Downsampling         |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |      MEMORY BANK     |
+                    |----------------------|
+                    |                      |
+                    | Previous Frame       |
+                    | Memory Features      |
+                    |                      |
+                    | Object Information   |
+                    | Temporal Information |
+                    |                      |
+                    | Store / Update       |
+                    +----------+-----------+
+                               |
+                               |
+                               +------------------------+
+                                                        |
+                                                        |
+                    NEXT VIDEO FRAME                    |
+                    =================                    |
+                                                        |
+                    Frame t+1                           |
+                       |                                |
+                       v                                |
+                 IMAGE ENCODER                           |
+                       |                                |
+                       v                                |
+                 IMAGE FEATURES                          |
+                       |                                |
+                       v                                |
+                 MEMORY ATTENTION <---------------------+
+                       |
+                       v
+                  MASK DECODER
+                       |
+                       v
+                  MASK OUTPUT
+                       |
+                       v
+                 MEMORY ENCODER
+                       |
+                       v
+                  MEMORY BANK
+                       |
+                       +---------------------> FRAME t+2
+                                                FRAME t+3
+                                                FRAME t+4
+                                                ...
+================================================================================
+                    FINAL OUTPUT: OBJECT SEGMENTATION MASK
