@@ -1,9 +1,9 @@
 + [<<Back](../Base.md)
 - [Paseto (Platform-Agnostic Security Tokens là một chuẩn token dùng để xác thực và truyền thông tin có tính bảo mật giữa client và server, tương tự mục đích của JWT)](#paseto-platform-agnostic-security-tokens-là-một-chuẩn-token-dùng-để-xác-thực-và-truyền-thông-tin-có-tính-bảo-mật-giữa-client-và-server-tương-tự-mục-đích-của-jwt)
-- [Ask](#ask)
-  - [PASETO khác JWT ở đâu?](#paseto-khác-jwt-ở-đâu)
+  - [Ask](#ask)
+    - [PASETO khác JWT ở đâu?](#paseto-khác-jwt-ở-đâu)
   - [Tại sao người ta dùng PASETO?](#tại-sao-người-ta-dùng-paseto)
-- [Domain](#domain)
+- [Domain Wensite (Là địa chỉ website trên Internet để người dùng truy cập)](#domain-wensite-là-địa-chỉ-website-trên-internet-để-người-dùng-truy-cập)
 - [Chuẩn giao tiếp](#chuẩn-giao-tiếp)
   - [ASGI (Asynchronous Server Gateway Interface là chuẩn giao tiếp giữa Web server Và ứng dụng Python)](#asgi-asynchronous-server-gateway-interface-là-chuẩn-giao-tiếp-giữa-web-server-và-ứng-dụng-python)
 - [Framework](#framework)
@@ -12,6 +12,7 @@
 - [SSE (cơ chế để server chủ động gửi dữ liệu liên tục về client qua một HTTP connection đang mở)](#sse-cơ-chế-để-server-chủ-động-gửi-dữ-liệu-liên-tục-về-client-qua-một-http-connection-đang-mở)
 - [WebSocket (Các để Frontend và backend giữ kết nối liên tục, từ đó hai bên có thể gửi dữ liệu cho nhau ngày lập tức)](#websocket-các-để-frontend-và-backend-giữ-kết-nối-liên-tục-từ-đó-hai-bên-có-thể-gửi-dữ-liệu-cho-nhau-ngày-lập-tức)
   - [proxy](#proxy)
+- [RTSP (Real Time Streaming Protocol là giao thức truyền tải luồng hình ảnh và âm thanh trực tiếp từ camera qua mạng)](#rtsp-real-time-streaming-protocol-là-giao-thức-truyền-tải-luồng-hình-ảnh-và-âm-thanh-trực-tiếp-từ-camera-qua-mạng)
 ---
 # Paseto (Platform-Agnostic Security Tokens là một chuẩn token dùng để xác thực và truyền thông tin có tính bảo mật giữa client và server, tương tự mục đích của JWT)
 ```bash
@@ -89,8 +90,8 @@ Giả sử server muốn nói: {"user_id": 123, "role": "admin", "exp": 17890000
 
 Điểm cần nhớ là: JWT ≠ PASETO -> Chúng là hai chuẩn token khác nhau.
 ```
-# Ask
-## PASETO khác JWT ở đâu?
+##  Ask
+### PASETO khác JWT ở đâu?
 ```bash
                         JWT	                                              PASETO
 Mục đích	              Authentication / authorization / data transport	  Tương tự
@@ -137,14 +138,13 @@ Nếu bạn đang học Backend, nhớ thế này
     + Cookie: access_token=<JWT> hoặc: Cookie access_token=<PASETO>
 -> Đây là điểm rất quan trọng: Cookie là "container/cơ chế truyền", còn JWT/PASETO là "loại token".
 ```
-# Domain 
+# Domain Wensite (Là địa chỉ website trên Internet để người dùng truy cập)
+**Ex**
 ```bash 
-- Là địa chỉ website trên Internet để người dùng truy cập.
-- Ví dụ:
-    + google.com
-    + facebook.com
-    + myapi.com
-- Thay vì phải nhớ địa chỉ IP như 142.250.190.78, ta dùng domain cho dễ nhớ.
+- google.com
+- facebook.com
+- myapi.com
+=> Thay vì phải nhớ địa chỉ IP như 142.250.190.78, ta dùng domain cho dễ nhớ.
 ```
 **Ex: cấu trúc domain**
 ```bash
@@ -1155,6 +1155,7 @@ Một điều quan trọng mình muốn bạn phân biệt:
 - Tools: Thực hiện các hành động thực tế như đọc Gmail, tìm file Drive.
 - ToolContext: Cung cấp thông tin và tài nguyên để Agent sử dụng.
 Bạn có thể gửi tiếp file src/agent/core.py. Mình sẽ giải thích cách AI Agent hoạt động, đặc biệt là dòng self._agent.handle(ctx, text) – tức phần quan trọng nhất mà file Telegram này đang gọi.
+<<<<<<< HEAD
 
 startlink, nas, unifi, fortigatem cisco, nat là gì
 Đây là những thuật ngữ thường gặp trong lĩnh vực mạng máy tính, hạ tầng CNTT và quản trị hệ thống. Mình giải thích theo cách dễ hiểu, kèm ví dụ thực tế nhé.
@@ -1324,3 +1325,115 @@ NAS, Server, Backup.
 Cisco và UniFi – cấu hình, quản trị thiết bị thực tế.
 
 Lời khuyên: Hãy nắm chắc IP, LAN, WAN, Switch, Router và NAT trước. Đây là nền tảng để hiểu gần như toàn bộ hệ thống mạng doanh nghiệp.
+# RTSP (Real Time Streaming Protocol là giao thức truyền tải luồng hình ảnh và âm thanh trực tiếp từ camera qua mạng)
+**Công dụng**
+```bash
+- Xem hình ảnh camera Hikvision trên máy tính.
+- Kết nối camera với phần mềm quản lý camera của bên thứ ba.
+- Lấy luồng video từ camera để tích hợp vào hệ thống khác.
+- Xem camera thông qua VLC Media Player hoặc ứng dụng hỗ trợ RTSP.
+```
+2. Một số thuật ngữ bạn nên học cùng
+Thuật ngữ	Ý nghĩa
+RTSP	Giao thức truyền luồng video
+ONVIF	Chuẩn kết nối giữa các thiết bị camera
+IP Camera	Camera sử dụng mạng IP
+NVR	Đầu ghi hình camera mạng
+PoE	Cấp nguồn cho camera qua dây mạng
+IP Address	Địa chỉ IP của camera
+Port	Cổng kết nối mạng
+3. Tôi muốn xác định chính xác thuật ngữ bạn nghe
+Bạn thử nhớ xem bạn của bạn nói trong ngữ cảnh nào?
+- A. Cấu hình camera để xem hình ảnh từ xa, lấy luồng video.
+- B. Cấu hình mạng, địa chỉ IP, switch, router.
+- C. Kết nối camera với đầu ghi hoặc phần mềm quản lý.
+- D. Một công nghệ hoặc giao thức chuyên sâu khác.
+Tôi nghiêng về RTSP, nhưng muốn xác nhận để hướng dẫn bạn học đúng kiến thức, tránh nhầm thuật ngữ.
+
+À, vậy thì tôi hiểu vấn đề bạn đang gặp rồi. Có thể bạn của bạn đang nói đến Subnet (Subnet Mask), IP Address và Default Gateway, chứ không phải RTSP hay RSDT.
+
+Đây là kiến thức nền tảng về mạng máy tính (Networking), rất quan trọng khi học cấu hình camera Hikvision.
+
+Bạn đang gặp một tình huống rất thực tế:
+- Công ty có một mạng LAN.
+- Camera Hikvision kết nối Wi-Fi hoặc dây mạng vào hệ thống.
+- Máy tính trong công ty muốn truy cập và xem hình ảnh camera.
+- Nhưng máy tính không xem được camera, có thể do địa chỉ IP hoặc Subnet không tương thích.
+Tôi giải thích từ gốc để bạn hiểu nhé.
+1. Tại sao cùng một mạng LAN mà vẫn không xem được camera?
+Bạn cần hiểu rằng: Cùng kết nối vào một hệ thống mạng không có nghĩa là tất cả thiết bị đều chắc chắn nhìn thấy nhau.
+
+Ví dụ công ty bạn có cấu hình như sau:
+Mạng LAN công ty
+Router Wi-Fi
+
+IP: 192.168.1.1
+Máy tính
+
+192.168.1.10
+Camera
+
+192.168.1.20
+Cùng subnet 192.168.1.0/24
+Đây là ví dụ minh họa, không phải cấu hình thực tế của công ty bạn.
+Trong trường hợp này, máy tính và camera thường có thể giao tiếp trực tiếp với nhau nếu không bị chặn bởi cấu hình mạng hoặc tường lửa.
+2. Subnet là gì?
+Subnet là cách chia một mạng lớn thành những mạng nhỏ hơn.
+
+Bạn hãy nhìn hai ví dụ sau:
+
+Trường hợp 1: Cùng subnet – thường kết nối được
+Thiết bị	IP Address
+Máy tính	192.168.1.10
+Camera	192.168.1.20
+Điện thoại	192.168.1.30
+Cả ba cùng sử dụng Subnet Mask:
+
+255.255.255.0
+
+Khi đó, chúng thuộc cùng mạng 192.168.1.0/24.
+
+Trường hợp 2: Khác subnet – cần định tuyến
+Thiết bị	IP Address
+Máy tính	192.168.1.10
+Camera	192.168.2.20
+Cả hai vẫn có thể kết nối với nhau nếu router được cấu hình định tuyến phù hợp và không có quy tắc firewall chặn.
+
+Nhưng nếu không có định tuyến giữa hai mạng thì máy tính sẽ không truy cập được camera.
+3. Bốn thông số bạn cần hiểu khi cấu hình camera
+Khi vào phần Network Settings của camera Hikvision, bạn sẽ thường gặp:
+Thông số	Ví dụ	Ý nghĩa
+IP Address	192.168.1.20	Địa chỉ của camera
+Subnet Mask	255.255.255.0	Xác định phạm vi mạng
+Default Gateway	192.168.1.1	Cổng đi sang mạng khác
+DNS	8.8.8.8	Phân giải tên miền
+Hikvision cũng hướng dẫn cấu hình các thông số này trong mục TCP/IP của camera. assets.hikvision.com+1
+
+4. Cách kiểm tra mạng công ty của bạn
+Tôi muốn bạn thực hành một bài nhỏ trước khi đi sâu vào cấu hình camera.
+
+Trên máy tính Windows 11 của công ty:
+1. Nhấn Windows + R.
+2. Nhập cmd.
+3. Nhấn Enter.
+4. Nhập lệnh:
+ipconfig
+Bạn sẽ thấy kết quả tương tự:
+Ethernet adapter Ethernet:
+
+IPv4 Address:       192.168.1.10
+Subnet Mask:        255.255.255.0
+Default Gateway:    192.168.1.1
+Nếu đang kết nối Wi-Fi thì tìm phần Wireless LAN adapter Wi-Fi.
+thuthuat.taimienphi.vn
+Bài tập của bạn:
+
+Hãy gửi tôi 3 thông số sau trên máy tính công ty:
+Thông số mạng máy tính
+IPv4 Address
+Subnet Mask
+Default Gateway
+Gửi thông số để phân tích
+Sau đó tôi sẽ hướng dẫn bạn xác định camera nên đặt IP nào, Subnet Mask nào và Gateway nào để máy tính trong công ty truy cập được.
+
+Mục tiêu là bạn không chỉ biết bấm cấu hình camera, mà còn hiểu tại sao cấu hình như vậy mới kết nối được.
